@@ -5,7 +5,7 @@
  * Semua teks website ada di file ini.
  *
  * Cara mengubah teks:
- * - Teks biasa: tulis langsung, mis. name: 'Nama Anda'
+ * - Teks biasa: tulis langsung, mis. name: 'AFU'
  * - Teks yang berbeda per bahasa: isi ketiga kunci `id`, `en`, `ja`
  *   (contoh: title: { id: '...', en: '...', ja: '...' })
  * - Proyek, skill, dan statistik juga memakai pola yang sama.
@@ -41,8 +41,8 @@ export function pick(value, locale) {
 
 // Identitas & informasi yang tidak perlu diterjemahkan ---------
 export const personal = {
-  name: 'Nama Anda', // 👉 GANTI: nama Anda
-  initials: 'NA', // 👉 GANTI: inisial untuk logo/foto placeholder
+  name: 'AFU', // 👉 GANTI: nama Anda
+  initials: 'AFU', // 👉 GANTI: inisial untuk logo/foto placeholder
   email: 'namaanda@email.com', // 👉 GANTI: email Anda
   linkedin: 'https://www.linkedin.com/in/username-placeholder', // 👉 GANTI
   github: 'https://github.com/username-placeholder', // 👉 GANTI
@@ -158,9 +158,9 @@ export const projects = [
 export const content = {
   id: {
     meta: {
-      title: 'Nama Anda — Portofolio',
+      title: 'AFU — Portofolio',
       description:
-        'Portofolio pribadi — nama Anda, frontend developer. Karya, skill, dan cara menghubungi saya.',
+        'Portofolio pribadi AFU, frontend developer. Karya, skill, dan cara menghubungi saya.',
     },
     nav: {
       main: 'Navigasi utama',
@@ -238,9 +238,9 @@ export const content = {
 
   en: {
     meta: {
-      title: 'Your Name — Portfolio',
+      title: 'AFU — Portfolio',
       description:
-        'Personal portfolio of Your Name, a frontend developer. Work, skills, and ways to get in touch.',
+        'Personal portfolio of AFU, a frontend developer. Work, skills, and ways to get in touch.',
     },
     nav: {
       main: 'Main navigation',
@@ -318,9 +318,9 @@ export const content = {
 
   ja: {
     meta: {
-      title: 'お名前 — ポートフォリオ',
+      title: 'AFU — ポートフォリオ',
       description:
-        'フロントエンド開発者、お名前のポートフォリオ。作品、スキル、お問い合わせ方法。',
+        'フロントエンド開発者、AFUのポートフォリオ。作品、スキル、お問い合わせ方法。',
     },
     nav: {
       main: 'メインナビゲーション',
