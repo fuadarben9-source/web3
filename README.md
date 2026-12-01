@@ -43,7 +43,7 @@ title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア' }
 
 Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `content.id` menjadi kode bahasa baru dan terjemahkan isinya.
 
-Gambar placeholder ada di `public/images/` (`avatar.svg`, `project-1.svg`, `project-2.svg`, `project-3.svg`). Silakan timpa dengan gambar sendiri dan sesuaikan path-nya di file data.
+Foto profil saat ini adalah ilustrasi vektor `public/images/profile-afu.svg`. Gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`), dan avatar lama tetap tersimpan sebagai `avatar.svg`. Silakan timpa dengan gambar sendiri dan sesuaikan path-nya di file data.
 
 > Catatan: formulir kontak hanya tampilan demo. Saat dikirim, muncul pesan konfirmasi, tetapi tidak ada data yang dikirim ke server.
 

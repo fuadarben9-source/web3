@@ -46,7 +46,7 @@ export const personal = {
   email: 'namaanda@email.com', // 👉 GANTI: email Anda
   linkedin: 'https://www.linkedin.com/in/username-placeholder', // 👉 GANTI
   github: 'https://github.com/username-placeholder', // 👉 GANTI
-  photo: '/images/avatar.svg', // 👉 GANTI: letakkan foto di public/images/
+  photo: '/images/profile-afu.svg', // 👉 GANTI: letakkan foto di public/images/
 }
 
 // Bagian "Tentang Saya": angka statistik ------------------------
@@ -191,7 +191,7 @@ export const content = {
       heading: 'Sedikit tentang saya',
       description: 'Perkenalan singkat, keahlian, dan hal yang saya suka kerjakan.',
       location: 'Jakarta, Indonesia', // 👉 GANTI: kota Anda
-      photoAlt: 'Foto profil placeholder — ganti dengan foto Anda sendiri',
+      photoAlt: 'Ilustrasi profil profesional AFU — ganti dengan foto asli jika diinginkan',
       paragraphs: [
         'Halo! Saya adalah developer yang tertarik pada detail kecil: spacing yang pas, tipografi yang enak dibaca, dan interaksi yang terasa alami.',
         'Sehari-hari saya bekerja dengan React dan Tailwind CSS untuk membuat website yang responsif serta mudah dipelihara. Di luar pekerjaan, saya suka mempelajari desain antarmuka dan menulis catatan tentang frontend.',
@@ -271,7 +271,7 @@ export const content = {
       heading: 'A little about me',
       description: 'A short introduction, my skills, and what I like to work on.',
       location: 'Jakarta, Indonesia',
-      photoAlt: 'Placeholder profile photo — replace it with your own',
+      photoAlt: 'Professional illustrated portrait of AFU — replace with a real photo if you like',
       paragraphs: [
         "Hi! I'm a developer who cares about the little details: the right spacing, typography that reads well, and interactions that feel natural.",
         'Day to day I work with React and Tailwind CSS to build responsive, maintainable websites. Outside of work, I enjoy studying interface design and writing notes about frontend development.',
@@ -351,7 +351,7 @@ export const content = {
       heading: '私について',
       description: '簡単な自己紹介、スキル、そして得意なことです。',
       location: 'Jakarta, Indonesia',
-      photoAlt: 'プロフィール写真のプレースホルダー — 自分の写真に差し替えてください',
+      photoAlt: 'AFUのプロフェッショナルなイラストポートレート — 必要なら実際の写真に差し替えてください',
       paragraphs: [
         'こんにちは。余白、読みやすいタイポグラフィ、自然な操作感など、細部にこだわる開発者です。',
         '日々ReactとTailwind CSSを使って、レスポンシブで保守しやすいWebサイトを制作しています。仕事以外ではUIデザインを学び、フロントエンドについてのメモを書いています。',

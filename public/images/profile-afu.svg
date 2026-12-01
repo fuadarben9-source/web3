@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Ilustrasi profil profesional AFU">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F5F2" />
+      <stop offset="100%" stop-color="#E7E4DE" />
+    </linearGradient>
+    <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C2C31" />
+      <stop offset="100%" stop-color="#1B1B1F" />
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#E0B494" />
+      <stop offset="100%" stop-color="#C68E6C" />
+    </linearGradient>
+  </defs>
+
+  <!-- Latar netral dengan sentuhan aksen -->
+  <rect width="800" height="1000" fill="url(#bg)" />
+  <circle cx="690" cy="120" r="250" fill="#E25D3B" opacity="0.07" />
+  <circle cx="690" cy="120" r="170" fill="#E25D3B" opacity="0.05" />
+  <path d="M-120 820 C120 700 260 940 520 1040 L-120 1040 Z" fill="#18181B" opacity="0.04" />
+
+  <!-- Bahu & jas -->
+  <path d="M110 1000 C120 830 235 742 400 742 C565 742 680 830 690 1000 Z" fill="url(#jacket)" />
+  <path d="M332 748 L400 884 L468 748 L438 733 L400 792 L362 733 Z" fill="#FAFAF9" />
+  <path d="M332 748 L400 884 L344 1000 L246 1000 C258 866 286 792 332 748 Z" fill="#34343A" />
+  <path d="M468 748 L400 884 L456 1000 L554 1000 C542 866 514 792 468 748 Z" fill="#1F1F24" />
+  <path d="M512 858 L568 838 L556 886 Z" fill="#E25D3B" opacity="0.9" />
+  <path d="M400 884 L388 1000 L412 1000 Z" fill="#18181B" opacity="0.25" />
+
+  <!-- Leher -->
+  <path d="M352 610 L448 610 L448 742 Q400 778 352 742 Z" fill="#B98363" />
+  <path d="M352 610 L448 610 L448 660 Q400 700 352 660 Z" fill="#A97558" opacity="0.45" />
+
+  <!-- Telinga -->
+  <ellipse cx="262" cy="470" rx="27" ry="40" fill="url(#skin)" />
+  <ellipse cx="538" cy="470" rx="27" ry="40" fill="url(#skin)" />
+  <ellipse cx="266" cy="472" rx="11" ry="20" fill="#B17B5D" opacity="0.5" />
+  <ellipse cx="534" cy="472" rx="11" ry="20" fill="#B17B5D" opacity="0.5" />
+
+  <!-- Wajah -->
+  <ellipse cx="400" cy="448" rx="155" ry="190" fill="url(#skin)" />
+  <path d="M265 505 C285 585 335 632 400 638 C465 632 515 585 535 505 C510 570 460 600 400 604 C340 600 290 570 265 505 Z" fill="#A97558" opacity="0.12" />
+
+  <!-- Rambut -->
+  <path d="M240 448 C232 320 296 244 400 244 C504 244 568 320 560 448 C552 402 530 366 496 344 C455 370 345 370 304 344 C270 366 248 402 240 448 Z" fill="#1B1B20" />
+  <path d="M250 398 C278 292 350 252 426 260 C488 266 532 306 548 366 C502 330 454 322 404 338 C348 356 298 374 250 398 Z" fill="#26262C" />
+  <path d="M300 330 C345 350 455 350 500 330 C470 312 438 304 400 304 C362 304 330 312 300 330 Z" fill="#313138" opacity="0.6" />
+
+  <!-- Alis & mata -->
+  <path d="M318 424 Q352 410 386 424" fill="none" stroke="#2A2220" stroke-width="8" stroke-linecap="round" />
+  <path d="M414 424 Q448 410 482 424" fill="none" stroke="#2A2220" stroke-width="8" stroke-linecap="round" />
+  <ellipse cx="352" cy="456" rx="17" ry="10" fill="#FAF8F4" />
+  <ellipse cx="448" cy="456" rx="17" ry="10" fill="#FAF8F4" />
+  <circle cx="354" cy="456" r="7.5" fill="#2B2320" />
+  <circle cx="446" cy="456" r="7.5" fill="#2B2320" />
+  <circle cx="357" cy="453" r="2.2" fill="#FFFFFF" opacity="0.9" />
+  <circle cx="449" cy="453" r="2.2" fill="#FFFFFF" opacity="0.9" />
+  <path d="M334 447 Q352 440 370 447" fill="none" stroke="#2A2220" stroke-width="4" stroke-linecap="round" />
+  <path d="M430 447 Q448 440 466 447" fill="none" stroke="#2A2220" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Hidung & senyum -->
+  <path d="M400 470 Q388 512 404 524 Q414 530 424 522" fill="none" stroke="#A86F52" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M362 558 Q400 584 438 558" fill="none" stroke="#8E5147" stroke-width="7" stroke-linecap="round" />
+  <path d="M376 566 Q400 574 424 566" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+
+  <!-- Pipi halus -->
+  <ellipse cx="326" cy="512" rx="26" ry="13" fill="#E25D3B" opacity="0.07" />
+  <ellipse cx="474" cy="512" rx="26" ry="13" fill="#E25D3B" opacity="0.07" />
+
+  <!-- Garis tepian halus -->
+  <rect x="10" y="10" width="780" height="980" rx="28" fill="none" stroke="#18181B" stroke-opacity="0.05" stroke-width="2" />
+</svg>
