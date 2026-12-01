@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Placeholder gambar proyek e-commerce">
+  <rect width="1200" height="900" fill="#F1EFEB" />
+  <circle cx="1080" cy="80" r="230" fill="#E25D3B" opacity="0.07" />
+  <rect x="80" y="80" width="1040" height="690" rx="28" fill="#FFFFFF" />
+  <rect x="80" y="80" width="1040" height="72" rx="28" fill="#FAFAF9" />
+  <rect x="80" y="124" width="1040" height="28" fill="#FAFAF9" />
+  <circle cx="124" cy="116" r="9" fill="#E25D3B" />
+  <circle cx="154" cy="116" r="9" fill="#D9D7D3" />
+  <circle cx="184" cy="116" r="9" fill="#D9D7D3" />
+  <rect x="230" y="107" width="180" height="18" rx="9" fill="#E4E2DE" />
+  <rect x="900" y="103" width="160" height="26" rx="13" fill="#18181B" opacity="0.9" />
+  <text x="140" y="235" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#18181B">Toko Online</text>
+  <rect x="140" y="260" width="300" height="14" rx="7" fill="#DEDCD8" />
+  <rect x="140" y="288" width="220" height="14" rx="7" fill="#E8E6E2" />
+  <g>
+    <rect x="140" y="350" width="280" height="300" rx="18" fill="#F4F3F0" />
+    <rect x="160" y="370" width="240" height="180" rx="12" fill="#E25D3B" opacity="0.18" />
+    <circle cx="280" cy="460" r="52" fill="#FFFFFF" opacity="0.7" />
+    <rect x="160" y="574" width="160" height="16" rx="8" fill="#CFCBC5" />
+    <rect x="160" y="604" width="90" height="16" rx="8" fill="#E25D3B" opacity="0.75" />
+  </g>
+  <g>
+    <rect x="460" y="350" width="280" height="300" rx="18" fill="#F4F3F0" />
+    <rect x="480" y="370" width="240" height="180" rx="12" fill="#18181B" opacity="0.08" />
+    <circle cx="600" cy="460" r="52" fill="#FFFFFF" opacity="0.7" />
+    <rect x="480" y="574" width="160" height="16" rx="8" fill="#CFCBC5" />
+    <rect x="480" y="604" width="90" height="16" rx="8" fill="#E25D3B" opacity="0.75" />
+  </g>
+  <g>
+    <rect x="780" y="350" width="280" height="300" rx="18" fill="#F4F3F0" />
+    <rect x="800" y="370" width="240" height="180" rx="12" fill="#18181B" opacity="0.06" />
+    <circle cx="920" cy="460" r="52" fill="#FFFFFF" opacity="0.7" />
+    <rect x="800" y="574" width="160" height="16" rx="8" fill="#CFCBC5" />
+    <rect x="800" y="604" width="90" height="16" rx="8" fill="#E25D3B" opacity="0.75" />
+  </g>
+  <text x="140" y="830" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#71717A" letter-spacing="6">PROJECT 01 — PLACEHOLDER</text>
+</svg>

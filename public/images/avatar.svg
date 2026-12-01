@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Placeholder foto profil">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F3F0" />
+      <stop offset="100%" stop-color="#E7E5E1" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)" />
+  <circle cx="700" cy="90" r="300" fill="#E25D3B" opacity="0.08" />
+  <rect x="-160" y="740" width="620" height="620" rx="310" fill="#18181B" opacity="0.04" />
+  <circle cx="400" cy="400" r="165" fill="#FFFFFF" opacity="0.75" />
+  <circle cx="400" cy="400" r="164" fill="none" stroke="#18181B" stroke-opacity="0.08" stroke-width="2" />
+  <text x="400" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="120" font-weight="700" fill="#18181B" letter-spacing="6">NA</text>
+  <text x="400" y="690" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#18181B" letter-spacing="8">FOTO PROFIL</text>
+  <text x="400" y="736" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#71717A">Placeholder — ganti dengan foto Anda</text>
+  <rect x="280" y="790" width="240" height="4" rx="2" fill="#E25D3B" />
+</svg>

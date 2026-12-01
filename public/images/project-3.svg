@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Placeholder gambar proyek landing page">
+  <defs>
+    <linearGradient id="soft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAFAF9" />
+      <stop offset="100%" stop-color="#EFEDE9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#soft)" />
+  <circle cx="1010" cy="230" r="250" fill="#E25D3B" opacity="0.10" />
+  <rect x="80" y="60" width="1040" height="780" rx="28" fill="#FFFFFF" />
+  <rect x="130" y="110" width="120" height="26" rx="13" fill="#18181B" />
+  <g fill="#D9D7D3">
+    <rect x="720" y="115" width="80" height="14" rx="7" />
+    <rect x="830" y="115" width="80" height="14" rx="7" />
+    <rect x="940" y="115" width="80" height="14" rx="7" />
+  </g>
+  <rect x="970" y="100" width="110" height="40" rx="20" fill="#E25D3B" />
+  <text x="140" y="290" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#18181B">Landing Page</text>
+  <rect x="140" y="325" width="420" height="16" rx="8" fill="#DEDCD8" />
+  <rect x="140" y="360" width="340" height="16" rx="8" fill="#E8E6E2" />
+  <rect x="140" y="420" width="190" height="52" rx="26" fill="#18181B" />
+  <rect x="350" y="420" width="150" height="52" rx="26" fill="none" stroke="#18181B" stroke-opacity="0.2" stroke-width="2" />
+  <rect x="660" y="230" width="380" height="300" rx="24" fill="#F3F1ED" />
+  <circle cx="850" cy="380" r="95" fill="#E25D3B" opacity="0.18" />
+  <circle cx="850" cy="380" r="60" fill="#FFFFFF" opacity="0.85" />
+  <rect x="700" y="490" width="300" height="14" rx="7" fill="#DEDCD8" />
+  <g>
+    <rect x="140" y="560" width="280" height="190" rx="18" fill="#FAFAF9" stroke="#18181B" stroke-opacity="0.06" stroke-width="2" />
+    <rect x="460" y="560" width="280" height="190" rx="18" fill="#FAFAF9" stroke="#18181B" stroke-opacity="0.06" stroke-width="2" />
+    <rect x="780" y="560" width="280" height="190" rx="18" fill="#FAFAF9" stroke="#18181B" stroke-opacity="0.06" stroke-width="2" />
+    <circle cx="185" cy="615" r="20" fill="#E25D3B" opacity="0.8" />
+    <circle cx="505" cy="615" r="20" fill="#18181B" opacity="0.15" />
+    <circle cx="825" cy="615" r="20" fill="#18181B" opacity="0.15" />
+    <g fill="#DEDCD8">
+      <rect x="170" y="665" width="180" height="14" rx="7" />
+      <rect x="170" y="695" width="130" height="14" rx="7" />
+      <rect x="490" y="665" width="180" height="14" rx="7" />
+      <rect x="490" y="695" width="130" height="14" rx="7" />
+      <rect x="810" y="665" width="180" height="14" rx="7" />
+      <rect x="810" y="695" width="130" height="14" rx="7" />
+    </g>
+  </g>
+  <text x="140" y="820" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#71717A" letter-spacing="6">PROJECT 03 — PLACEHOLDER</text>
+</svg>

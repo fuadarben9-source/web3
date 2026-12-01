@@ -1,0 +1,73 @@
+# Portofolio Pribadi (React + Vite + Tailwind CSS)
+
+Website portofolio satu halaman dengan desain minimalis, responsif, dan animasi fade-in halus saat scroll.
+
+## Menjalankan di lokal
+
+```bash
+npm install
+npm run dev
+```
+
+Buka alamat yang ditampilkan Vite (biasanya `http://localhost:5173`).
+
+Perintah lain:
+
+```bash
+npm run build     # membuat versi produksi di folder dist/
+npm run preview   # melihat hasil build produksi di lokal
+```
+
+## Mengubah konten
+
+Hampir semua konten ada di **`src/data/portfolio.js`**:
+
+| Yang ingin diganti | File | Bagian |
+| --- | --- | --- |
+| Nama, inisial, email, LinkedIn, GitHub | `src/data/portfolio.js` | `personal` |
+| Foto profil | `src/data/portfolio.js` → `personal.photo` | Letakkan gambar di `public/images/`, lalu isi path mis. `/images/foto-saya.jpg` |
+| Profesi, deskripsi hero, tombol, teks menu, dll. | `src/data/portfolio.js` | `content.id`, `content.en`, `content.ja` |
+| Lokasi, paragraf "Tentang", angka statistik | `src/data/portfolio.js` | `content.<bahasa>.about` dan `about` |
+| Daftar skill | `src/data/portfolio.js` | `skillGroups` |
+| Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
+| Judul tab browser & meta description | `src/data/portfolio.js` | `content.<bahasa>.meta` |
+| Warna aksen & font | `tailwind.config.js` | `colors` dan `fontFamily` |
+
+## Ganti bahasa
+
+Tombol di navbar (sebelah kanan) membuka menu **ID / EN / JP**. Pilihan tersimpan di `localStorage`, jadi tetap terpakai setelah halaman dimuat ulang. Teks yang berbeda tiap bahasa ditulis dengan pola:
+
+```js
+title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア' }
+```
+
+Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `content.id` menjadi kode bahasa baru dan terjemahkan isinya.
+
+Gambar placeholder ada di `public/images/` (`avatar.svg`, `project-1.svg`, `project-2.svg`, `project-3.svg`). Silakan timpa dengan gambar sendiri dan sesuaikan path-nya di file data.
+
+> Catatan: formulir kontak hanya tampilan demo. Saat dikirim, muncul pesan konfirmasi, tetapi tidak ada data yang dikirim ke server.
+
+## Struktur folder
+
+```
+src/
+├── App.jsx
+├── index.css
+├── main.jsx
+├── components/
+│   ├── About.jsx
+│   ├── Contact.jsx
+│   ├── Footer.jsx
+│   ├── Hero.jsx
+│   ├── Navbar.jsx
+│   ├── ProjectCard.jsx
+│   ├── Projects.jsx
+│   ├── Reveal.jsx
+│   ├── SectionHeading.jsx
+│   ├── LanguageSwitcher.jsx
+│   └── icons.jsx
+├── data/
+│   └── portfolio.js
+└── i18n/
+    └── LanguageContext.jsx
+```
