@@ -45,7 +45,7 @@ Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `cont
 
 Foto profil saat ini adalah ilustrasi vektor `public/images/profile-afu.svg`. Gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`), dan avatar lama tetap tersimpan sebagai `avatar.svg`. Silakan timpa dengan gambar sendiri dan sesuaikan path-nya di file data.
 
-> Catatan: formulir kontak hanya tampilan demo. Saat dikirim, muncul pesan konfirmasi, tetapi tidak ada data yang dikirim ke server.
+> Formulir kontak mengirim pesan sungguhan ke `personal.email` melalui [Web3Forms](https://web3forms.com/). Access key-nya ada di `WEB3FORMS_ACCESS_KEY` pada `src/components/Contact.jsx`—aman dipublikasikan karena hanya berfungsi sebagai alias email tujuan. Jika pengiriman gagal, pengunjung bisa langsung memakai tautan email yang muncul di pesan error.
 
 ## Struktur folder
 

@@ -14,15 +14,56 @@ import {
 const inputClass =
   'w-full rounded-xl border border-ink/10 bg-paper px-4 py-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/15'
 
+// Access key Web3Forms — aman dipublikasikan, berfungsi sebagai alias email tujuan.
+const WEB3FORMS_ACCESS_KEY = '6a742fdb-63f2-4a4d-a5f0-524a43f4456e'
+
 export default function Contact() {
   const { t } = useLanguage()
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle')
 
-  // Hanya tampilan: tidak ada backend, jadi tidak ada email yang dikirim.
-  const handleSubmit = (event) => {
+  // Kirim sungguhan lewat Web3Forms, tanpa backend.
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    event.currentTarget.reset()
-    setSent(true)
+    if (status === 'submitting') return
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const isBot = formData.get('botcheck') === 'on'
+
+    setStatus('submitting')
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.get('nama'),
+          email: formData.get('email'),
+          message: formData.get('pesan'),
+          replyto: formData.get('email'),
+          subject: `Pesan baru dari portofolio — ${formData.get('nama')}`,
+          from_name: 'Portofolio AFU',
+          ...(isBot ? { botcheck: true } : {}),
+        }),
+      })
+
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+      const result = await response.json()
+      if (!result.success) {
+        throw new Error(result.message || 'Gagal mengirim pesan')
+      }
+
+      form.reset()
+      setStatus('success')
+    } catch (error) {
+      console.error('Gagal mengirim pesan:', error)
+      setStatus('error')
+    }
   }
 
   const contacts = [
@@ -92,8 +133,19 @@ export default function Contact() {
           <Reveal delay={120}>
             <form
               onSubmit={handleSubmit}
+              aria-busy={status === 'submitting'}
               className="rounded-2xl border border-ink/5 bg-paper p-6 shadow-soft sm:p-8"
             >
+              {/* Honeypot anti-spam: manusia tidak melihat maupun mengisi ini. */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="nama" className="mb-2 block text-sm font-medium text-ink">
@@ -140,21 +192,39 @@ export default function Contact() {
               <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
-                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  disabled={status === 'submitting'}
+                  className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60"
                 >
-                  {t('contact.form.submit')}
+                  {status === 'submitting'
+                    ? t('contact.form.sending')
+                    : t('contact.form.submit')}
                   <SendIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
-                <p className="text-xs text-muted">{t('contact.form.demoNote')}</p>
+                <p className="text-xs text-muted">{t('contact.form.deliveryNote')}</p>
               </div>
 
-              {sent && (
+              {status === 'success' && (
                 <p
                   role="status"
                   className="mt-5 inline-flex items-center gap-2 rounded-xl bg-accent/10 px-4 py-3 text-sm font-medium text-accent-dark"
                 >
                   <CheckIcon className="h-4 w-4" />
                   {t('contact.form.success')}
+                </p>
+              )}
+
+              {status === 'error' && (
+                <p
+                  role="alert"
+                  className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700 ring-1 ring-red-200"
+                >
+                  {t('contact.form.error')}{' '}
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="underline underline-offset-2"
+                  >
+                    {personal.email}
+                  </a>
                 </p>
               )}
             </form>
