@@ -123,6 +123,15 @@ export function ChevronDownIcon({ className = 'h-4 w-4' }) {
   )
 }
 
+export function SearchIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.6-3.6" />
+    </svg>
+  )
+}
+
 export function GithubIcon({ className = 'h-5 w-5' }) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>

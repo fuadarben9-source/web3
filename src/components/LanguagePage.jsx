@@ -1,5 +1,6 @@
 import { languagePages } from '../data/portfolio.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
+import LanguageMaterial from './LanguageMaterial.jsx'
 import Reveal from './Reveal.jsx'
 import { ArrowRight, ArrowUpRight, CheckIcon } from './icons.jsx'
 
@@ -109,7 +110,9 @@ export default function LanguagePage({ page }) {
         </div>
       </section>
 
-      <section className="bg-paper py-16 sm:py-20">
+      <LanguageMaterial page={page} />
+
+      <section className="bg-white py-16 sm:py-20">
         <div className="container-page grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
           <Reveal>
             <div>

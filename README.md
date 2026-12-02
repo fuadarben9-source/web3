@@ -33,6 +33,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 | Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
 | Hobby & Materi (kategori, judul, deskripsi) | `src/data/portfolio.js` | `content.<bahasa>.hobby` dan `content.<bahasa>.materi` |
 | Halaman materi bahasa (Jepang, Mandarin, Korea) | `src/data/portfolio.js` | `languagePages` — satu objek per halaman |
+| Materi lengkap bahasa (kosakata, tata bahasa, dialog, bacaan) | `src/data/languageMaterials/` | Hasil `npm run sync:lang` dari repo sumber |
 | Judul tab browser & meta description | `src/data/portfolio.js` | `content.<bahasa>.meta` |
 | Warna aksen & font | `tailwind.config.js` | `colors` dan `fontFamily` |
 
@@ -58,7 +59,15 @@ Halaman bahasa memakai rute hash agar tetap aman di hosting statis (tanpa konfig
 
 Isi tiap halaman (judul, topik, frasa, tips, sumber belajar) diatur di array `languagePages` pada `src/data/portfolio.js`. Setiap teks yang perlu diterjemahkan memakai pola `{ id, en, ja, zh }`, sehingga ikut berganti saat bahasa situs diubah.
 
-Untuk menambah halaman bahasa baru (misalnya Prancis): salin satu objek di `languagePages`, ubah `slug` menjadi `prancis`, lalu tambahkan tautannya di submenu `navItems` (bagian `bahasa`) dan di `content.<bahasa>.materi.groups` (item dengan `key: 'bahasa'`). Halaman otomatis tersedia di `#/bahasa/prancis`.
+Di bawah ringkasan tersebut ada penjelajah materi lengkap dengan tab **Kosakata / Tata bahasa / Percakapan / Bacaan**. Datanya berasal dari repo [fuadarben9-source/fuadarben](https://github.com/fuadarben9-source/fuadarben) dan disimpan per bahasa di `src/data/languageMaterials/`:
+
+- **Jepang**: 372 kosakata, 22 kategori, 49 pola kalimat, 11 dialog, 2 bacaan.
+- **Mandarin**: 375 kosakata, 22 kategori, 50 pola kalimat, 11 dialog, 2 bacaan.
+- **Korea**: 372 kosakata, 22 kategori, 49 pola kalimat, 11 dialog, 2 bacaan.
+
+Data tersebut dihasilkan otomatis dengan `npm run sync:lang` (lihat `scripts/sync-language-data.mjs`). Skrip mengunduh `nihongo.html`, `mandarin.html`, dan `korea.html` dari repo sumber, mengekstrak array `VOCAB`, `L2`–`L5`, lalu menulis file data terstruktur. Arti kosakata tetap memakai bahasa Indonesia sesuai sumber aslinya. Setiap file bahasa dimuat secara lazy sehingga halaman utama tidak ikut mengunduh seluruh materi.
+
+Untuk menambah halaman bahasa baru (misalnya Prancis): salin satu objek di `languagePages`, ubah `slug` menjadi `prancis`, tambahkan tautannya di submenu `navItems` (bagian `bahasa`) dan di `content.<bahasa>.materi.groups` (item dengan `key: 'bahasa'`), lalu daftarkan loader datanya di `src/data/languageMaterials.js`. Halaman otomatis tersedia di `#/bahasa/prancis`.
 
 Foto profil saat ini ada di `public/images/fuad.jpeg`. Ilustrasi lama tetap tersimpan sebagai `profile-afu.svg`, dan gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`).
 
@@ -85,6 +94,7 @@ src/
 │   ├── Footer.jsx
 │   ├── Hero.jsx
 │   ├── Hobby.jsx
+│   ├── LanguageMaterial.jsx
 │   ├── LanguagePage.jsx
 │   ├── Materi.jsx
 │   ├── Navbar.jsx
@@ -95,7 +105,14 @@ src/
 │   ├── LanguageSwitcher.jsx
 │   └── icons.jsx
 ├── data/
+│   ├── languageMaterials/
+│   │   ├── jepang.js
+│   │   ├── mandarin.js
+│   │   └── korea.js
+│   ├── languageMaterials.js
 │   └── portfolio.js
 └── i18n/
     └── LanguageContext.jsx
+scripts/
+└── sync-language-data.mjs
 ```
