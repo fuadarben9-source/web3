@@ -47,7 +47,7 @@ export const personal = {
   email: 'fuadarben@gmail.com',
   linkedin: 'https://www.linkedin.com/in/fuadarben',
   github: 'https://github.com/fuadarben9-source',
-  photo: '/images/profile-afu.svg', // 👉 GANTI: letakkan foto di public/images/ lalu ubah path ini
+  photo: '/images/fuad.jpeg', // Foto profil di public/images/
 }
 
 // Koordinat lokasi untuk peta di bagian kontak -------------------

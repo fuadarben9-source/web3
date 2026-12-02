@@ -44,7 +44,7 @@ title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア', 
 
 Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `content.id` menjadi kode bahasa baru dan terjemahkan isinya.
 
-Foto profil saat ini adalah ilustrasi vektor `public/images/profile-afu.svg`. Gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`), dan avatar lama tetap tersimpan sebagai `avatar.svg`. Silakan timpa dengan gambar sendiri dan sesuaikan path-nya di file data.
+Foto profil saat ini ada di `public/images/fuad.jpeg`. Ilustrasi lama tetap tersimpan sebagai `profile-afu.svg`, dan gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`).
 
 ### Mengganti foto profil
 
