@@ -26,7 +26,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 | --- | --- | --- |
 | Nama, inisial, email, LinkedIn, GitHub | `src/data/portfolio.js` | `personal` |
 | Foto profil | `src/data/portfolio.js` → `personal.photo` | Letakkan gambar di `public/images/`, lalu isi path mis. `/images/foto-saya.jpg` |
-| Profesi, deskripsi hero, tombol, teks menu, dll. | `src/data/portfolio.js` | `content.id`, `content.en`, `content.ja` |
+| Profesi, deskripsi hero, tombol, teks menu, dll. | `src/data/portfolio.js` | `content.id`, `content.en`, `content.ja`, `content.zh` |
 | Lokasi, paragraf "Tentang", angka statistik | `src/data/portfolio.js` | `content.<bahasa>.about` dan `about` |
 | Daftar skill | `src/data/portfolio.js` | `skillGroups` |
 | Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
@@ -35,10 +35,10 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 
 ## Ganti bahasa
 
-Tombol di navbar (sebelah kanan) membuka menu **ID / EN / JP**. Pilihan tersimpan di `localStorage`, jadi tetap terpakai setelah halaman dimuat ulang. Teks yang berbeda tiap bahasa ditulis dengan pola:
+Tombol di navbar (sebelah kanan) membuka menu **ID / EN / JP / ZH**. Pilihan tersimpan di `localStorage`, jadi tetap terpakai setelah halaman dimuat ulang. Teks yang berbeda tiap bahasa ditulis dengan pola:
 
 ```js
-title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア' }
+title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア', zh: '在线商店' }
 ```
 
 Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `content.id` menjadi kode bahasa baru dan terjemahkan isinya.
