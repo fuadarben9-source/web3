@@ -8,6 +8,12 @@ const loaders = {
   korea: () => import('./languageMaterials/korea.js'),
 }
 
+export const speechLangBySlug = {
+  jepang: 'ja-JP',
+  mandarin: 'zh-CN',
+  korea: 'ko-KR',
+}
+
 export function loadLanguageMaterial(slug) {
   const loader = loaders[slug]
   if (!loader) {

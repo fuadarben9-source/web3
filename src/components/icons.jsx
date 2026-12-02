@@ -132,6 +132,16 @@ export function SearchIcon({ className = 'h-4 w-4' }) {
   )
 }
 
+export function SpeakerIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" />
+      <path d="M15 9.5a3.5 3.5 0 0 1 0 5" />
+      <path d="M17.5 7a7 7 0 0 1 0 10" />
+    </svg>
+  )
+}
+
 export function GithubIcon({ className = 'h-5 w-5' }) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>

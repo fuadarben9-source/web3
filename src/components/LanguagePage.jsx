@@ -1,12 +1,15 @@
 import { languagePages } from '../data/portfolio.js'
+import { speechLangBySlug } from '../data/languageMaterials.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import LanguageMaterial from './LanguageMaterial.jsx'
 import Reveal from './Reveal.jsx'
+import SpeakerButton from './SpeakerButton.jsx'
 import { ArrowRight, ArrowUpRight, CheckIcon } from './icons.jsx'
 
 /** Halaman materi untuk satu bahasa (Jepang / Mandarin / Korea). */
 export default function LanguagePage({ page }) {
   const { t, pick } = useLanguage()
+  const speechLang = speechLangBySlug[page.slug] ?? 'en-US'
 
   return (
     <>
@@ -48,7 +51,7 @@ export default function LanguagePage({ page }) {
 
       <section className="bg-white py-16 sm:py-20">
         <div className="container-page grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          <Reveal>
+          <Reveal className="min-w-0">
             <div className="rounded-2xl border border-ink/5 bg-paper p-6 sm:p-8">
               <h2 className="font-display text-xl font-semibold text-ink">
                 {t('materiPage.topicsTitle')}
@@ -66,7 +69,7 @@ export default function LanguagePage({ page }) {
             </div>
           </Reveal>
 
-          <Reveal delay={100}>
+          <Reveal className="min-w-0" delay={100}>
             <div className="overflow-hidden rounded-2xl border border-ink/5 bg-white shadow-sm">
               <div className="border-b border-ink/5 p-6 sm:px-8">
                 <h2 className="font-display text-xl font-semibold text-ink">
@@ -92,7 +95,14 @@ export default function LanguagePage({ page }) {
                     {page.phrases.map((phrase) => (
                       <tr key={phrase.text} className="align-top">
                         <td className="whitespace-nowrap px-6 py-4 text-base font-medium text-ink sm:px-8">
-                          {phrase.text}
+                          <span className="inline-flex items-center gap-2">
+                            <SpeakerButton
+                              text={phrase.text}
+                              lang={speechLang}
+                              itemKey={`quick-${phrase.text}`}
+                            />
+                            {phrase.text}
+                          </span>
                         </td>
                         <td className="whitespace-nowrap px-6 py-4 text-muted">
                           {phrase.reading}

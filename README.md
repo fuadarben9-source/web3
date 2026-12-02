@@ -67,6 +67,8 @@ Di bawah ringkasan tersebut ada penjelajah materi lengkap dengan tab **Kosakata 
 
 Data tersebut dihasilkan otomatis dengan `npm run sync:lang` (lihat `scripts/sync-language-data.mjs`). Skrip mengunduh `nihongo.html`, `mandarin.html`, dan `korea.html` dari repo sumber, mengekstrak array `VOCAB`, `L2`–`L5`, lalu menulis file data terstruktur. Arti kosakata tetap memakai bahasa Indonesia sesuai sumber aslinya. Setiap file bahasa dimuat secara lazy sehingga halaman utama tidak ikut mengunduh seluruh materi.
 
+Pelafalan memakai **Web Speech API** bawaan browser (tanpa layanan eksternal). Klik kartu kosakata atau ikon speaker di kartu, tata bahasa, dialog, frasa, dan bacaan untuk mendengarnya. Suara mengikuti bahasa halaman (`ja-JP`, `zh-CN`, `ko-KR`) dan otomatis berhenti saat berpindah tab atau halaman. Jika browser tidak mendukung Web Speech API, tombol speaker tidak ditampilkan.
+
 Untuk menambah halaman bahasa baru (misalnya Prancis): salin satu objek di `languagePages`, ubah `slug` menjadi `prancis`, tambahkan tautannya di submenu `navItems` (bagian `bahasa`) dan di `content.<bahasa>.materi.groups` (item dengan `key: 'bahasa'`), lalu daftarkan loader datanya di `src/data/languageMaterials.js`. Halaman otomatis tersedia di `#/bahasa/prancis`.
 
 Foto profil saat ini ada di `public/images/fuad.jpeg`. Ilustrasi lama tetap tersimpan sebagai `profile-afu.svg`, dan gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`).
