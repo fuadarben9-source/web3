@@ -210,9 +210,9 @@ export const content = {
       location: 'Blitar, Jawa Timur, Indonesia', // Sesuai koordinat peta
       photoAlt: 'Ilustrasi profil profesional AFU — ganti dengan foto asli jika diinginkan',
       paragraphs: [
-        'Halo! Saya adalah developer yang tertarik pada detail kecil: spacing yang pas, tipografi yang enak dibaca, dan interaksi yang terasa alami.',
-        'Sehari-hari saya bekerja dengan React dan Tailwind CSS untuk membuat website yang responsif serta mudah dipelihara. Di luar pekerjaan, saya suka mempelajari desain antarmuka dan menulis catatan tentang frontend.',
-        'Teks di sini adalah placeholder. Ceritakan sedikit tentang latar belakang, minat, dan apa yang ingin Anda capai.',
+        'Halo! Saya developer sekaligus Network Engineer yang tertarik pada detail kecil: jaringan, tipografi yang enak dibaca, dan interaksi yang terasa alami.',
+        'Sehari-hari saya bekerja sebagai karyawan swasta di bagian NOC (Network Operations Center) di sebuah perusahaan, memantau dan menjaga jaringan tetap stabil. Di luar pekerjaan, saya suka mempelajari desain antarmuka dan menulis catatan tentang frontend, terutama soal membuat tampilan yang rapi, nyaman dibaca, dan mudah digunakan.',
+        'Saya senang menggabungkan dua dunia ini: ketelitian seorang network engineer dan kepekaan terhadap desain. Kalau tertarik berdiskusi atau berkolaborasi, silakan hubungi saya.',
       ],
     },
     projects: {
@@ -294,9 +294,9 @@ export const content = {
       location: 'Blitar, East Java, Indonesia',
       photoAlt: 'Professional illustrated portrait of AFU — replace with a real photo if you like',
       paragraphs: [
-        "Hi! I'm a developer who cares about the little details: the right spacing, typography that reads well, and interactions that feel natural.",
-        'Day to day I work with React and Tailwind CSS to build responsive, maintainable websites. Outside of work, I enjoy studying interface design and writing notes about frontend development.',
-        'This text is a placeholder. Tell us a bit about your background, interests, and what you want to achieve.',
+        "Hi! I'm a developer and Network Engineer who cares about the little details: networks, typography that reads well, and interactions that feel natural.",
+        'Day to day I work as a private-sector employee in the NOC (Network Operations Center) of a company, monitoring and keeping the network stable. Outside of work, I enjoy studying interface design and writing notes about frontend development, especially about making interfaces clean, comfortable to read, and easy to use.',
+        "I enjoy combining these two worlds: the precision of a network engineer and a sensitivity to design. If you'd like to discuss or collaborate, feel free to get in touch.",
       ],
     },
     projects: {
@@ -378,9 +378,9 @@ export const content = {
       location: 'インドネシア・東ジャワ州ブリタール',
       photoAlt: 'AFUのプロフェッショナルなイラストポートレート — 必要なら実際の写真に差し替えてください',
       paragraphs: [
-        'こんにちは。余白、読みやすいタイポグラフィ、自然な操作感など、細部にこだわる開発者です。',
-        '日々ReactとTailwind CSSを使って、レスポンシブで保守しやすいWebサイトを制作しています。仕事以外ではUIデザインを学び、フロントエンドについてのメモを書いています。',
-        'この文章はプレースホルダーです。ご自身の経歴や興味、目標を書いてみてください。',
+        'こんにちは。私は開発者であり、ネットワークエンジニアでもあります。ネットワーク、読みやすいタイポグラフィ、自然な操作感といった細部にこだわっています。',
+        '普段は企業のNOC（ネットワークオペレーションセンター）で社員として働き、ネットワークを監視して安定稼働を支えています。仕事以外ではUIデザインを学び、フロントエンド、特に見やすく読みやすく使いやすい画面づくりについてのメモを書いています。',
+        'ネットワークエンジニアの正確さとデザインへの感性、この二つの世界を組み合わせるのが好きです。ディスカッションやコラボレーションにご興味があれば、お気軽にご連絡ください。',
       ],
     },
     projects: {
@@ -461,9 +461,9 @@ export const content = {
       location: '印度尼西亚，东爪哇省，勿里达',
       photoAlt: 'AFU 的职业形象插画 — 如有需要可替换为真实照片',
       paragraphs: [
-        '你好！我是一名注重细节的开发者：恰到好处的间距、舒适的排版，以及自然的交互体验。',
-        '日常工作中，我使用 React 和 Tailwind CSS 构建响应式、易维护的网站。工作之余，我喜欢研究界面设计，并记录前端相关的心得。',
-        '这里的文字是占位内容。可以写写你的背景、兴趣，以及你想达成的目标。',
+        '你好！我是一名开发者，同时也是一名网络工程师，注重细节：网络、舒适的排版，以及自然的交互体验。',
+        '日常我在一家公司的 NOC（网络运营中心）工作，负责监控并保障网络稳定运行。工作之余，我喜欢研究界面设计，并记录前端相关的心得，尤其是如何打造整洁、易读、易用的界面。',
+        '我喜欢把这两个世界结合起来：网络工程师的严谨与对设计的敏感。如果你有兴趣交流或合作，欢迎联系我。',
       ],
     },
     projects: {
