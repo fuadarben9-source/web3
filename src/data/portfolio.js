@@ -44,9 +44,9 @@ export function pick(value, locale) {
 export const personal = {
   name: 'AFU', // 👉 GANTI: nama Anda
   initials: 'AFU', // 👉 GANTI: inisial untuk logo/foto placeholder
-  email: 'namaanda@email.com', // 👉 GANTI: email Anda
-  linkedin: 'https://www.linkedin.com/in/username-placeholder', // 👉 GANTI
-  github: 'https://github.com/username-placeholder', // 👉 GANTI
+  email: 'fuadarben@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/fuadarben',
+  github: 'https://github.com/fuadarben9-source',
   photo: '/images/profile-afu.svg', // 👉 GANTI: letakkan foto di public/images/
 }
 
@@ -226,8 +226,8 @@ export const content = {
       emailLabel: 'Email',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
-      linkedinValue: 'Profil LinkedIn',
-      githubValue: 'Profil GitHub',
+      linkedinValue: 'Fuadarben',
+      githubValue: 'Fuadarben',
       note: 'Biasanya saya membalas dalam 1–2 hari kerja. Teks di sini juga placeholder, silakan sesuaikan.',
       form: {
         name: 'Nama',
@@ -306,8 +306,8 @@ export const content = {
       emailLabel: 'Email',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
-      linkedinValue: 'LinkedIn profile',
-      githubValue: 'GitHub profile',
+      linkedinValue: 'Fuadarben',
+      githubValue: 'Fuadarben',
       note: 'I usually reply within 1–2 business days. This text is a placeholder too — feel free to adjust it.',
       form: {
         name: 'Name',
@@ -386,8 +386,8 @@ export const content = {
       emailLabel: 'メール',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
-      linkedinValue: 'LinkedInプロフィール',
-      githubValue: 'GitHubプロフィール',
+      linkedinValue: 'Fuadarben',
+      githubValue: 'Fuadarben',
       note: '通常1〜2営業日以内に返信します。この文章もプレースホルダーなので、自由に変更してください。',
       form: {
         name: 'お名前',
@@ -464,8 +464,8 @@ export const content = {
       emailLabel: '邮箱',
       linkedinLabel: 'LinkedIn',
       githubLabel: 'GitHub',
-      linkedinValue: 'LinkedIn 主页',
-      githubValue: 'GitHub 主页',
+      linkedinValue: 'Fuadarben',
+      githubValue: 'Fuadarben',
       note: '我通常会在 1–2 个工作日内回复。这段文字同样是占位内容，欢迎自行调整。',
       form: {
         name: '姓名',
