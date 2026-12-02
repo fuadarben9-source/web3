@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { personal } from '../data/portfolio.js'
+import { location, personal } from '../data/portfolio.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeading from './SectionHeading.jsx'
 import {
+  ArrowUpRight,
   CheckIcon,
   GithubIcon,
   LinkedinIcon,
   MailIcon,
+  MapPinIcon,
   SendIcon,
 } from './icons.jsx'
 
@@ -16,6 +18,12 @@ const inputClass =
 
 // Access key Web3Forms — aman dipublikasikan, berfungsi sebagai alias email tujuan.
 const WEB3FORMS_ACCESS_KEY = '6a742fdb-63f2-4a4d-a5f0-524a43f4456e'
+
+// Peta lokasi memakai OpenStreetMap (gratis, tanpa API key).
+// bbox = area yang ditampilkan: ±0.008° bujur dan ±0.004° lintang di sekitar titik.
+const { lat, lng } = location
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${(lng - 0.008).toFixed(5)}%2C${(lat - 0.004).toFixed(5)}%2C${(lng + 0.008).toFixed(5)}%2C${(lat + 0.004).toFixed(5)}&layer=mapnik&marker=${lat}%2C${lng}`
+const mapsLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
 
 export default function Contact() {
   const { t } = useLanguage()
@@ -230,6 +238,43 @@ export default function Contact() {
             </form>
           </Reveal>
         </div>
+
+        {/* Peta lokasi — koordinat diambil dari `location` di src/data/portfolio.js */}
+        <Reveal delay={160}>
+          <div className="mt-12 overflow-hidden rounded-2xl border border-ink/5 bg-paper shadow-soft lg:mt-16">
+            <div className="flex flex-col gap-4 border-b border-ink/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-accent ring-1 ring-ink/5">
+                  <MapPinIcon />
+                </span>
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
+                    {t('contact.mapLabel')}
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-ink">
+                    {t('about.location')}
+                  </p>
+                </div>
+              </div>
+              <a
+                href={mapsLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 self-start rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:self-auto"
+              >
+                {t('contact.mapOpen')}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+            <iframe
+              title={`${t('contact.mapLabel')} — ${t('about.location')}`}
+              src={mapSrc}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-72 w-full border-0 sm:h-80"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   )

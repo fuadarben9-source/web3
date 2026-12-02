@@ -50,6 +50,12 @@ export const personal = {
   photo: '/images/profile-afu.svg', // 👉 GANTI: letakkan foto di public/images/
 }
 
+// Koordinat lokasi untuk peta di bagian kontak -------------------
+export const location = {
+  lat: -8.074786190962143,
+  lng: 112.23462170883442,
+}
+
 // Bagian "Tentang Saya": angka statistik ------------------------
 export const about = {
   stats: [
@@ -201,7 +207,7 @@ export const content = {
       label: 'Tentang Saya',
       heading: 'Sedikit tentang saya',
       description: 'Perkenalan singkat, keahlian, dan hal yang saya suka kerjakan.',
-      location: 'Jakarta, Indonesia', // 👉 GANTI: kota Anda
+      location: 'Blitar, Jawa Timur, Indonesia', // Sesuai koordinat peta
       photoAlt: 'Ilustrasi profil profesional AFU — ganti dengan foto asli jika diinginkan',
       paragraphs: [
         'Halo! Saya adalah developer yang tertarik pada detail kecil: spacing yang pas, tipografi yang enak dibaca, dan interaksi yang terasa alami.',
@@ -228,6 +234,8 @@ export const content = {
       githubLabel: 'GitHub',
       linkedinValue: 'Fuadarben',
       githubValue: 'Fuadarben',
+      mapLabel: 'Lokasi',
+      mapOpen: 'Buka di Google Maps',
       note: 'Biasanya saya membalas dalam 1–2 hari kerja. Teks di sini juga placeholder, silakan sesuaikan.',
       form: {
         name: 'Nama',
@@ -283,7 +291,7 @@ export const content = {
       label: 'About',
       heading: 'A little about me',
       description: 'A short introduction, my skills, and what I like to work on.',
-      location: 'Jakarta, Indonesia',
+      location: 'Blitar, East Java, Indonesia',
       photoAlt: 'Professional illustrated portrait of AFU — replace with a real photo if you like',
       paragraphs: [
         "Hi! I'm a developer who cares about the little details: the right spacing, typography that reads well, and interactions that feel natural.",
@@ -310,6 +318,8 @@ export const content = {
       githubLabel: 'GitHub',
       linkedinValue: 'Fuadarben',
       githubValue: 'Fuadarben',
+      mapLabel: 'Location',
+      mapOpen: 'Open in Google Maps',
       note: 'I usually reply within 1–2 business days. This text is a placeholder too — feel free to adjust it.',
       form: {
         name: 'Name',
@@ -365,7 +375,7 @@ export const content = {
       label: '自己紹介',
       heading: '私について',
       description: '簡単な自己紹介、スキル、そして得意なことです。',
-      location: 'Jakarta, Indonesia',
+      location: 'インドネシア・東ジャワ州ブリタール',
       photoAlt: 'AFUのプロフェッショナルなイラストポートレート — 必要なら実際の写真に差し替えてください',
       paragraphs: [
         'こんにちは。余白、読みやすいタイポグラフィ、自然な操作感など、細部にこだわる開発者です。',
@@ -392,6 +402,8 @@ export const content = {
       githubLabel: 'GitHub',
       linkedinValue: 'Fuadarben',
       githubValue: 'Fuadarben',
+      mapLabel: '場所',
+      mapOpen: 'Google マップで開く',
       note: '通常1〜2営業日以内に返信します。この文章もプレースホルダーなので、自由に変更してください。',
       form: {
         name: 'お名前',
@@ -446,7 +458,7 @@ export const content = {
       label: '关于我',
       heading: '简单介绍一下自己',
       description: '简短介绍、我的技能，以及我喜欢做的事。',
-      location: '雅加达，印度尼西亚',
+      location: '印度尼西亚，东爪哇省，勿里达',
       photoAlt: 'AFU 的职业形象插画 — 如有需要可替换为真实照片',
       paragraphs: [
         '你好！我是一名注重细节的开发者：恰到好处的间距、舒适的排版，以及自然的交互体验。',
@@ -472,6 +484,8 @@ export const content = {
       githubLabel: 'GitHub',
       linkedinValue: 'Fuadarben',
       githubValue: 'Fuadarben',
+      mapLabel: '位置',
+      mapOpen: '在谷歌地图中打开',
       note: '我通常会在 1–2 个工作日内回复。这段文字同样是占位内容，欢迎自行调整。',
       form: {
         name: '姓名',

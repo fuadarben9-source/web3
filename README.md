@@ -28,6 +28,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 | Foto profil | `src/data/portfolio.js` → `personal.photo` | Letakkan gambar di `public/images/`, lalu isi path mis. `/images/foto-saya.jpg` |
 | Profesi, deskripsi hero, tombol, teks menu, dll. | `src/data/portfolio.js` | `content.id`, `content.en`, `content.ja`, `content.zh` |
 | Lokasi, paragraf "Tentang", angka statistik | `src/data/portfolio.js` | `content.<bahasa>.about` dan `about` |
+| Titik peta lokasi | `src/data/portfolio.js` | `location` (koordinat `lat` / `lng`) |
 | Daftar skill | `src/data/portfolio.js` | `skillGroups` |
 | Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
 | Judul tab browser & meta description | `src/data/portfolio.js` | `content.<bahasa>.meta` |
@@ -46,6 +47,8 @@ Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `cont
 Foto profil saat ini adalah ilustrasi vektor `public/images/profile-afu.svg`. Gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`), dan avatar lama tetap tersimpan sebagai `avatar.svg`. Silakan timpa dengan gambar sendiri dan sesuaikan path-nya di file data.
 
 > Formulir kontak mengirim pesan sungguhan ke `personal.email` melalui [Web3Forms](https://web3forms.com/). Access key-nya ada di `WEB3FORMS_ACCESS_KEY` pada `src/components/Contact.jsx`—aman dipublikasikan karena hanya berfungsi sebagai alias email tujuan. Jika pengiriman gagal, pengunjung bisa langsung memakai tautan email yang muncul di pesan error.
+
+> Peta di bagian Kontak memakai [OpenStreetMap](https://www.openstreetmap.org/) (gratis, tanpa API key). Ubah `location.lat` dan `location.lng` di `src/data/portfolio.js` untuk memindahkan titiknya; teks alamatnya ada di `content.<bahasa>.about.location`.
 
 ## Struktur folder
 
