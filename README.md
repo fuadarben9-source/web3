@@ -46,6 +46,12 @@ Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `cont
 
 Foto profil saat ini adalah ilustrasi vektor `public/images/profile-afu.svg`. Gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`), dan avatar lama tetap tersimpan sebagai `avatar.svg`. Silakan timpa dengan gambar sendiri dan sesuaikan path-nya di file data.
 
+### Mengganti foto profil
+
+1. Simpan foto Anda di folder `public/images/` dengan nama sederhana, misalnya `foto-saya.jpg` (huruf kecil, tanpa spasi).
+2. Buka `src/data/portfolio.js`, lalu ubah `personal.photo` menjadi `'/images/foto-saya.jpg'`.
+3. Format JPG, PNG, dan WebP didukung. Rasio ideal **4:5** (misalnya 800×1000 px), karena bingkai foto memotong gambar secara otomatis (`object-cover`).
+
 > Formulir kontak mengirim pesan sungguhan ke `personal.email` melalui [Web3Forms](https://web3forms.com/). Access key-nya ada di `WEB3FORMS_ACCESS_KEY` pada `src/components/Contact.jsx`—aman dipublikasikan karena hanya berfungsi sebagai alias email tujuan. Jika pengiriman gagal, pengunjung bisa langsung memakai tautan email yang muncul di pesan error.
 
 > Peta di bagian Kontak memakai [OpenStreetMap](https://www.openstreetmap.org/) (gratis, tanpa API key). Ubah `location.lat` dan `location.lng` di `src/data/portfolio.js` untuk memindahkan titiknya; teks alamatnya ada di `content.<bahasa>.about.location`.

@@ -47,7 +47,7 @@ export const personal = {
   email: 'fuadarben@gmail.com',
   linkedin: 'https://www.linkedin.com/in/fuadarben',
   github: 'https://github.com/fuadarben9-source',
-  photo: '/images/profile-afu.svg', // 👉 GANTI: letakkan foto di public/images/
+  photo: '/images/profile-afu.svg', // 👉 GANTI: letakkan foto di public/images/ lalu ubah path ini
 }
 
 // Koordinat lokasi untuk peta di bagian kontak -------------------
@@ -208,7 +208,7 @@ export const content = {
       heading: 'Sedikit tentang saya',
       description: 'Perkenalan singkat, keahlian, dan hal yang saya suka kerjakan.',
       location: 'Blitar, Jawa Timur, Indonesia', // Sesuai koordinat peta
-      photoAlt: 'Ilustrasi profil profesional AFU — ganti dengan foto asli jika diinginkan',
+      photoAlt: 'Foto profil AFU',
       paragraphs: [
         'Halo! Saya developer sekaligus Network Engineer yang tertarik pada detail kecil: jaringan, tipografi yang enak dibaca, dan interaksi yang terasa alami.',
         'Sehari-hari saya bekerja sebagai karyawan swasta di bagian NOC (Network Operations Center) di sebuah perusahaan, memantau dan menjaga jaringan tetap stabil. Di luar pekerjaan, saya suka mempelajari desain antarmuka dan menulis catatan tentang frontend, terutama soal membuat tampilan yang rapi, nyaman dibaca, dan mudah digunakan.',
@@ -292,7 +292,7 @@ export const content = {
       heading: 'A little about me',
       description: 'A short introduction, my skills, and what I like to work on.',
       location: 'Blitar, East Java, Indonesia',
-      photoAlt: 'Professional illustrated portrait of AFU — replace with a real photo if you like',
+      photoAlt: 'Photo of AFU',
       paragraphs: [
         "Hi! I'm a developer and Network Engineer who cares about the little details: networks, typography that reads well, and interactions that feel natural.",
         'Day to day I work as a private-sector employee in the NOC (Network Operations Center) of a company, monitoring and keeping the network stable. Outside of work, I enjoy studying interface design and writing notes about frontend development, especially about making interfaces clean, comfortable to read, and easy to use.',
@@ -376,7 +376,7 @@ export const content = {
       heading: '私について',
       description: '簡単な自己紹介、スキル、そして得意なことです。',
       location: 'インドネシア・東ジャワ州ブリタール',
-      photoAlt: 'AFUのプロフェッショナルなイラストポートレート — 必要なら実際の写真に差し替えてください',
+      photoAlt: 'AFUのプロフィール写真',
       paragraphs: [
         'こんにちは。私は開発者であり、ネットワークエンジニアでもあります。ネットワーク、読みやすいタイポグラフィ、自然な操作感といった細部にこだわっています。',
         '普段は企業のNOC（ネットワークオペレーションセンター）で社員として働き、ネットワークを監視して安定稼働を支えています。仕事以外ではUIデザインを学び、フロントエンド、特に見やすく読みやすく使いやすい画面づくりについてのメモを書いています。',
@@ -459,7 +459,7 @@ export const content = {
       heading: '简单介绍一下自己',
       description: '简短介绍、我的技能，以及我喜欢做的事。',
       location: '印度尼西亚，东爪哇省，勿里达',
-      photoAlt: 'AFU 的职业形象插画 — 如有需要可替换为真实照片',
+      photoAlt: 'AFU 的个人照片',
       paragraphs: [
         '你好！我是一名开发者，同时也是一名网络工程师，注重细节：网络、舒适的排版，以及自然的交互体验。',
         '日常我在一家公司的 NOC（网络运营中心）工作，负责监控并保障网络稳定运行。工作之余，我喜欢研究界面设计，并记录前端相关的心得，尤其是如何打造整洁、易读、易用的界面。',
