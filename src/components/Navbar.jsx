@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react'
 import { navItems, personal } from '../data/portfolio.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
-import { CloseIcon, MenuIcon } from './icons.jsx'
+import {
+  ArrowUpRight,
+  ChevronDownIcon,
+  CloseIcon,
+  MenuIcon,
+} from './icons.jsx'
 
 export default function Navbar() {
   const { t } = useLanguage()
@@ -58,22 +63,45 @@ export default function Navbar() {
         </a>
 
         {/* Menu desktop */}
-        <ul className="hidden items-center gap-7 md:flex lg:gap-9">
-          {navItems.map(({ key, href }) => (
-            <li key={href}>
+        <ul className="hidden items-center gap-6 md:flex lg:gap-8">
+          {navItems.map(({ key, href, children }) => (
+            <li key={href} className="group relative">
               <a
                 href={href}
-                className={`relative py-2 text-sm font-medium transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                aria-haspopup={children ? 'true' : undefined}
+                className={`relative flex items-center gap-1 py-2 text-sm font-medium transition-colors duration-200 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   active === href ? 'text-ink' : 'text-muted'
                 }`}
               >
                 {t(`nav.${key}`)}
+                {children && (
+                  <ChevronDownIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                )}
                 <span
                   className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-accent transition-transform duration-300 ${
                     active === href ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
               </a>
+
+              {/* Submenu (mis. Materi → Mikrotik / Bahasa / Lain-lain) */}
+              {children && (
+                <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <ul className="w-44 rounded-xl border border-ink/5 bg-paper p-2 shadow-soft">
+                    {children.map((child) => (
+                      <li key={child.href}>
+                        <a
+                          href={child.href}
+                          className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted transition-colors duration-200 hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          {t(`nav.${child.key}`)}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -105,11 +133,13 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         className={`overflow-hidden border-t border-ink/5 bg-paper/95 backdrop-blur-md transition-all duration-300 md:hidden ${
-          open ? 'max-h-96 opacity-100' : 'max-h-0 border-t-transparent opacity-0'
+          open
+            ? 'max-h-[calc(100vh-5rem)] overflow-y-auto opacity-100'
+            : 'max-h-0 border-t-transparent opacity-0'
         }`}
       >
         <ul className="container-page flex flex-col py-3">
-          {navItems.map(({ key, href }) => (
+          {navItems.map(({ key, href, children }) => (
             <li key={href}>
               <a
                 href={href}
@@ -120,6 +150,22 @@ export default function Navbar() {
               >
                 {t(`nav.${key}`)}
               </a>
+
+              {children && (
+                <ul className="mb-2 ml-4 border-l border-ink/10 pl-4">
+                  {children.map((child) => (
+                    <li key={child.href}>
+                      <a
+                        href={child.href}
+                        onClick={() => setOpen(false)}
+                        className="block py-2 text-sm text-muted transition-colors hover:text-accent"
+                      >
+                        {t(`nav.${child.key}`)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

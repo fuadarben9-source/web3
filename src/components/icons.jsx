@@ -68,6 +68,27 @@ export function MapPinIcon({ className = 'h-5 w-5' }) {
   )
 }
 
+export function RouterIcon({ className = 'h-5 w-5' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <rect x="3" y="12" width="18" height="7" rx="2" />
+      <path d="M7 15.5h.01M10 15.5h.01M17 15.5h1" />
+      <path d="M6 12V9M18 12V9" />
+      <path d="M6 6.5V5M18 6.5V5" />
+    </svg>
+  )
+}
+
+export function BookIcon({ className = 'h-5 w-5' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z" />
+      <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20" />
+      <path d="M8 7h8" />
+    </svg>
+  )
+}
+
 export function SendIcon({ className = 'h-4 w-4' }) {
   return (
     <svg {...strokeProps} className={className}>

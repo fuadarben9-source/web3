@@ -25,10 +25,21 @@ export const languages = [
 export const defaultLanguage = 'id'
 
 // Menu navbar: `key` dipakai untuk mengambil terjemahan nav.<key>
+// Item dengan `children` tampil sebagai dropdown (mis. Materi).
 export const navItems = [
   { key: 'beranda', href: '#beranda' },
   { key: 'tentang', href: '#tentang' },
   { key: 'proyek', href: '#proyek' },
+  { key: 'hobby', href: '#hobby' },
+  {
+    key: 'materi',
+    href: '#materi',
+    children: [
+      { key: 'mikrotik', href: '#materi-mikrotik' },
+      { key: 'bahasa', href: '#materi-bahasa' },
+      { key: 'lainnya', href: '#materi-lainnya' },
+    ],
+  },
   { key: 'kontak', href: '#kontak' },
 ]
 
@@ -184,6 +195,11 @@ export const content = {
       beranda: 'Beranda',
       tentang: 'Tentang',
       proyek: 'Proyek',
+      hobby: 'Hobby',
+      materi: 'Materi',
+      mikrotik: 'Mikrotik',
+      bahasa: 'Bahasa',
+      lainnya: 'Lain-lain',
       kontak: 'Kontak',
       talk: 'Mari bicara',
       openMenu: 'Buka menu',
@@ -223,6 +239,102 @@ export const content = {
       demo: 'Demo',
       source: 'Kode sumber',
       imageAltPrefix: 'Ilustrasi proyek',
+    },
+    hobby: {
+      label: 'Hobby',
+      heading: 'Hal yang saya nikmati',
+      description:
+        'Aktivitas di luar pekerjaan yang membuat saya tetap penasaran dan terus belajar.',
+      items: [
+        {
+          title: 'Jaringan & Homelab',
+          description:
+            'Merakit lab kecil di rumah, mencoba konfigurasi router, VLAN, dan memantau lalu lintas jaringan.',
+        },
+        {
+          title: 'Desain Antarmuka',
+          description:
+            'Mengumpulkan referensi layout, tipografi, dan warna, lalu mengubahnya menjadi tampilan yang rapi.',
+        },
+        {
+          title: 'Menulis Catatan',
+          description:
+            'Mencatat pelajaran seputar jaringan dan frontend agar lebih mudah dipahami dan dibagikan.',
+        },
+      ],
+    },
+    materi: {
+      label: 'Materi',
+      heading: 'Catatan & materi belajar',
+      description:
+        'Kumpulan catatan yang saya susun sambil belajar. Pilih kategori di bawah atau lewat menu Materi.',
+      soon: 'Segera',
+      groups: [
+        {
+          key: 'mikrotik',
+          title: 'Mikrotik',
+          description: 'Dasar RouterOS sampai konfigurasi jaringan sehari-hari.',
+          items: [
+            {
+              title: 'Dasar RouterOS',
+              description: 'Mengenal WinBox, IP address, DHCP, dan routing dasar.',
+            },
+            {
+              title: 'VLAN & Bridge',
+              description:
+                'Memisahkan jaringan dengan VLAN dan menghubungkannya lewat bridge.',
+            },
+            {
+              title: 'Firewall & NAT',
+              description: 'Mengatur filter, NAT, dan keamanan dasar pada RouterOS.',
+            },
+          ],
+        },
+        {
+          key: 'bahasa',
+          title: 'Bahasa',
+          description: 'Istilah teknis dan latihan menulis yang jelas.',
+          items: [
+            {
+              title: 'Istilah Teknis IT',
+              description:
+                'Kumpulan istilah jaringan dan pemrograman beserta artinya.',
+            },
+            {
+              title: 'Tata Bahasa Praktis',
+              description:
+                'Catatan grammar yang sering dipakai saat menulis email dan dokumentasi.',
+            },
+            {
+              title: 'Latihan Menulis',
+              description:
+                'Contoh kalimat dan latihan singkat untuk menulis teknis.',
+            },
+          ],
+        },
+        {
+          key: 'lainnya',
+          title: 'Lain-lain',
+          description: 'Catatan kerja, sumber belajar, dan topik bebas.',
+          items: [
+            {
+              title: 'Tips Karier NOC',
+              description:
+                'Pengalaman dan pelajaran selama bekerja di Network Operations Center.',
+            },
+            {
+              title: 'Sumber Belajar',
+              description:
+                'Daftar situs, video, dan buku untuk belajar jaringan dan frontend.',
+            },
+            {
+              title: 'Catatan Desain UI',
+              description:
+                'Prinsip layout, warna, dan tipografi yang saya pakai di proyek pribadi.',
+            },
+          ],
+        },
+      ],
     },
     contact: {
       label: 'Kontak',
@@ -268,6 +380,11 @@ export const content = {
       beranda: 'Home',
       tentang: 'About',
       proyek: 'Projects',
+      hobby: 'Hobbies',
+      materi: 'Materials',
+      mikrotik: 'MikroTik',
+      bahasa: 'Language',
+      lainnya: 'Others',
       kontak: 'Contact',
       talk: "Let's talk",
       openMenu: 'Open menu',
@@ -307,6 +424,104 @@ export const content = {
       demo: 'Live demo',
       source: 'Source code',
       imageAltPrefix: 'Illustration of project',
+    },
+    hobby: {
+      label: 'Hobbies',
+      heading: 'Things I enjoy',
+      description:
+        'Activities outside work that keep me curious and always learning.',
+      items: [
+        {
+          title: 'Networking & Homelab',
+          description:
+            'Building a small home lab, experimenting with router configuration, VLANs, and monitoring network traffic.',
+        },
+        {
+          title: 'Interface Design',
+          description:
+            'Collecting references for layout, typography, and color, then turning them into clean interfaces.',
+        },
+        {
+          title: 'Writing Notes',
+          description:
+            'Writing down lessons about networking and frontend so they are easier to understand and share.',
+        },
+      ],
+    },
+    materi: {
+      label: 'Materials',
+      heading: 'Notes & learning materials',
+      description:
+        'A collection of notes I put together while learning. Pick a category below or from the Materials menu.',
+      soon: 'Soon',
+      groups: [
+        {
+          key: 'mikrotik',
+          title: 'MikroTik',
+          description: 'From RouterOS basics to everyday network configuration.',
+          items: [
+            {
+              title: 'RouterOS Basics',
+              description:
+                'Getting to know WinBox, IP addressing, DHCP, and basic routing.',
+            },
+            {
+              title: 'VLAN & Bridge',
+              description:
+                'Separating networks with VLANs and connecting them through a bridge.',
+            },
+            {
+              title: 'Firewall & NAT',
+              description:
+                'Setting up filters, NAT, and basic security on RouterOS.',
+            },
+          ],
+        },
+        {
+          key: 'bahasa',
+          title: 'Language',
+          description: 'Technical terms and clear writing practice.',
+          items: [
+            {
+              title: 'IT Technical Terms',
+              description:
+                'A collection of networking and programming terms with their meanings.',
+            },
+            {
+              title: 'Practical Grammar',
+              description:
+                'Grammar notes I often use when writing emails and documentation.',
+            },
+            {
+              title: 'Writing Practice',
+              description:
+                'Example sentences and short exercises for technical writing.',
+            },
+          ],
+        },
+        {
+          key: 'lainnya',
+          title: 'Others',
+          description: 'Work notes, learning resources, and free topics.',
+          items: [
+            {
+              title: 'NOC Career Tips',
+              description:
+                'Experience and lessons from working in a Network Operations Center.',
+            },
+            {
+              title: 'Learning Resources',
+              description:
+                'Websites, videos, and books for learning networking and frontend.',
+            },
+            {
+              title: 'UI Design Notes',
+              description:
+                'Layout, color, and typography principles I use in personal projects.',
+            },
+          ],
+        },
+      ],
     },
     contact: {
       label: 'Contact',
@@ -352,6 +567,11 @@ export const content = {
       beranda: 'ホーム',
       tentang: '自己紹介',
       proyek: 'プロジェクト',
+      hobby: '趣味',
+      materi: '教材',
+      mikrotik: 'MikroTik',
+      bahasa: '言語',
+      lainnya: 'その他',
       kontak: 'お問い合わせ',
       talk: 'お話ししましょう',
       openMenu: 'メニューを開く',
@@ -391,6 +611,100 @@ export const content = {
       demo: 'デモを見る',
       source: 'ソースコード',
       imageAltPrefix: 'プロジェクトのイラスト',
+    },
+    hobby: {
+      label: '趣味',
+      heading: '好きなこと',
+      description: '仕事以外で好奇心を持ち続け、学びにつながる活動です。',
+      items: [
+        {
+          title: 'ネットワークとホームラボ',
+          description:
+            '自宅に小さなラボを作り、ルーター設定やVLAN、通信の監視を試しています。',
+        },
+        {
+          title: 'UIデザイン',
+          description:
+            'レイアウト、タイポグラフィ、配色の参考を集め、整った画面に落とし込むのが好きです。',
+        },
+        {
+          title: 'ノートを書く',
+          description:
+            'ネットワークやフロントエンドで学んだことを、わかりやすく共有できるよう記録しています。',
+        },
+      ],
+    },
+    materi: {
+      label: '教材',
+      heading: 'ノートと学習教材',
+      description:
+        '学びながらまとめたノートです。下のカテゴリ、または「教材」メニューから選べます。',
+      soon: '準備中',
+      groups: [
+        {
+          key: 'mikrotik',
+          title: 'MikroTik',
+          description: 'RouterOSの基礎から日々のネットワーク設定まで。',
+          items: [
+            {
+              title: 'RouterOSの基礎',
+              description:
+                'WinBox、IPアドレス、DHCP、基本的なルーティングを学びます。',
+            },
+            {
+              title: 'VLANとブリッジ',
+              description: 'VLANでネットワークを分け、ブリッジで接続します。',
+            },
+            {
+              title: 'ファイアウォールとNAT',
+              description:
+                'RouterOSでフィルタ、NAT、基本的なセキュリティを設定します。',
+            },
+          ],
+        },
+        {
+          key: 'bahasa',
+          title: '言語',
+          description: '技術用語と、わかりやすい文章の練習。',
+          items: [
+            {
+              title: 'IT技術用語',
+              description: 'ネットワークとプログラミングの用語と意味をまとめます。',
+            },
+            {
+              title: '実践的な文法',
+              description:
+                'メールやドキュメントを書くときによく使う文法のメモ。',
+            },
+            {
+              title: 'ライティング練習',
+              description: '技術文書を書くための例文と短い練習。',
+            },
+          ],
+        },
+        {
+          key: 'lainnya',
+          title: 'その他',
+          description: '仕事のメモ、学習リソース、自由なテーマ。',
+          items: [
+            {
+              title: 'NOCキャリアのヒント',
+              description:
+                'ネットワークオペレーションセンターで働いて得た経験と学び。',
+            },
+            {
+              title: '学習リソース',
+              description:
+                'ネットワークとフロントエンドを学ぶためのサイト、動画、書籍。',
+            },
+            {
+              title: 'UIデザインのメモ',
+              description:
+                '個人プロジェクトで使っているレイアウト、配色、タイポグラフィの原則。',
+            },
+          ],
+        },
+      ],
     },
     contact: {
       label: 'お問い合わせ',
@@ -435,6 +749,11 @@ export const content = {
       beranda: '首页',
       tentang: '关于',
       proyek: '项目',
+      hobby: '爱好',
+      materi: '资料',
+      mikrotik: 'MikroTik',
+      bahasa: '语言',
+      lainnya: '其他',
       kontak: '联系',
       talk: '聊聊吧',
       openMenu: '打开菜单',
@@ -474,6 +793,94 @@ export const content = {
       demo: '在线演示',
       source: '源代码',
       imageAltPrefix: '项目插图',
+    },
+    hobby: {
+      label: '爱好',
+      heading: '我喜欢的事',
+      description: '工作之外让我保持好奇、不断学习的活动。',
+      items: [
+        {
+          title: '网络与家庭实验室',
+          description:
+            '在家里搭建小型实验室，尝试路由器配置、VLAN，并监控网络流量。',
+        },
+        {
+          title: '界面设计',
+          description:
+            '收集布局、排版和配色的参考，再把它们变成整洁的界面。',
+        },
+        {
+          title: '写笔记',
+          description:
+            '记录网络和前端方面的学习心得，让知识更容易理解和分享。',
+        },
+      ],
+    },
+    materi: {
+      label: '资料',
+      heading: '笔记与学习资料',
+      description:
+        '我在学习过程中整理的笔记。可从下方分类或“资料”菜单中选择。',
+      soon: '即将推出',
+      groups: [
+        {
+          key: 'mikrotik',
+          title: 'MikroTik',
+          description: '从 RouterOS 基础到日常网络配置。',
+          items: [
+            {
+              title: 'RouterOS 基础',
+              description: '认识 WinBox、IP 地址、DHCP 和基础路由。',
+            },
+            {
+              title: 'VLAN 与网桥',
+              description: '用 VLAN 划分网络，并通过网桥连接。',
+            },
+            {
+              title: '防火墙与 NAT',
+              description: '在 RouterOS 上设置过滤、NAT 和基础安全。',
+            },
+          ],
+        },
+        {
+          key: 'bahasa',
+          title: '语言',
+          description: '技术术语与清晰的写作练习。',
+          items: [
+            {
+              title: 'IT 技术术语',
+              description: '网络与编程术语及其含义的整理。',
+            },
+            {
+              title: '实用语法',
+              description: '写邮件和文档时常用的语法笔记。',
+            },
+            {
+              title: '写作练习',
+              description: '用于技术写作的例句和简短练习。',
+            },
+          ],
+        },
+        {
+          key: 'lainnya',
+          title: '其他',
+          description: '工作笔记、学习资源和自由话题。',
+          items: [
+            {
+              title: 'NOC 职业建议',
+              description: '在网络运营中心工作的经验与收获。',
+            },
+            {
+              title: '学习资源',
+              description: '学习网络和前端的网站、视频与书籍。',
+            },
+            {
+              title: 'UI 设计笔记',
+              description: '我在个人项目中使用的布局、配色和排版原则。',
+            },
+          ],
+        },
+      ],
     },
     contact: {
       label: '联系',

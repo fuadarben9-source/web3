@@ -99,7 +99,7 @@ export default function Contact() {
     <section id="kontak" className="bg-white py-24 sm:py-32">
       <div className="container-page">
         <SectionHeading
-          number="03"
+          number="05"
           label={t('contact.label')}
           title={t('contact.heading')}
           description={t('contact.description')}
