@@ -51,6 +51,7 @@ export default function Materi() {
                   <ul className="mt-6 flex-1 divide-y divide-ink/5 border-t border-ink/5">
                     {group.items.map((item) => {
                       const isExternal = item.url?.startsWith('http')
+                      const opensNewTab = isExternal || item.newTab
 
                       return (
                         <li key={item.title} className="py-4">
@@ -58,12 +59,12 @@ export default function Materi() {
                             {item.url ? (
                               <a
                                 href={item.url}
-                                target={isExternal ? '_blank' : undefined}
-                                rel={isExternal ? 'noreferrer' : undefined}
+                                target={opensNewTab ? '_blank' : undefined}
+                                rel={opensNewTab ? 'noreferrer' : undefined}
                                 className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
                               >
                                 {item.title}
-                                {isExternal ? (
+                                {opensNewTab ? (
                                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                                 ) : (
                                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />

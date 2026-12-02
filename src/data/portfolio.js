@@ -287,6 +287,13 @@ export const content = {
           description: 'Dasar RouterOS sampai konfigurasi jaringan sehari-hari.',
           items: [
             {
+              title: 'Materi MTCNA Lengkap',
+              description:
+                'Panduan lengkap MTCNA: dasar jaringan, RouterOS, DHCP, routing, wireless, firewall, QoS, tunnel, dan latihan soal.',
+              url: '/images/materi-mtcna.html',
+              newTab: true,
+            },
+            {
               title: 'Dasar RouterOS',
               description: 'Mengenal WinBox, IP address, DHCP, dan routing dasar.',
             },
@@ -540,6 +547,13 @@ export const content = {
           title: 'MikroTik',
           description: 'From RouterOS basics to everyday network configuration.',
           items: [
+            {
+              title: 'Complete MTCNA Guide',
+              description:
+                'A complete MTCNA guide: networking basics, RouterOS, DHCP, routing, wireless, firewall, QoS, tunnels, and practice questions.',
+              url: '/images/materi-mtcna.html',
+              newTab: true,
+            },
             {
               title: 'RouterOS Basics',
               description:
@@ -796,6 +810,13 @@ export const content = {
           description: 'RouterOSの基礎から日々のネットワーク設定まで。',
           items: [
             {
+              title: 'MTCNA 完全ガイド',
+              description:
+                'ネットワーク基礎、RouterOS、DHCP、ルーティング、無線、ファイアウォール、QoS、トンネル、練習問題を収録した完全ガイド。',
+              url: '/images/materi-mtcna.html',
+              newTab: true,
+            },
+            {
               title: 'RouterOSの基礎',
               description:
                 'WinBox、IPアドレス、DHCP、基本的なルーティングを学びます。',
@@ -1044,6 +1065,13 @@ export const content = {
           title: 'MikroTik',
           description: '从 RouterOS 基础到日常网络配置。',
           items: [
+            {
+              title: 'MTCNA 完整指南',
+              description:
+                '收录网络基础、RouterOS、DHCP、路由、无线、防火墙、QoS、隧道和练习题的完整学习指南。',
+              url: '/images/materi-mtcna.html',
+              newTab: true,
+            },
             {
               title: 'RouterOS 基础',
               description: '认识 WinBox、IP 地址、DHCP 和基础路由。',

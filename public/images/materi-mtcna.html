@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi MTCNA Lengkap</title>
+<meta name="description" content="Panduan belajar MTCNA (MikroTik Certified Network Associate) lengkap dengan contoh perintah RouterOS, cheat sheet, dan latihan soal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf9f5; --surface:#ffffff; --fg:#1c1c1e; --muted:#66666b; --line:#e6e1d6;
+  --accent:#0a58ff; --accent-soft:#e8efff;
+  --code-bg:#f3f0e8; --code-fg:#2a2a2e;
+  --tip:#0f7b4b; --tip-bg:#e7f5ee;
+  --warn:#9a5600; --warn-bg:#fff2dd;
+  --exam:#6a3df0; --exam-bg:#efe9ff;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --side:288px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121316; --surface:#1a1b20; --fg:#e9e7e2; --muted:#9b9aa1; --line:#2b2c33;
+    --accent:#7aa2ff; --accent-soft:#1c2540;
+    --code-bg:#1d1e24; --code-fg:#e4e2dc;
+    --tip:#5fd39b; --tip-bg:#14271f;
+    --warn:#f0b35c; --warn-bg:#2a2112;
+    --exam:#b39cff; --exam-bg:#221c3a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121316; --surface:#1a1b20; --fg:#e9e7e2; --muted:#9b9aa1; --line:#2b2c33;
+  --accent:#7aa2ff; --accent-soft:#1c2540;
+  --code-bg:#1d1e24; --code-fg:#e4e2dc;
+  --tip:#5fd39b; --tip-bg:#14271f;
+  --warn:#f0b35c; --warn-bg:#2a2112;
+  --exam:#b39cff; --exam-bg:#221c3a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);
+  font-size:clamp(17px,.35vw + 16px,19px);line-height:1.75;font-optical-sizing:auto;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+
+/* progress */
+#bar{position:fixed;inset:0 0 auto 0;height:3px;background:transparent;z-index:50}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+
+/* top bar (mobile) */
+.top{position:sticky;top:0;z-index:40;display:none;align-items:center;gap:12px;padding:10px 16px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  font-family:var(--sans);font-size:14px}
+.top b{font-weight:600}
+.btn{font:500 13px/1 var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* layout */
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px 40px;border-right:1px solid var(--line);
+  font-family:var(--sans);font-size:14px;background:var(--bg)}
+.brand{font-weight:700;font-size:17px;letter-spacing:-.01em;margin:0 0 2px}
+.brand-sub{color:var(--muted);font-size:12.5px;margin:0 0 16px}
+.back{display:inline-block;font-family:var(--sans);font-size:12.5px;color:var(--muted);
+  text-decoration:none;margin:0 0 14px}
+.back:hover{color:var(--accent)}
+.side .tools{display:flex;gap:8px;margin-bottom:16px}
+.meter{margin:0 0 14px;color:var(--muted);font-size:12.5px}
+.meter span{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter span i{display:block;height:100%;width:0;background:var(--tip);transition:width .25s}
+.side nav a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;color:var(--fg);
+  text-decoration:none;line-height:1.35}
+.side nav a em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;min-width:1.6em}
+.side nav a:hover{background:var(--accent-soft)}
+.side nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side nav a.done::after{content:"✓";margin-left:auto;color:var(--tip);font-weight:700}
+
+main{padding:56px clamp(20px,5vw,64px) 120px}
+.wrap{max-width:46rem;margin:0 auto}
+
+/* hero */
+.hero{padding:8px 0 44px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.hero h1{font:700 clamp(34px,5vw,52px)/1.08 var(--sans);letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.hero p.lead{font-size:1.15em;color:var(--muted);margin:0;max-width:38em;text-wrap:pretty}
+
+/* modules */
+.module{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+.module:last-of-type{border-bottom:0}
+.mhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.mnum{font:600 13px/1 var(--sans);color:var(--accent);letter-spacing:.08em}
+.done-ck{font:500 13px/1 var(--sans);color:var(--muted);display:inline-flex;gap:8px;align-items:center;cursor:pointer;user-select:none}
+.done-ck input{accent-color:var(--tip);width:16px;height:16px}
+h2{font:700 clamp(26px,3.2vw,34px)/1.18 var(--sans);letter-spacing:-.022em;margin:6px 0 18px;text-wrap:balance}
+h3{font:650 20px/1.3 var(--sans);letter-spacing:-.01em;margin:38px 0 10px}
+h4{font:600 15px/1.3 var(--sans);letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+p{margin:0 0 1.05em;text-wrap:pretty;hyphens:auto}
+ul,ol{margin:0 0 1.2em;padding-left:1.35em}
+li{margin:.3em 0;text-wrap:pretty}
+li::marker{color:var(--muted)}
+strong{font-weight:600}
+code{font-family:var(--mono);font-size:.84em;background:var(--code-bg);padding:.14em .4em;border-radius:5px;color:var(--code-fg);
+  word-break:break-word}
+pre{position:relative;margin:1.1em 0 1.4em;background:var(--code-bg);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;overflow:auto;font-family:var(--mono);font-size:13.5px;line-height:1.65;tab-size:2;
+  -webkit-overflow-scrolling:touch}
+pre code{background:none;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+pre.diagram{background:transparent;border-style:dashed}
+pre .cp{position:absolute;top:8px;right:8px;font:500 12px/1 var(--sans);padding:6px 9px;border-radius:7px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.0;transition:opacity .15s}
+pre:hover .cp,pre:focus-within .cp,pre .cp:focus-visible{opacity:1}
+@media (hover:none){pre .cp{opacity:1}}
+pre .cp:hover{color:var(--accent);border-color:var(--accent)}
+
+.callout{margin:1.4em 0;padding:14px 18px 14px 18px;border-radius:12px;border:1px solid transparent;font-size:.95em}
+.callout>b.label{display:block;font:700 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.tip{background:var(--tip-bg);color:var(--fg)} .callout.tip>b.label{color:var(--tip)}
+.callout.warn{background:var(--warn-bg)} .callout.warn>b.label{color:var(--warn)}
+.callout.exam{background:var(--exam-bg)} .callout.exam>b.label{color:var(--exam)}
+
+dl.kv{margin:1em 0 1.4em;display:grid;gap:0;border-top:1px solid var(--line)}
+dl.kv>div{padding:12px 0;border-bottom:1px solid var(--line)}
+dl.kv dt{font:600 15px/1.4 var(--sans);margin:0 0 2px}
+dl.kv dd{margin:0;color:var(--fg)}
+dl.kv dt code{font-size:.9em}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:1.2em 0 1.6em;padding:0;list-style:none}
+.cards li{margin:0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:.93em;line-height:1.55}
+.cards li b{display:block;font:600 14.5px/1.3 var(--sans);margin-bottom:4px}
+
+/* quiz */
+.qtools{display:flex;gap:8px;margin:0 0 14px}
+details.q{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;overflow:hidden}
+details.q summary{cursor:pointer;padding:14px 18px;font:500 16px/1.5 var(--sans);list-style:none;display:flex;gap:12px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:attr(data-n);font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;min-width:1.8em}
+details.q[open] summary{border-bottom:1px solid var(--line);background:var(--accent-soft)}
+details.q .a{padding:14px 18px 4px 18px}
+details.q .a p:last-child{margin-bottom:12px}
+
+footer{max-width:46rem;margin:56px auto 0;color:var(--muted);font:14px/1.6 var(--sans)}
+
+/* responsive */
+@media (max-width:900px){
+  .shell{display:block}
+  .top{display:flex}
+  .side{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:60;transform:translateX(-102%);
+    transition:transform .22s ease;box-shadow:0 0 0 100vmax transparent;height:100dvh}
+  body.open .side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+  main{padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  .side,.top,#bar,.cp,.done-ck,.qtools{display:none!important}
+  .shell{display:block} body{background:#fff;color:#000;font-size:11pt}
+  pre{white-space:pre-wrap;border:1px solid #ccc;background:#f6f6f6;page-break-inside:avoid}
+  .module{page-break-before:auto} main{padding:0}
+  details.q .a{display:block}
+}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+
+<div class="top">
+  <button class="btn" id="menuBtn" aria-label="Buka daftar modul">☰ Modul</button>
+  <b>Materi MTCNA</b>
+  <a class="btn" href="../#materi-mikrotik" aria-label="Kembali ke portofolio" title="Kembali ke portofolio">&larr;</a>
+  <span style="margin-left:auto" class="meter-mini" id="miniMeter"></span>
+</div>
+
+<div class="shell">
+<aside class="side" id="side" aria-label="Daftar modul">
+  <p class="brand">Materi MTCNA</p>
+  <p class="brand-sub">MikroTik Certified Network Associate</p>
+  <a class="back" href="../#materi-mikrotik">&larr; Kembali ke portofolio</a>
+  <div class="tools">
+    <button class="btn" id="themeBtn" type="button">Ganti tema</button>
+    <button class="btn" id="resetBtn" type="button" title="Hapus tanda selesai">Reset</button>
+  </div>
+  <div class="meter" id="meter">Progres belajar: <b id="meterTxt">0 / 0</b><span><i id="meterBar"></i></span></div>
+  <nav id="nav"></nav>
+</aside>
+
+<main>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Panduan belajar lengkap</p>
+  <h1>Materi MTCNA, dari dasar jaringan sampai tunnel</h1>
+  <p class="lead">Ringkasan konsep, contoh perintah RouterOS yang bisa langsung disalin, cheat sheet, dan latihan soal. Dibuat supaya enak dibaca berjam-jam dan mudah dipakai sebagai bahan lab.</p>
+</header>
+
+<!-- ===================== 00 ===================== -->
+<section class="module" id="m0" data-title="Pengantar dan peta belajar">
+  <div class="mhead"><span class="mnum">MODUL 00</span><label class="done-ck"><input type="checkbox" data-mod="m0"> Tandai selesai</label></div>
+  <h2>Pengantar dan peta belajar</h2>
+  <p>MTCNA adalah sertifikasi dasar dari MikroTik. Isinya menguji pemahaman kamu tentang cara kerja jaringan IP dan cara mengonfigurasi RouterOS untuk kebutuhan sehari-hari: akses internet, DHCP, bridging, routing statis, wireless, firewall dan NAT, pembatasan bandwidth, tunnel, serta alat bantu diagnosis. Sertifikasi ini juga menjadi pintu masuk ke sertifikasi lanjutan seperti MTCRE dan MTCINE.</p>
+
+  <h3>Topik yang dibahas</h3>
+  <ul class="cards">
+    <li><b>Dasar jaringan</b>OSI, MAC, ARP, IPv4, subnetting, port.</li>
+    <li><b>RouterOS</b>Lisensi, akses, CLI, paket, backup, reset.</li>
+    <li><b>DHCP dan ARP</b>Client, server, lease, mode ARP.</li>
+    <li><b>Bridge</b>Port, host table, STP/RSTP.</li>
+    <li><b>Routing</b>Statis, distance, failover, ECMP.</li>
+    <li><b>Wireless</b>Standar, kanal, mode, keamanan.</li>
+    <li><b>Firewall dan NAT</b>Filter, address list, srcnat, dstnat.</li>
+    <li><b>QoS</b>Simple queue, burst, PCQ.</li>
+    <li><b>Tunnel</b>PPPoE, PPTP, SSTP, EoIP, IPIP.</li>
+    <li><b>Tools</b>Torch, sniffer, netwatch, SNMP, log.</li>
+  </ul>
+
+  <h3>Cara belajar yang efektif</h3>
+  <ol>
+    <li><strong>Siapkan lab.</strong> Pakai RouterBOARD kalau punya, atau pasang <strong>CHR (Cloud Hosted Router)</strong> di VirtualBox, GNS3, atau EVE-NG. Winbox dipakai sebagai alat konfigurasi utama.</li>
+    <li><strong>Baca konsep, lalu langsung praktik.</strong> Setiap modul punya contoh perintah. Ketik ulang sendiri, jangan hanya menyalin.</li>
+    <li><strong>Sengaja bikin salah.</strong> Pasang rule firewall yang keliru, lalu perbaiki. Cara ini mempercepat pemahaman.</li>
+    <li><strong>Kerjakan latihan soal</strong> di modul 16 setelah semua modul selesai, lalu ulangi bagian yang masih lemah.</li>
+  </ol>
+
+  <h4>Saran jadwal 4 minggu</h4>
+  <ul>
+    <li>Minggu 1: modul 01 sampai 05 (dasar jaringan, RouterOS, konfigurasi dasar, ARP, DHCP).</li>
+    <li>Minggu 2: modul 06 sampai 08 (bridge, routing, wireless).</li>
+    <li>Minggu 3: modul 09 sampai 11 (firewall dan NAT, QoS, tunnel).</li>
+    <li>Minggu 4: modul 12 sampai 14, cheat sheet, lalu latihan soal dan simulasi lab mandiri.</li>
+  </ul>
+
+  <aside class="callout warn"><b class="label">Catatan versi</b>
+    <p>Contoh perintah mengikuti sintaks RouterOS yang umum dipakai (v6 dan v7). Beberapa hal berbeda di v7, misalnya wireless yang memakai paket <code>wifi</code> (<code>/interface wifi</code>) dan tampilan tabel routing. Kurikulum resmi bisa berubah, jadi cek outline terbaru dan ketentuan ujian (jumlah soal, durasi, nilai kelulusan) di situs resmi MikroTik.</p>
+  </aside>
+</section>
+
+<!-- ===================== 01 ===================== -->
+<section class="module" id="m1" data-title="Dasar jaringan">
+  <div class="mhead"><span class="mnum">MODUL 01</span><label class="done-ck"><input type="checkbox" data-mod="m1"> Tandai selesai</label></div>
+  <h2>Dasar jaringan</h2>
+  <p>Sebagian besar soal MTCNA sebenarnya menguji dasar ini. Kalau subnetting dan alur komunikasi antarperangkat sudah lancar, konfigurasi RouterOS terasa jauh lebih mudah.</p>
+
+  <h3>Model OSI dan TCP/IP</h3>
+  <ol>
+    <li><strong>Physical</strong>: kabel, sinyal, konektor. Perangkat: hub, repeater.</li>
+    <li><strong>Data Link</strong>: frame, alamat MAC, deteksi error. Perangkat: switch, bridge.</li>
+    <li><strong>Network</strong>: paket, alamat IP, routing. Perangkat: router.</li>
+    <li><strong>Transport</strong>: segmen (TCP) atau datagram (UDP), port.</li>
+    <li><strong>Session</strong>: mengatur sesi komunikasi.</li>
+    <li><strong>Presentation</strong>: format data, enkripsi, kompresi.</li>
+    <li><strong>Application</strong>: HTTP, DNS, DHCP, SSH, dan lain-lain.</li>
+  </ol>
+  <p>Model TCP/IP meringkasnya jadi empat lapis: Network Access (OSI 1-2), Internet (3), Transport (4), dan Application (5-7).</p>
+
+  <h3>Ethernet dan alamat MAC</h3>
+  <ul>
+    <li>Alamat MAC panjangnya 48 bit, ditulis heksadesimal, misalnya <code>64:D1:54:AA:BB:CC</code>. Tiga byte pertama adalah OUI (kode produsen).</li>
+    <li>Frame Ethernet berisi MAC tujuan, MAC sumber, tipe, data, dan FCS (pemeriksa error).</li>
+    <li>Switch belajar MAC address dari frame yang lewat dan menyimpannya di tabel MAC. Frame ke MAC yang belum dikenal akan dibanjirkan (flood) ke semua port.</li>
+    <li><strong>Broadcast domain</strong> dibatasi oleh router. <strong>Collision domain</strong> dibatasi oleh tiap port switch.</li>
+    <li>MTU Ethernet standar adalah 1500 byte.</li>
+  </ul>
+
+  <h3>Alamat IPv4</h3>
+  <p>IPv4 panjangnya 32 bit, ditulis dalam empat oktet. Alamat dibagi menjadi bagian <em>network</em> dan <em>host</em> oleh subnet mask atau prefix (notasi CIDR, misalnya <code>/24</code>).</p>
+  <h4>Rentang alamat khusus</h4>
+  <ul>
+    <li>Privat: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code></li>
+    <li>Loopback: <code>127.0.0.0/8</code></li>
+    <li>Link-local (APIPA): <code>169.254.0.0/16</code></li>
+    <li>Multicast: <code>224.0.0.0/4</code></li>
+  </ul>
+
+  <h3>Subnetting yang cepat</h3>
+  <p>Jumlah host valid pada sebuah subnet adalah <code>2^n - 2</code>, dengan n adalah jumlah bit host. Dua alamat dikurangi karena alamat pertama adalah <strong>network</strong> dan alamat terakhir adalah <strong>broadcast</strong>.</p>
+  <h4>Daftar prefix yang sering muncul</h4>
+  <ul>
+    <li><code>/8</code> = 255.0.0.0, 16.777.214 host</li>
+    <li><code>/16</code> = 255.255.0.0, 65.534 host</li>
+    <li><code>/24</code> = 255.255.255.0, 254 host</li>
+    <li><code>/25</code> = 255.255.255.128, 126 host</li>
+    <li><code>/26</code> = 255.255.255.192, 62 host</li>
+    <li><code>/27</code> = 255.255.255.224, 30 host</li>
+    <li><code>/28</code> = 255.255.255.240, 14 host</li>
+    <li><code>/29</code> = 255.255.255.248, 6 host</li>
+    <li><code>/30</code> = 255.255.255.252, 2 host (umum untuk link antarrouter)</li>
+    <li><code>/31</code> = 2 alamat untuk link point-to-point (RFC 3021)</li>
+    <li><code>/32</code> = satu host (dipakai untuk host route dan loopback)</li>
+  </ul>
+  <h4>Metode block size</h4>
+  <p>Block size = 256 dikurangi nilai oktet mask yang "menarik". Network adalah kelipatan block size terbesar yang tidak melebihi nilai IP, broadcast adalah network berikutnya dikurangi 1.</p>
+  <dl class="kv">
+    <div><dt>Contoh 1: 192.168.10.77/26</dt>
+      <dd>Mask oktet terakhir 192, block size 64. Rentang blok: 0, 64, 128, 192. Karena 77 berada di blok 64, maka network <code>192.168.10.64</code>, broadcast <code>192.168.10.127</code>, host valid <code>.65</code> sampai <code>.126</code> (62 host).</dd></div>
+    <div><dt>Contoh 2: 172.16.5.200/27</dt>
+      <dd>Mask oktet terakhir 224, block size 32. Blok: 0, 32, 64, ..., 192, 224. Karena 200 berada di blok 192, maka network <code>172.16.5.192</code>, broadcast <code>172.16.5.223</code>, host valid <code>.193</code> sampai <code>.222</code> (30 host).</dd></div>
+    <div><dt>Contoh 3: 10.1.1.130/25</dt>
+      <dd>Block size 128. Network <code>10.1.1.128</code>, broadcast <code>10.1.1.255</code>, host <code>.129</code> sampai <code>.254</code> (126 host).</dd></div>
+  </dl>
+
+  <h3>TCP, UDP, dan ICMP</h3>
+  <ul>
+    <li><strong>TCP</strong>: berorientasi koneksi, ada three-way handshake (SYN, SYN-ACK, ACK), andal, ada kontrol aliran.</li>
+    <li><strong>UDP</strong>: tanpa koneksi, ringan, tanpa jaminan pengiriman. Cocok untuk DNS, DHCP, streaming.</li>
+    <li><strong>ICMP</strong>: pesan kontrol dan diagnosis (echo request/reply untuk ping, time exceeded untuk traceroute).</li>
+  </ul>
+
+  <h3>Port yang wajib dihafal</h3>
+  <ul>
+    <li>FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53 (UDP dan TCP)</li>
+    <li>DHCP 67 (server) dan 68 (client), UDP</li>
+    <li>HTTP 80, NTP 123, SNMP 161, HTTPS 443</li>
+    <li>PPTP 1723 (TCP, plus protokol GRE), L2TP 1701 (UDP)</li>
+    <li>Winbox 8291, API RouterOS 8728, API-SSL 8729</li>
+  </ul>
+
+  <aside class="callout exam"><b class="label">Sering keluar</b>
+    <p>Hitung network, broadcast, dan jumlah host dari sebuah IP/prefix; tentukan apakah dua IP berada di subnet yang sama; kenali port layanan; bedakan fungsi layer 2 dan layer 3.</p>
+  </aside>
+</section>
+
+<!-- ===================== 02 ===================== -->
+<section class="module" id="m2" data-title="Mengenal RouterOS">
+  <div class="mhead"><span class="mnum">MODUL 02</span><label class="done-ck"><input type="checkbox" data-mod="m2"> Tandai selesai</label></div>
+  <h2>Mengenal MikroTik dan RouterOS</h2>
+
+  <h3>Istilah dasar</h3>
+  <dl class="kv">
+    <div><dt>RouterOS</dt><dd>Sistem operasi berbasis Linux yang menjalankan fitur routing, firewall, wireless, dan lainnya.</dd></div>
+    <div><dt>RouterBOARD</dt><dd>Perangkat keras buatan MikroTik yang menjalankan RouterOS.</dd></div>
+    <div><dt>CHR (Cloud Hosted Router)</dt><dd>RouterOS versi mesin virtual untuk lab dan cloud.</dd></div>
+    <div><dt>x86</dt><dd>RouterOS yang dipasang di PC biasa.</dd></div>
+  </dl>
+
+  <h3>Level lisensi</h3>
+  <ul>
+    <li><strong>Level 0</strong>: demo, berlaku sekitar 24 jam.</li>
+    <li><strong>Level 1</strong>: gratis, fitur sangat terbatas.</li>
+    <li><strong>Level 3</strong>: CPE. Wireless hanya sebagai station/client.</li>
+    <li><strong>Level 4</strong>: WISP. Bisa menjadi access point, fitur hampir lengkap. Paling umum pada RouterBOARD.</li>
+    <li><strong>Level 5</strong>: ISP, batas tunnel dan sesi lebih besar.</li>
+    <li><strong>Level 6</strong>: Controller, tanpa batasan umum.</li>
+  </ul>
+
+  <h3>Cara mengakses router</h3>
+  <ul>
+    <li><strong>Winbox</strong> (TCP 8291): aplikasi GUI utama. Bisa terhubung lewat <strong>MAC address</strong> (layer 2) meski router belum punya IP.</li>
+    <li><strong>WebFig</strong>: antarmuka web (HTTP 80 atau HTTPS 443).</li>
+    <li><strong>SSH dan Telnet</strong>: akses CLI. Pilih SSH karena terenkripsi.</li>
+    <li><strong>Serial console</strong>: akses langsung lewat kabel, berguna saat konfigurasi macet.</li>
+    <li><strong>MAC-Telnet</strong>: akses CLI lewat layer 2.</li>
+    <li><strong>API</strong> (TCP 8728, atau API-SSL di 8729) dan <strong>FTP</strong> untuk otomasi dan transfer file.</li>
+  </ul>
+
+  <h3>Konfigurasi bawaan</h3>
+  <p>Hampir semua RouterBOARD rumahan datang dengan konfigurasi default: IP <code>192.168.88.1/24</code> di sisi LAN, user <code>admin</code>, DHCP server untuk LAN, NAT masquerade, dan port <code>ether1</code> sebagai WAN. Password bisa kosong (versi lama) atau tertera di stiker perangkat (versi baru). Detail berbeda per model.</p>
+
+  <h3>Dasar CLI RouterOS</h3>
+  <ul>
+    <li>Struktur berupa menu bertingkat: <code>/ip address</code>, <code>/ip firewall filter</code>. Perintah bisa ditulis penuh dari root, atau masuk ke menu dulu.</li>
+    <li><code>Tab</code> melengkapi perintah, <code>?</code> menampilkan bantuan, dan <code>..</code> naik satu level, <code>/</code> kembali ke root.</li>
+    <li>Perintah umum: <code>print</code>, <code>add</code>, <code>set</code>, <code>remove</code>, <code>enable</code>, <code>disable</code>, <code>edit</code>, <code>export</code>, <code>find</code>.</li>
+    <li>Item dirujuk dengan nomor (<code>set 0 ...</code>) atau nama (<code>set [find name=x]</code>). Nomor bisa berubah, jadi nama lebih aman untuk skrip.</li>
+    <li>Tambahkan <code>comment=</code> pada tiap item agar konfigurasi mudah dibaca.</li>
+  </ul>
+<pre><code>/ip address print
+/ip address print detail where interface=ether2
+/interface print stats
+/ip firewall filter print where chain=input
+/system resource print
+/system routerboard print</code></pre>
+
+  <h3>Safe Mode</h3>
+  <p>Safe Mode membuat semua perubahan otomatis dibatalkan kalau koneksi ke router putus. Aktifkan dengan tombol <strong>Safe Mode</strong> di Winbox atau tekan <code>Ctrl+X</code> di terminal. Sangat berguna saat mengubah firewall atau IP dari jarak jauh. Keluar dengan menekan lagi untuk menyimpan perubahan.</p>
+
+  <h3>Paket dan upgrade</h3>
+  <ul>
+    <li>Paket utama (<code>routeros</code>) berisi fitur inti. Pada v6 ada paket tambahan yang bisa diaktifkan atau dinonaktifkan (wireless, ipv6, ppp, hotspot, dan lain-lain). Pada v7 paket utama sudah menyertakan sebagian besar fitur.</li>
+    <li>Saluran rilis: <strong>long-term</strong>, <strong>stable</strong>, <strong>testing</strong>, dan <strong>development</strong>. Untuk produksi, pakai stable atau long-term.</li>
+    <li>Upgrade RouterOS: unggah file paket (atau gunakan <em>Check For Updates</em>), lalu reboot. Setelah itu upgrade <strong>firmware RouterBOARD</strong> secara terpisah dan reboot lagi.</li>
+  </ul>
+<pre><code>/system package update check-for-updates
+/system package update download
+/system reboot
+
+# setelah booting, perbarui firmware
+/system routerboard upgrade
+/system reboot</code></pre>
+
+  <h3>Netinstall</h3>
+  <p>Netinstall adalah program (di PC) untuk memasang ulang RouterOS lewat kabel Ethernet. Dipakai ketika router rusak sistemnya, lupa password tanpa akses, atau ingin bersih total. Router di-boot ke mode Etherboot (biasanya dengan menahan tombol reset saat menyalakan), lalu Netinstall mengirim paket lewat jaringan.</p>
+
+  <h3>Backup, export, dan reset</h3>
+  <dl class="kv">
+    <div><dt>Backup (<code>.backup</code>)</dt><dd>File biner berisi seluruh konfigurasi. Bagus untuk memulihkan pada perangkat yang sama. Tidak bisa dibaca manusia dan kurang cocok dipindah ke model lain.</dd></div>
+    <div><dt>Export (<code>.rsc</code>)</dt><dd>Skrip teks yang bisa dibaca, diedit, dan diimpor ke perangkat lain. Pada versi baru, data sensitif disembunyikan secara bawaan.</dd></div>
+  </dl>
+<pre><code>/system backup save name=backup-awal
+/export file=konfigurasi
+/import file-name=konfigurasi.rsc
+/system reset-configuration no-defaults=yes skip-backup=yes</code></pre>
+
+  <aside class="callout tip"><b class="label">Kebiasaan baik</b>
+    <p>Buat backup sebelum mengubah apa pun, beri nama dengan tanggal, dan simpan salinannya di luar router.</p>
+  </aside>
+</section>
+
+<!-- ===================== 03 ===================== -->
+<section class="module" id="m3" data-title="Konfigurasi dasar dan akses internet">
+  <div class="mhead"><span class="mnum">MODUL 03</span><label class="done-ck"><input type="checkbox" data-mod="m3"> Tandai selesai</label></div>
+  <h2>Konfigurasi dasar dan akses internet</h2>
+  <p>Skenario klasik: router mendapat internet dari ISP lewat <code>ether1</code>, lalu membagikannya ke LAN lewat <code>ether2</code>.</p>
+<pre class="diagram"><code>[ISP] ---- ether1 [ Router ] ether2 ---- [Switch/PC LAN]
+            (WAN, DHCP)         (LAN 192.168.88.1/24)</code></pre>
+
+  <h3>Langkah demi langkah</h3>
+<pre><code># 1. Identitas router
+/system identity set name=R1
+
+# 2. IP LAN
+/ip address add address=192.168.88.1/24 interface=ether2 comment="LAN"
+
+# 3. WAN: ambil IP dari ISP lewat DHCP
+/ip dhcp-client add interface=ether1 disabled=no comment="WAN"
+
+# 4. DNS
+/ip dns set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes
+
+# 5. NAT agar LAN bisa keluar
+/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade comment="NAT LAN"</code></pre>
+
+  <h3>Jika ISP memberi IP statis</h3>
+<pre><code>/ip address add address=203.0.113.2/30 interface=ether1
+/ip route add dst-address=0.0.0.0/0 gateway=203.0.113.1
+/ip dns set servers=8.8.8.8
+/ip firewall nat add chain=srcnat out-interface=ether1 action=src-nat to-addresses=203.0.113.2</code></pre>
+
+  <h3>Pengujian bertahap</h3>
+  <ol>
+    <li>Ping gateway ISP: <code>/ping 203.0.113.1</code></li>
+    <li>Ping IP publik: <code>/ping 8.8.8.8</code> (jika gagal, masalah ada di routing atau NAT)</li>
+    <li>Ping nama domain: <code>/ping google.com</code> (jika gagal tapi langkah 2 berhasil, masalah ada di DNS)</li>
+    <li>Dari PC LAN, ulangi tiga langkah di atas.</li>
+  </ol>
+
+  <aside class="callout exam"><b class="label">Sering keluar</b>
+    <p>PC bisa ping 8.8.8.8 tetapi tidak bisa membuka website: periksa DNS. LAN tidak bisa keluar sama sekali padahal router bisa: periksa NAT masquerade.</p>
+  </aside>
+</section>
+
+<!-- ===================== 04 ===================== -->
+<section class="module" id="m4" data-title="ARP">
+  <div class="mhead"><span class="mnum">MODUL 04</span><label class="done-ck"><input type="checkbox" data-mod="m4"> Tandai selesai</label></div>
+  <h2>ARP (Address Resolution Protocol)</h2>
+  <p>ARP memetakan alamat IP ke alamat MAC dalam satu segmen jaringan. Sebelum mengirim paket ke IP tujuan di subnet yang sama, perangkat mengirim <em>ARP request</em> (broadcast) yang menanyakan "siapa pemilik IP ini?", lalu pemilik IP menjawab dengan <em>ARP reply</em> (unicast) berisi MAC-nya. Hasilnya disimpan di tabel ARP.</p>
+<pre><code>/ip arp print
+/ip arp add address=192.168.88.10 mac-address=AA:BB:CC:DD:EE:FF interface=ether2</code></pre>
+
+  <h3>Mode ARP pada interface</h3>
+  <dl class="kv">
+    <div><dt><code>enabled</code></dt><dd>Bawaan. ARP bekerja normal.</dd></div>
+    <div><dt><code>disabled</code></dt><dd>Interface tidak menjawab ARP. Perangkat lain harus memakai entri ARP statis.</dd></div>
+    <div><dt><code>proxy-arp</code></dt><dd>Router menjawab ARP request atas nama host di jaringan lain.</dd></div>
+    <div><dt><code>local-proxy-arp</code></dt><dd>Router menjawab ARP untuk host di subnet yang sama pada interface itu, memaksa lalu lintas lewat router.</dd></div>
+    <div><dt><code>reply-only</code></dt><dd>Router hanya menjawab ARP request, dan hanya mengenal klien yang ada di tabel ARP statis atau yang didaftarkan DHCP (<code>add-arp=yes</code>). Berguna untuk mengikat IP dengan MAC.</dd></div>
+  </dl>
+<pre><code>/interface ethernet set ether2 arp=reply-only
+/ip dhcp-server set dhcp1 add-arp=yes</code></pre>
+
+  <aside class="callout tip"><b class="label">Praktik</b>
+    <p>Dengan <code>arp=reply-only</code> dan entri ARP statis dari DHCP, klien yang mengatur IP sendiri secara manual tidak akan bisa berkomunikasi dengan router.</p>
+  </aside>
+</section>
+
+<!-- ===================== 05 ===================== -->
+<section class="module" id="m5" data-title="DHCP">
+  <div class="mhead"><span class="mnum">MODUL 05</span><label class="done-ck"><input type="checkbox" data-mod="m5"> Tandai selesai</label></div>
+  <h2>DHCP</h2>
+  <p>DHCP memberikan konfigurasi jaringan (IP, mask, gateway, DNS) secara otomatis. Prosesnya empat tahap, yang disingkat <strong>DORA</strong>:</p>
+  <ol>
+    <li><strong>Discover</strong>: klien broadcast mencari server DHCP.</li>
+    <li><strong>Offer</strong>: server menawarkan sebuah IP.</li>
+    <li><strong>Request</strong>: klien meminta IP yang ditawarkan.</li>
+    <li><strong>Acknowledge</strong>: server mengonfirmasi dan membuat lease.</li>
+  </ol>
+  <p>DHCP memakai UDP port 67 (server) dan 68 (klien).</p>
+
+  <h3>DHCP client</h3>
+<pre><code>/ip dhcp-client add interface=ether1 disabled=no use-peer-dns=yes add-default-route=yes
+/ip dhcp-client print</code></pre>
+
+  <h3>DHCP server</h3>
+  <p>Cara cepat dengan wizard: <code>/ip dhcp-server setup</code>. Cara manual terdiri dari tiga bagian: pool alamat, network, dan server.</p>
+<pre><code># 1. Pool alamat yang akan dibagikan
+/ip pool add name=pool-lan ranges=192.168.88.10-192.168.88.254
+
+# 2. Parameter jaringan untuk klien
+/ip dhcp-server network add address=192.168.88.0/24 gateway=192.168.88.1 \
+    dns-server=192.168.88.1 comment="LAN"
+
+# 3. Server pada interface LAN
+/ip dhcp-server add name=dhcp1 interface=ether2 address-pool=pool-lan \
+    lease-time=1d disabled=no</code></pre>
+
+  <h3>Lease dan lease statis</h3>
+<pre><code>/ip dhcp-server lease print
+# ubah lease dinamis menjadi statis (IP selalu sama untuk MAC tertentu)
+/ip dhcp-server lease make-static [find address=192.168.88.50]
+# atau buat langsung
+/ip dhcp-server lease add address=192.168.88.50 mac-address=AA:BB:CC:DD:EE:FF server=dhcp1 comment="Printer"</code></pre>
+
+  <h3>Parameter penting</h3>
+  <ul>
+    <li><code>address-pool</code>: rentang IP yang dibagikan.</li>
+    <li><code>lease-time</code>: lama peminjaman IP. Klien memperbarui sebelum habis.</li>
+    <li><code>add-arp</code>: otomatis membuat entri ARP statis untuk tiap lease.</li>
+    <li><code>authoritative</code>: server dianggap resmi untuk subnet ini.</li>
+    <li><code>/ip dhcp-server config</code> (v6) memuat opsi seperti <em>store-leases-disk</em>.</li>
+    <li><strong>DHCP Relay</strong> meneruskan permintaan DHCP ke server di subnet lain.</li>
+    <li><strong>DHCP Alert</strong> mendeteksi server DHCP liar (rogue) di jaringan.</li>
+  </ul>
+
+  <aside class="callout warn"><b class="label">Jebakan umum</b>
+    <p>DHCP server harus dipasang pada interface yang memiliki IP di subnet yang sama dengan pool. Jika interface adalah anggota bridge, pasang server di interface <strong>bridge</strong>, bukan di port anggotanya.</p>
+  </aside>
+</section>
+
+<!-- ===================== 06 ===================== -->
+<section class="module" id="m6" data-title="Bridge">
+  <div class="mhead"><span class="mnum">MODUL 06</span><label class="done-ck"><input type="checkbox" data-mod="m6"> Tandai selesai</label></div>
+  <h2>Bridge dan switching</h2>
+  <p>Bridge menggabungkan beberapa interface menjadi satu segmen layer 2, seperti switch virtual. Semua anggota berada dalam broadcast domain yang sama, dan bridge belajar alamat MAC untuk meneruskan frame hanya ke port yang tepat.</p>
+
+  <h3>Membuat bridge</h3>
+<pre><code>/interface bridge add name=bridge1
+/interface bridge port add bridge=bridge1 interface=ether2
+/interface bridge port add bridge=bridge1 interface=ether3
+/interface bridge port add bridge=bridge1 interface=wlan1
+
+# IP diberikan ke bridge, bukan ke port anggota
+/ip address add address=192.168.88.1/24 interface=bridge1
+
+# lihat tabel MAC yang dipelajari bridge
+/interface bridge host print</code></pre>
+
+  <h3>Hal yang perlu diingat</h3>
+  <ul>
+    <li>Interface yang menjadi anggota bridge tidak boleh diberi IP sendiri. IP dipasang di bridge.</li>
+    <li>Alamat MAC bridge diambil dari anggota dengan MAC terendah, kecuali diatur manual lewat <code>admin-mac</code>.</li>
+    <li>Pada RouterOS 6.41 ke atas, konsep <em>master-port</em> diganti dengan bridge port dan <strong>hardware offload</strong> (HW). Bridge yang memakai chip switch tetap bisa meneruskan frame dengan cepat tanpa membebani CPU, selama fitur tertentu tidak aktif.</li>
+    <li>Trafik yang melewati bridge dapat difilter dengan <strong>Bridge Filter</strong> (layer 2) atau, jika <code>use-ip-firewall=yes</code>, dengan firewall IP.</li>
+  </ul>
+
+  <h3>STP, RSTP, dan MSTP</h3>
+  <p>Jika ada jalur ganda antarswitch atau bridge, frame broadcast bisa berputar tanpa henti (<strong>loop</strong>) dan melumpuhkan jaringan. <em>Spanning Tree Protocol</em> mencegahnya dengan memblokir salah satu jalur redundan.</p>
+  <ul>
+    <li><strong>STP</strong>: versi awal, konvergensi lambat.</li>
+    <li><strong>RSTP</strong>: versi cepat, bawaan pada bridge RouterOS modern.</li>
+    <li><strong>MSTP</strong>: untuk banyak VLAN dengan beberapa instance.</li>
+    <li>Bridge dengan <strong>priority</strong> terendah menjadi <em>root bridge</em>.</li>
+  </ul>
+<pre><code>/interface bridge set bridge1 protocol-mode=rstp priority=0x4000</code></pre>
+
+  <aside class="callout exam"><b class="label">Sering keluar</b>
+    <p>Bedakan bridge dan router: bridge bekerja di layer 2 dengan MAC address dan satu broadcast domain, router bekerja di layer 3 dengan IP dan memisahkan broadcast domain.</p>
+  </aside>
+</section>
+
+<!-- ===================== 07 ===================== -->
+<section class="module" id="m7" data-title="Routing">
+  <div class="mhead"><span class="mnum">MODUL 07</span><label class="done-ck"><input type="checkbox" data-mod="m7"> Tandai selesai</label></div>
+  <h2>Routing</h2>
+  <p>Router memutuskan ke mana paket diteruskan berdasarkan <strong>tabel routing</strong>. Setiap entri menyatakan: "untuk tujuan jaringan X, kirim lewat gateway Y".</p>
+
+  <h3>Sumber rute</h3>
+  <ul>
+    <li><strong>Connected</strong>: dibuat otomatis saat sebuah interface diberi IP. Distance 0.</li>
+    <li><strong>Static</strong>: ditambahkan manual. Distance bawaan 1.</li>
+    <li><strong>Dynamic</strong>: dipelajari lewat protokol seperti DHCP client, OSPF, RIP, atau BGP.</li>
+  </ul>
+
+  <h3>Cara router memilih rute</h3>
+  <ol>
+    <li><strong>Prefix terpanjang (longest prefix match)</strong>: rute yang lebih spesifik menang. Contoh, tujuan <code>10.1.2.3</code> akan memilih <code>10.1.0.0/16</code> dibanding <code>10.0.0.0/8</code>.</li>
+    <li><strong>Distance</strong>: jika prefix sama, nilai distance terkecil dipakai. Rute dengan distance lebih besar menjadi cadangan.</li>
+  </ol>
+
+  <h3>Parameter penting</h3>
+  <ul>
+    <li><code>dst-address</code>: jaringan tujuan. <code>0.0.0.0/0</code> adalah <em>default route</em>.</li>
+    <li><code>gateway</code>: IP hop berikutnya atau nama interface.</li>
+    <li><code>distance</code>: tingkat kepercayaan rute (kecil lebih diutamakan).</li>
+    <li><code>check-gateway</code>: memeriksa gateway dengan ping atau ARP agar rute mati otomatis jika gateway tidak responsif.</li>
+    <li>Flag pada <code>print</code>: <code>A</code> active, <code>S</code> static, <code>C</code> connect, <code>D</code> dynamic.</li>
+  </ul>
+
+  <h3>Routing statis antarlokasi</h3>
+<pre class="diagram"><code>LAN-A 192.168.1.0/24 -- [R1]=10.0.0.1 ---- 10.0.0.2=[R2] -- LAN-B 192.168.2.0/24</code></pre>
+<pre><code># di R1: untuk mencapai LAN-B, lewat R2
+/ip route add dst-address=192.168.2.0/24 gateway=10.0.0.2
+
+# di R2: untuk mencapai LAN-A, lewat R1
+/ip route add dst-address=192.168.1.0/24 gateway=10.0.0.1</code></pre>
+  <p>Kedua arah wajib ada. Kalau hanya satu arah, paket sampai tetapi balasan tidak pernah kembali.</p>
+
+  <h3>Failover dua ISP</h3>
+<pre><code>/ip route add dst-address=0.0.0.0/0 gateway=192.168.10.1 distance=1 check-gateway=ping comment="ISP utama"
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.20.1 distance=2 check-gateway=ping comment="ISP cadangan"</code></pre>
+  <p>Selama rute utama aktif, semua trafik lewat ISP utama. Saat gateway utama tidak menjawab ping, rute itu nonaktif dan router beralih ke distance 2.</p>
+
+  <h3>ECMP dan rute khusus</h3>
+  <ul>
+    <li><strong>ECMP</strong>: beberapa gateway pada satu rute membagi trafik per koneksi, misalnya <code>gateway=192.168.10.1,192.168.20.1</code>.</li>
+    <li><strong>Blackhole</strong>: membuang paket ke tujuan tertentu tanpa balasan.</li>
+    <li><strong>Recursive routing</strong>: gateway berupa IP yang jangkauannya ditentukan oleh rute lain.</li>
+    <li>Routing dinamis (RIP, OSPF, BGP) dan policy routing dibahas pada tingkat lanjut (MTCRE).</li>
+  </ul>
+  <aside class="callout exam"><b class="label">Sering keluar</b>
+    <p>Dua rute dengan prefix berbeda: yang lebih spesifik menang walaupun distance-nya lebih besar. Distance baru dibandingkan jika prefix-nya sama.</p>
+  </aside>
+</section>
+
+<!-- ===================== 08 ===================== -->
+<section class="module" id="m8" data-title="Wireless">
+  <div class="mhead"><span class="mnum">MODUL 08</span><label class="done-ck"><input type="checkbox" data-mod="m8"> Tandai selesai</label></div>
+  <h2>Wireless</h2>
+
+  <h3>Standar 802.11</h3>
+  <ul>
+    <li><strong>802.11b</strong>: 2,4 GHz, sampai 11 Mbps.</li>
+    <li><strong>802.11a</strong>: 5 GHz, sampai 54 Mbps.</li>
+    <li><strong>802.11g</strong>: 2,4 GHz, sampai 54 Mbps.</li>
+    <li><strong>802.11n</strong>: 2,4 dan 5 GHz, MIMO, kecepatan teoretis sampai 600 Mbps.</li>
+    <li><strong>802.11ac</strong>: 5 GHz, kanal lebih lebar dan MU-MIMO.</li>
+    <li><strong>802.11ax (Wi-Fi 6)</strong>: 2,4 dan 5 GHz, efisien untuk banyak perangkat.</li>
+  </ul>
+
+  <h3>Frekuensi dan kanal</h3>
+  <ul>
+    <li>Pada 2,4 GHz, lebar kanal 20 MHz, dan kanal yang <strong>tidak saling tumpang tindih</strong> adalah <strong>1, 6, dan 11</strong>.</li>
+    <li>Frekuensi 2,4 GHz jangkauannya lebih jauh tetapi lebih padat. 5 GHz lebih cepat dan lebih bersih tetapi jangkauan lebih pendek.</li>
+    <li>Atur <code>country</code> sesuai regulasi agar kanal dan daya pancar sah.</li>
+    <li>Kekuatan sinyal diukur dalam dBm (angka negatif). Semakin mendekati 0 semakin kuat, misalnya -55 dBm lebih baik dari -80 dBm.</li>
+  </ul>
+
+  <h3>Mode wireless</h3>
+  <dl class="kv">
+    <div><dt><code>ap-bridge</code></dt><dd>Access point yang menghubungkan banyak klien dan menjembatani ke LAN.</dd></div>
+    <div><dt><code>bridge</code></dt><dd>Access point yang hanya menerima satu klien (point-to-point).</dd></div>
+    <div><dt><code>station</code></dt><dd>Klien yang tersambung ke AP, tanpa bridging layer 2 transparan.</dd></div>
+    <div><dt><code>station-bridge</code></dt><dd>Station MikroTik yang mendukung bridging transparan ke AP MikroTik.</dd></div>
+    <div><dt><code>station-pseudobridge</code></dt><dd>Station yang meniru bridging pada AP non-MikroTik, dengan batasan.</dd></div>
+    <div><dt><code>station-wds</code> / <code>wds-slave</code></dt><dd>Mode untuk jaringan WDS (Wireless Distribution System).</dd></div>
+  </dl>
+
+  <h3>Konfigurasi access point (gaya v6)</h3>
+<pre><code>/interface wireless security-profiles add name=wpa2-lab mode=dynamic-keys \
+    authentication-types=wpa2-psk wpa2-pre-shared-key="GantiPasswordIni123"
+
+/interface wireless set wlan1 mode=ap-bridge ssid="Lab-MTCNA" band=2ghz-b/g/n \
+    frequency=2437 country=indonesia security-profile=wpa2-lab disabled=no
+
+/interface bridge port add bridge=bridge1 interface=wlan1</code></pre>
+
+  <h3>Konfigurasi station (klien)</h3>
+<pre><code>/interface wireless set wlan1 mode=station ssid="Lab-MTCNA" security-profile=wpa2-lab disabled=no
+/interface wireless scan wlan1
+/interface wireless registration-table print</code></pre>
+
+  <h3>Mengontrol siapa yang boleh tersambung</h3>
+  <ul>
+    <li><strong>Access List</strong> (di AP): menentukan klien mana yang boleh atau ditolak berdasarkan MAC, sinyal, dan lain-lain.</li>
+    <li><strong>Connect List</strong> (di station): menentukan AP mana yang boleh disambungi klien.</li>
+    <li><strong>Registration Table</strong>: daftar klien yang sedang tersambung, lengkap dengan kekuatan sinyal dan rate.</li>
+  </ul>
+<pre><code># hanya MAC terdaftar yang boleh tersambung
+/interface wireless access-list add mac-address=AA:BB:CC:DD:EE:FF interface=wlan1 authentication=yes
+/interface wireless set wlan1 default-authentication=no</code></pre>
+
+  <h3>Alat bantu wireless</h3>
+  <ul>
+    <li><strong>Scan</strong>: mendeteksi AP di sekitar.</li>
+    <li><strong>Snooper</strong>: menampilkan penggunaan kanal dan jumlah trafik tiap jaringan.</li>
+    <li><strong>Frequency usage</strong> dan <strong>Align</strong> untuk mengarahkan antena.</li>
+  </ul>
+
+  <aside class="callout warn"><b class="label">RouterOS v7</b>
+    <p>Pada v7, wireless generasi baru memakai paket <code>wifi</code> dan menu <code>/interface wifi</code> dengan parameter yang berbeda (misalnya <em>configuration</em>, <em>security</em>, dan <em>channel</em> sebagai profil terpisah). Konsepnya sama, namun sintaksnya tidak. Pelajari versi yang dipakai pada lab atau ujianmu.</p>
+  </aside>
+
+  <aside class="callout tip"><b class="label">Praktik baik</b>
+    <p>Gunakan WPA2 atau WPA3, jangan biarkan jaringan terbuka. Pilih kanal paling sepi lewat Scan atau Snooper, dan jangan menaikkan daya pancar tanpa perlu.</p>
+  </aside>
+</section>
+
+<!-- ===================== 09 ===================== -->
+<section class="module" id="m9" data-title="Firewall dan NAT">
+  <div class="mhead"><span class="mnum">MODUL 09</span><label class="done-ck"><input type="checkbox" data-mod="m9"> Tandai selesai</label></div>
+  <h2>Firewall dan NAT</h2>
+  <p>Firewall RouterOS memeriksa paket berdasarkan rule yang dievaluasi <strong>dari atas ke bawah</strong>. Begitu sebuah rule cocok, aksinya dijalankan dan pemeriksaan berhenti (kecuali aksi seperti <code>passthrough</code>, <code>log</code>, atau <code>add-to-address-list</code> yang melanjutkan ke rule berikutnya).</p>
+
+  <h3>Chain pada filter</h3>
+  <ul>
+    <li><code>input</code>: trafik yang <strong>tujuannya router itu sendiri</strong> (Winbox, SSH, ping ke router).</li>
+    <li><code>forward</code>: trafik yang <strong>melewati</strong> router (dari LAN ke internet dan sebaliknya).</li>
+    <li><code>output</code>: trafik yang <strong>dihasilkan</strong> oleh router.</li>
+  </ul>
+
+  <h3>Connection tracking dan state</h3>
+  <p>Router melacak koneksi sehingga firewall bersifat <em>stateful</em>. Setiap paket punya status:</p>
+  <ul>
+    <li><code>new</code>: paket pertama koneksi baru.</li>
+    <li><code>established</code>: bagian dari koneksi yang sudah berjalan dua arah.</li>
+    <li><code>related</code>: koneksi baru yang berkaitan dengan koneksi lain (misalnya data FTP, error ICMP).</li>
+    <li><code>invalid</code>: paket yang tidak cocok dengan koneksi mana pun.</li>
+    <li><code>untracked</code>: paket yang dikecualikan dari tracking (lewat tabel raw).</li>
+  </ul>
+
+  <h3>Aksi filter yang umum</h3>
+  <p><code>accept</code>, <code>drop</code> (membuang diam-diam), <code>reject</code> (membuang dan memberi tahu pengirim), <code>log</code>, <code>passthrough</code>, <code>jump</code>, <code>return</code>, <code>add-src-to-address-list</code>, dan <code>tarpit</code>.</p>
+
+  <h3>Rule dasar yang aman untuk chain input</h3>
+<pre><code>/ip firewall filter
+add chain=input connection-state=established,related action=accept comment="izinkan koneksi yang sudah ada"
+add chain=input connection-state=invalid action=drop comment="buang paket invalid"
+add chain=input protocol=icmp action=accept comment="izinkan ping"
+add chain=input in-interface=ether2 action=accept comment="izinkan dari LAN"
+add chain=input action=drop comment="buang semua selain di atas"</code></pre>
+  <aside class="callout warn"><b class="label">Hati-hati</b>
+    <p>Rule <em>drop all</em> di akhir bisa mengunci kamu keluar dari router. Aktifkan <strong>Safe Mode</strong> sebelum memasangnya, dan pastikan rule "izinkan dari LAN" sudah ada di atasnya.</p>
+  </aside>
+
+  <h3>Rule dasar chain forward</h3>
+<pre><code>/ip firewall filter
+add chain=forward connection-state=established,related action=accept
+add chain=forward connection-state=invalid action=drop
+add chain=forward in-interface=ether1 connection-nat-state=!dstnat action=drop \
+    comment="buang trafik baru dari WAN yang bukan hasil port forward"</code></pre>
+
+  <h3>Address list</h3>
+  <p>Address list mengelompokkan banyak IP dengan satu nama sehingga rule lebih ringkas.</p>
+<pre><code>/ip firewall address-list add list=admin address=192.168.88.0/24
+/ip firewall address-list add list=blokir address=203.0.113.50
+
+/ip firewall filter add chain=input src-address-list=admin protocol=tcp dst-port=8291 action=accept
+/ip firewall filter add chain=forward src-address-list=blokir action=drop</code></pre>
+
+  <h3>NAT</h3>
+  <p>NAT mengubah alamat paket saat melewati router. Dua jenis utama:</p>
+  <dl class="kv">
+    <div><dt><code>srcnat</code></dt><dd>Mengubah <strong>alamat sumber</strong>. Dipakai agar banyak host privat berbagi satu IP publik.
+      <ul>
+        <li><code>masquerade</code>: otomatis memakai IP interface keluar. Cocok untuk IP dinamis.</li>
+        <li><code>src-nat</code>: memakai IP tetap yang ditentukan lewat <code>to-addresses</code>.</li>
+      </ul></dd></div>
+    <div><dt><code>dstnat</code></dt><dd>Mengubah <strong>alamat tujuan</strong>. Dipakai untuk port forwarding ke server di LAN.
+      <ul>
+        <li><code>dst-nat</code>: ke IP dan port tertentu.</li>
+        <li><code>redirect</code>: ke router itu sendiri (misalnya transparent proxy).</li>
+        <li><code>netmap</code>: memetakan satu subnet ke subnet lain.</li>
+      </ul></dd></div>
+  </dl>
+<pre><code># internet bersama untuk LAN
+/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade
+
+# port forward: akses web server di LAN dari internet lewat port 8080
+/ip firewall nat add chain=dstnat in-interface=ether1 protocol=tcp dst-port=8080 \
+    action=dst-nat to-addresses=192.168.88.10 to-ports=80</code></pre>
+  <p>Jangan lupa: jika chain forward memakai aturan "drop dari WAN", rule <code>connection-nat-state=!dstnat</code> di atas sudah mengizinkan paket hasil dst-nat lewat.</p>
+
+  <h3>Mangle dan raw (pengenalan)</h3>
+  <ul>
+    <li><strong>Mangle</strong>: menandai paket atau koneksi (<code>mark-packet</code>, <code>mark-connection</code>, <code>mark-routing</code>) dan mengubah field seperti TTL atau DSCP. Dipakai untuk QoS tingkat lanjut dan policy routing.</li>
+    <li><strong>Raw</strong>: diproses sebelum connection tracking, berguna untuk membuang trafik berbahaya lebih awal dan menghemat CPU.</li>
+    <li><strong>FastTrack</strong>: mempercepat forwarding paket dari koneksi established dengan melewati sebagian pemrosesan, namun trafik tersebut tidak lagi dikenai queue dan sebagian aturan firewall.</li>
+  </ul>
+
+  <h3>Urutan pemrosesan paket (ringkas)</h3>
+<pre class="diagram"><code>masuk interface → prerouting (raw, mangle, dstnat)
+   ├─ untuk router  → input  → proses lokal → output → postrouting
+   └─ melewati router → forward → postrouting (mangle, srcnat) → keluar</code></pre>
+
+  <aside class="callout exam"><b class="label">Sering keluar</b>
+    <p>Beda masquerade dan src-nat; fungsi chain input dan forward; mengapa rule <em>established,related</em> diletakkan di paling atas (efisien dan mempertahankan koneksi); dampak urutan rule; contoh port forwarding.</p>
+  </aside>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section class="module" id="m10" data-title="QoS dan queue">
+  <div class="mhead"><span class="mnum">MODUL 10</span><label class="done-ck"><input type="checkbox" data-mod="m10"> Tandai selesai</label></div>
+  <h2>QoS dan queue</h2>
+  <p>Queue di RouterOS mengatur dan membatasi bandwidth. Mekanismenya berbasis <strong>HTB (Hierarchical Token Bucket)</strong> yang mengizinkan pembagian bandwidth bertingkat (parent dan child).</p>
+
+  <h3>Simple queue</h3>
+  <p>Cara paling mudah untuk membatasi per IP, per subnet, atau per interface.</p>
+<pre><code># batasi satu klien: upload 2 Mbps, download 5 Mbps
+/queue simple add name=klien-1 target=192.168.88.10/32 max-limit=2M/5M</code></pre>
+  <p>Format <code>max-limit</code> adalah <strong>upload/download</strong> dari sudut pandang target. <code>target</code> adalah sumber yang dibatasi.</p>
+
+  <h3>Parameter penting</h3>
+  <dl class="kv">
+    <div><dt><code>max-limit</code></dt><dd>Batas atas kecepatan.</dd></div>
+    <div><dt><code>limit-at</code></dt><dd>Bandwidth minimum yang dijamin.</dd></div>
+    <div><dt><code>priority</code></dt><dd>1 (tertinggi) sampai 8 (terendah) saat bandwidth berebut.</dd></div>
+    <div><dt><code>parent</code></dt><dd>Menjadikan queue sebagai anak dari queue lain untuk pembagian bertingkat.</dd></div>
+    <div><dt><code>queue</code></dt><dd>Jenis antrean (queue type) yang dipakai, misalnya <code>default-small</code> atau <code>pcq-down</code>.</dd></div>
+  </dl>
+  <aside class="callout warn"><b class="label">Urutan penting</b>
+    <p>Simple queue diproses dari atas ke bawah. Paket yang cocok dengan sebuah queue tidak akan diproses oleh queue di bawahnya, kecuali queue itu merupakan child. Letakkan queue yang lebih spesifik di atas queue yang umum.</p>
+  </aside>
+
+  <h3>Burst</h3>
+  <p>Burst memberi izin melampaui <code>max-limit</code> untuk waktu singkat saat klien baru mulai mengunduh, membuat halaman web terasa cepat. Tiga parameter bekerja bersama:</p>
+  <ul>
+    <li><code>burst-limit</code>: kecepatan puncak yang diizinkan saat burst.</li>
+    <li><code>burst-threshold</code>: ambang rata-rata kecepatan. Burst berhenti jika rata-rata melewati nilai ini.</li>
+    <li><code>burst-time</code>: periode untuk menghitung rata-rata kecepatan (bukan lamanya burst).</li>
+  </ul>
+<pre><code>/queue simple add name=klien-burst target=192.168.88.20/32 max-limit=2M/2M \
+    burst-limit=4M/4M burst-threshold=1500k/1500k burst-time=16s/16s</code></pre>
+
+  <h3>PCQ (Per Connection Queue)</h3>
+  <p>PCQ membagi bandwidth secara <strong>adil</strong> kepada banyak pengguna tanpa membuat satu queue per klien. Router membuat sub-queue dinamis berdasarkan <code>pcq-classifier</code> (alamat sumber atau tujuan, port).</p>
+<pre><code>/queue type add name=pcq-up kind=pcq pcq-classifier=src-address pcq-rate=0
+/queue type add name=pcq-down kind=pcq pcq-classifier=dst-address pcq-rate=0
+
+/queue simple add name=semua-klien target=192.168.88.0/24 max-limit=20M/20M \
+    queue=pcq-up/pcq-down</code></pre>
+  <p>Dengan <code>pcq-rate=0</code>, bandwidth dibagi rata di antara klien yang sedang aktif. Jika hanya satu klien aktif, ia boleh memakai seluruh 20 Mbps.</p>
+
+  <h3>Queue tree (pengenalan)</h3>
+  <p>Queue tree bekerja pada paket yang sudah ditandai di <strong>mangle</strong>, dan hanya satu arah per queue. Cocok untuk skema pembagian bandwidth yang kompleks atau prioritas per jenis layanan. Simple queue lebih mudah, queue tree lebih fleksibel.</p>
+
+  <h3>Jenis queue</h3>
+  <ul>
+    <li><strong>FIFO (pfifo, bfifo)</strong>: antrean sederhana, siapa datang duluan dilayani duluan.</li>
+    <li><strong>SFQ</strong>: adil berdasarkan aliran koneksi.</li>
+    <li><strong>RED</strong>: membuang paket lebih awal saat antrean mulai penuh.</li>
+    <li><strong>PCQ</strong>: adil berdasarkan klien.</li>
+  </ul>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section class="module" id="m11" data-title="Tunnel dan VPN">
+  <div class="mhead"><span class="mnum">MODUL 11</span><label class="done-ck"><input type="checkbox" data-mod="m11"> Tandai selesai</label></div>
+  <h2>Tunnel dan VPN</h2>
+  <p>Tunnel membungkus trafik dalam protokol lain agar bisa melintasi jaringan perantara (misalnya internet) seolah-olah ada kabel langsung di antara dua titik.</p>
+
+  <h3>Komponen PPP</h3>
+  <ul>
+    <li><strong>PPP Secret</strong>: akun pengguna (nama, password, layanan, profil, IP lokal dan remote).</li>
+    <li><strong>PPP Profile</strong>: pengaturan yang dipakai akun (local-address, remote-address atau pool, DNS, batasan rate, kompresi, enkripsi).</li>
+    <li><strong>IP Pool</strong>: rentang IP yang diberikan kepada klien.</li>
+    <li>Sisi server membuat interface dinamis tiap ada klien tersambung. Sisi klien membuat interface permanen.</li>
+  </ul>
+
+  <h3>PPPoE</h3>
+  <p>PPPoE (PPP over Ethernet) bekerja di <strong>layer 2</strong>, mengharuskan klien dan server berada di segmen Ethernet yang sama. Banyak dipakai ISP untuk autentikasi pelanggan. Overhead 8 byte membuat MTU efektif sekitar 1492 (RouterOS biasanya memakai 1480 untuk aman).</p>
+<pre><code># router sebagai klien PPPoE ke ISP
+/interface pppoe-client add name=pppoe-out1 interface=ether1 user=PENGGUNA password=SANDI \
+    add-default-route=yes use-peer-dns=yes disabled=no
+/ip firewall nat add chain=srcnat out-interface=pppoe-out1 action=masquerade
+
+# router sebagai server PPPoE
+/ip pool add name=pool-pppoe ranges=10.20.0.10-10.20.0.200
+/ppp profile add name=prof-pppoe local-address=10.20.0.1 remote-address=pool-pppoe
+/ppp secret add name=pelanggan1 password=Rahasia123 service=pppoe profile=prof-pppoe
+/interface pppoe-server server add service-name=layanan1 interface=ether2 default-profile=prof-pppoe disabled=no</code></pre>
+
+  <h3>PPTP, L2TP, SSTP, dan OpenVPN</h3>
+  <dl class="kv">
+    <div><dt>PPTP</dt><dd>TCP 1723 plus protokol GRE. Mudah diatur tetapi enkripsinya lemah. Hindari untuk data penting.</dd></div>
+    <div><dt>L2TP</dt><dd>UDP 1701. Biasanya dipasangkan dengan IPsec untuk keamanan.</dd></div>
+    <div><dt>SSTP</dt><dd>TCP 443 dengan SSL/TLS. Mudah menembus firewall karena menyerupai HTTPS. Butuh sertifikat.</dd></div>
+    <div><dt>OpenVPN</dt><dd>Berbasis TLS, umumnya TCP pada RouterOS v6. Mendukung UDP pada v7.</dd></div>
+    <div><dt>WireGuard</dt><dd>VPN modern, ringan, tersedia di RouterOS v7.</dd></div>
+  </dl>
+<pre><code># contoh server PPTP (untuk lab)
+/ip pool add name=vpn-pool ranges=10.10.10.2-10.10.10.50
+/ppp profile add name=vpn-prof local-address=10.10.10.1 remote-address=vpn-pool
+/ppp secret add name=user1 password=Rahasia123 service=pptp profile=vpn-prof
+/interface pptp-server server set enabled=yes default-profile=vpn-prof
+
+# klien PPTP
+/interface pptp-client add name=pptp-out1 connect-to=203.0.113.2 user=user1 password=Rahasia123 disabled=no</code></pre>
+
+  <h3>EoIP dan IPIP</h3>
+  <ul>
+    <li><strong>EoIP (Ethernet over IP)</strong>: tunnel layer 2 antar-router MikroTik yang membawa frame Ethernet, sehingga dua LAN di lokasi berbeda bisa digabung dalam satu segmen lewat bridge. Dienkapsulasi dengan GRE (protokol 47). <code>tunnel-id</code> harus sama di kedua sisi.</li>
+    <li><strong>IPIP</strong>: tunnel layer 3 sederhana yang membungkus paket IP dalam paket IP.</li>
+    <li><strong>GRE</strong>: tunnel generik yang kompatibel dengan perangkat vendor lain.</li>
+  </ul>
+<pre><code># R1 (10.0.0.1)
+/interface eoip add name=eoip-ke-R2 remote-address=10.0.0.2 tunnel-id=10
+/interface bridge port add bridge=bridge1 interface=eoip-ke-R2
+
+# R2 (10.0.0.2)
+/interface eoip add name=eoip-ke-R1 remote-address=10.0.0.1 tunnel-id=10
+/interface bridge port add bridge=bridge1 interface=eoip-ke-R1</code></pre>
+
+  <aside class="callout tip"><b class="label">Ingat</b>
+    <p>Tunnel hanya tersambung jika router di kedua sisi saling bisa mencapai alamat IP masing-masing. Jika tunnel tidak naik, periksa routing dan firewall dulu (untuk PPTP dan EoIP, protokol GRE harus diizinkan).</p>
+  </aside>
+  <aside class="callout exam"><b class="label">Sering keluar</b>
+    <p>Pada layer berapa PPPoE bekerja; port PPTP dan SSTP; EoIP dipakai untuk apa dan syaratnya; beda tunnel layer 2 dan layer 3.</p>
+  </aside>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section class="module" id="m12" data-title="Tools dan manajemen">
+  <div class="mhead"><span class="mnum">MODUL 12</span><label class="done-ck"><input type="checkbox" data-mod="m12"> Tandai selesai</label></div>
+  <h2>Tools dan manajemen router</h2>
+
+  <h3>Alat diagnosis</h3>
+  <dl class="kv">
+    <div><dt>Ping dan Traceroute</dt><dd>Menguji konektivitas dan melihat tiap hop menuju tujuan.</dd></div>
+    <div><dt>Torch</dt><dd>Memantau trafik pada interface secara <em>real time</em>, dikelompokkan per IP, protokol, atau port. Cocok untuk mencari siapa yang menghabiskan bandwidth.</dd></div>
+    <div><dt>Packet Sniffer</dt><dd>Menangkap paket untuk dianalisis. Bisa dikirim ke Wireshark lewat streaming (TZSP).</dd></div>
+    <div><dt>Bandwidth Test</dt><dd>Mengukur throughput TCP atau UDP antar-router MikroTik. Memakai bandwidth penuh sehingga jangan dijalankan saat jam sibuk.</dd></div>
+    <div><dt>Netwatch</dt><dd>Memantau status host (up/down) dan menjalankan skrip saat statusnya berubah.</dd></div>
+    <div><dt>Graphing</dt><dd>Grafik penggunaan CPU, memori, interface, dan queue yang bisa dilihat lewat web.</dd></div>
+    <div><dt>SNMP</dt><dd>Protokol standar untuk monitoring oleh sistem NMS seperti Zabbix atau LibreNMS.</dd></div>
+    <div><dt>Profiler</dt><dd>Menampilkan beban CPU per proses.</dd></div>
+    <div><dt>The Dude</dt><dd>Aplikasi monitoring jaringan dari MikroTik dengan peta topologi.</dd></div>
+  </dl>
+<pre><code>/ping 8.8.8.8 count=5
+/tool traceroute 8.8.8.8
+/tool torch interface=ether1 src-address=0.0.0.0/0 dst-address=0.0.0.0/0
+/tool sniffer quick interface=ether1 ip-protocol=icmp
+/tool bandwidth-test address=10.0.0.2 direction=both protocol=tcp user=admin
+/tool netwatch add host=8.8.8.8 interval=10s comment="cek internet"
+/interface monitor-traffic ether1</code></pre>
+
+  <h3>Neighbor discovery</h3>
+  <p>MikroTik mengumumkan keberadaannya lewat MNDP (juga mendukung CDP dan LLDP). Daftar perangkat tetangga bisa dilihat di Winbox atau <code>/ip neighbor print</code>. Batasi discovery hanya pada interface LAN.</p>
+
+  <h3>Logging</h3>
+<pre><code>/system logging print
+/system logging add topics=firewall action=memory
+/log print where topics~"error"</code></pre>
+  <p>Log punya <em>topics</em> (info, error, firewall, dhcp, wireless, dan lain-lain) dan <em>action</em> (memory, disk, remote ke syslog, echo, email).</p>
+
+  <h3>Waktu, DNS, dan layanan pendukung</h3>
+<pre><code>/system clock set time-zone-name=Asia/Jakarta
+/system ntp client set enabled=yes servers=id.pool.ntp.org
+/ip cloud set ddns-enabled=yes
+/ip dns static add name=router.lab address=192.168.88.1</code></pre>
+  <ul>
+    <li><strong>NTP</strong> menjaga jam tetap tepat. Penting agar log dan sertifikat valid.</li>
+    <li><strong>IP Cloud / DDNS</strong> memberi nama domain tetap untuk router dengan IP dinamis.</li>
+    <li><strong>E-mail tool</strong> mengirim notifikasi lewat SMTP.</li>
+    <li><strong>Scheduler dan Script</strong> menjalankan tugas otomatis, misalnya backup berkala.</li>
+    <li><strong>Wake on LAN</strong> menyalakan PC lewat paket magic dari router.</li>
+  </ul>
+
+  <h3>User dan grup</h3>
+  <p>Grup bawaan: <code>read</code> (hanya melihat), <code>write</code> (boleh mengubah, kecuali manajemen user), dan <code>full</code> (semua hak). Berikan hak seminimal mungkin untuk kebutuhan tiap orang.</p>
+<pre><code>/user add name=noc password="Sandi-Kuat-Anda" group=full
+/user print</code></pre>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<section class="module" id="m13" data-title="Keamanan dasar router">
+  <div class="mhead"><span class="mnum">MODUL 13</span><label class="done-ck"><input type="checkbox" data-mod="m13"> Tandai selesai</label></div>
+  <h2>Keamanan dasar router</h2>
+  <p>Router yang langsung terhubung ke internet adalah target yang sering dipindai. Beberapa langkah berikut sebaiknya menjadi rutinitas setelah konfigurasi awal.</p>
+  <ol>
+    <li><strong>Ganti kredensial bawaan.</strong> Buat user baru dengan password kuat, lalu nonaktifkan atau ubah user <code>admin</code>.</li>
+    <li><strong>Matikan layanan yang tidak dipakai</strong> dan batasi akses layanan yang dipakai ke alamat tepercaya.</li>
+    <li><strong>Batasi MAC server dan neighbor discovery</strong> hanya pada interface LAN.</li>
+    <li><strong>Pasang firewall input</strong> yang menolak semua selain yang diizinkan.</li>
+    <li><strong>Perbarui RouterOS</strong> secara berkala (stable atau long-term).</li>
+    <li><strong>Matikan DNS terbuka</strong> jika router tidak berperan sebagai DNS bagi jaringan luar.</li>
+    <li><strong>Simpan log</strong> ke tempat terpisah dan pantau percobaan login yang gagal.</li>
+  </ol>
+<pre><code>/ip service disable telnet,ftp,www,api,api-ssl
+/ip service set ssh address=192.168.88.0/24
+/ip service set winbox address=192.168.88.0/24
+
+/tool mac-server set allowed-interface-list=LAN
+/tool mac-server mac-winbox set allowed-interface-list=LAN
+/ip neighbor discovery-settings set discover-interface-list=LAN
+
+/tool bandwidth-server set enabled=no
+/ip proxy set enabled=no
+/ip socks set enabled=no</code></pre>
+  <aside class="callout tip"><b class="label">Catatan</b>
+    <p>Perintah yang memakai <code>LAN</code> sebagai nama interface list mengasumsikan kamu sudah membuat list itu, misalnya <code>/interface list add name=LAN</code> lalu menambahkan anggota dengan <code>/interface list member add list=LAN interface=bridge1</code>.</p>
+  </aside>
+</section>
+
+<!-- ===================== 14 ===================== -->
+<section class="module" id="m14" data-title="Alur troubleshooting">
+  <div class="mhead"><span class="mnum">MODUL 14</span><label class="done-ck"><input type="checkbox" data-mod="m14"> Tandai selesai</label></div>
+  <h2>Alur troubleshooting</h2>
+  <p>Telusuri dari lapisan bawah ke atas. Banyak masalah ternyata ada di kabel atau IP yang salah, bukan di firewall.</p>
+  <ol>
+    <li><strong>Fisik</strong>: kabel, port, lampu link, <code>/interface ethernet monitor ether1</code>.</li>
+    <li><strong>Layer 2</strong>: apakah MAC terlihat (<code>/ip arp print</code>, <code>/interface bridge host print</code>)?</li>
+    <li><strong>Layer 3</strong>: IP, mask, dan gateway sudah benar? Rute sudah ada (<code>/ip route print</code>)?</li>
+    <li><strong>NAT dan firewall</strong>: lihat counter rule (<code>/ip firewall filter print stats</code>) dan koneksi (<code>/ip firewall connection print</code>).</li>
+    <li><strong>DNS</strong>: bisa ping IP tapi tidak bisa ping nama domain?</li>
+    <li><strong>Aplikasi</strong>: layanan tujuan berjalan dan portnya benar?</li>
+  </ol>
+
+  <h3>Kasus yang sering muncul</h3>
+  <dl class="kv">
+    <div><dt>Klien tidak mendapat IP dari DHCP</dt><dd>Periksa server aktif, pool tidak habis, server terpasang di interface yang benar (bridge, bukan port anggota), dan tidak ada DHCP server lain yang bentrok.</dd></div>
+    <div><dt>Bisa ping IP publik tetapi website tidak terbuka</dt><dd>Masalah DNS. Periksa <code>/ip dns</code>, DNS yang diberikan DHCP ke klien, dan <code>allow-remote-requests</code>.</dd></div>
+    <div><dt>LAN tidak bisa internet padahal router bisa</dt><dd>Periksa NAT masquerade, <code>out-interface</code> yang benar, serta rute default.</dd></div>
+    <div><dt>Tunnel tidak naik</dt><dd>Pastikan kedua ujung saling bisa ping, port dan protokol (misalnya GRE) tidak diblokir, dan parameter (<code>tunnel-id</code>, user, password) cocok.</dd></div>
+    <div><dt>Wireless sering putus</dt><dd>Cek kekuatan sinyal di registration table, gangguan kanal lewat Snooper, jarak dan arah antena, serta sinkron frekuensi dan security profile.</dd></div>
+    <div><dt>Terkunci setelah mengubah firewall</dt><dd>Akses lewat MAC-Winbox atau serial console, lalu perbaiki rule. Lain kali gunakan Safe Mode.</dd></div>
+  </dl>
+</section>
+
+<!-- ===================== 15 ===================== -->
+<section class="module" id="m15" data-title="Cheat sheet perintah">
+  <div class="mhead"><span class="mnum">MODUL 15</span><label class="done-ck"><input type="checkbox" data-mod="m15"> Tandai selesai</label></div>
+  <h2>Cheat sheet perintah</h2>
+  <p>Kumpulan perintah yang paling sering dipakai, dikelompokkan per topik.</p>
+
+  <h3>Sistem</h3>
+<pre><code>/system identity set name=R1
+/system resource print
+/system routerboard print
+/system clock print
+/system backup save name=bk
+/export file=cfg
+/system reboot
+/system reset-configuration no-defaults=yes skip-backup=yes</code></pre>
+
+  <h3>Interface dan IP</h3>
+<pre><code>/interface print
+/interface ethernet set ether1 comment="WAN"
+/ip address add address=192.168.88.1/24 interface=bridge1
+/ip address print
+/ip dns set servers=8.8.8.8 allow-remote-requests=yes
+/ip dns cache flush</code></pre>
+
+  <h3>DHCP</h3>
+<pre><code>/ip pool add name=pool1 ranges=192.168.88.10-192.168.88.254
+/ip dhcp-server network add address=192.168.88.0/24 gateway=192.168.88.1 dns-server=192.168.88.1
+/ip dhcp-server add name=dhcp1 interface=bridge1 address-pool=pool1 disabled=no
+/ip dhcp-server lease print
+/ip dhcp-client add interface=ether1 disabled=no</code></pre>
+
+  <h3>Bridge dan routing</h3>
+<pre><code>/interface bridge add name=bridge1
+/interface bridge port add bridge=bridge1 interface=ether2
+/ip route add dst-address=0.0.0.0/0 gateway=192.168.1.1
+/ip route add dst-address=192.168.2.0/24 gateway=10.0.0.2
+/ip route print</code></pre>
+
+  <h3>Firewall dan NAT</h3>
+<pre><code>/ip firewall filter print
+/ip firewall filter add chain=input protocol=icmp action=accept
+/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade
+/ip firewall nat add chain=dstnat protocol=tcp dst-port=8080 action=dst-nat to-addresses=192.168.88.10 to-ports=80
+/ip firewall address-list add list=blokir address=203.0.113.50
+/ip firewall connection print</code></pre>
+
+  <h3>Queue</h3>
+<pre><code>/queue simple add name=k1 target=192.168.88.10/32 max-limit=2M/5M
+/queue type add name=pcq-down kind=pcq pcq-classifier=dst-address
+/queue simple print stats</code></pre>
+
+  <h3>Wireless</h3>
+<pre><code>/interface wireless print
+/interface wireless scan wlan1
+/interface wireless registration-table print
+/interface wireless security-profiles print</code></pre>
+
+  <h3>Tools dan keamanan</h3>
+<pre><code>/ping 8.8.8.8 count=4
+/tool traceroute 8.8.8.8
+/tool torch interface=ether1
+/tool netwatch print
+/user print
+/ip service print
+/log print</code></pre>
+</section>
+
+<!-- ===================== 16 ===================== -->
+<section class="module" id="m16" data-title="Latihan soal">
+  <div class="mhead"><span class="mnum">MODUL 16</span><label class="done-ck"><input type="checkbox" data-mod="m16"> Tandai selesai</label></div>
+  <h2>Latihan soal</h2>
+  <p>Jawab dulu di kepala atau di kertas, baru buka jawabannya. Kalau salah, kembali ke modul yang terkait.</p>
+  <div class="qtools">
+    <button class="btn" id="openAll" type="button">Buka semua jawaban</button>
+    <button class="btn" id="closeAll" type="button">Tutup semua</button>
+  </div>
+
+  <details class="q"><summary data-n="1">Apa perbedaan utama lisensi Level 3 dan Level 4?</summary>
+    <div class="a"><p>Level 3 (CPE) membatasi wireless hanya sebagai station/klien. Level 4 (WISP) mengizinkan perangkat menjadi access point dan fitur yang lebih lengkap.</p></div></details>
+  <details class="q"><summary data-n="2">Port TCP berapa yang dipakai Winbox?</summary>
+    <div class="a"><p>8291.</p></div></details>
+  <details class="q"><summary data-n="3">Apa IP bawaan sebagian besar RouterBOARD rumahan, dan bagaimana mengakses router jika IP-nya belum diketahui?</summary>
+    <div class="a"><p>Biasanya <code>192.168.88.1/24</code>. Jika IP tidak diketahui, gunakan Winbox lewat MAC address (layer 2) atau MAC-Telnet.</p></div></details>
+  <details class="q"><summary data-n="4">Apa fungsi Safe Mode dan bagaimana mengaktifkannya?</summary>
+    <div class="a"><p>Safe Mode membatalkan semua perubahan jika koneksi ke router terputus. Aktifkan dengan tombol Safe Mode di Winbox atau <code>Ctrl+X</code> di terminal.</p></div></details>
+  <details class="q"><summary data-n="5">Apa beda backup dan export?</summary>
+    <div class="a"><p>Backup (.backup) berformat biner dan dipakai untuk memulihkan pada perangkat yang sama. Export (.rsc) berupa skrip teks yang bisa dibaca dan dipindah ke perangkat lain.</p></div></details>
+  <details class="q"><summary data-n="6">Sebutkan empat tahap proses DHCP.</summary>
+    <div class="a"><p>Discover, Offer, Request, Acknowledge (DORA).</p></div></details>
+  <details class="q"><summary data-n="7">Tentukan network, broadcast, dan jumlah host untuk 172.16.5.200/27.</summary>
+    <div class="a"><p>Block size 32. Network <code>172.16.5.192</code>, broadcast <code>172.16.5.223</code>, host valid <code>.193</code> sampai <code>.222</code>, total 30 host.</p></div></details>
+  <details class="q"><summary data-n="8">Berapa host valid pada subnet /29 dan /26?</summary>
+    <div class="a"><p>/29 memiliki 6 host valid. /26 memiliki 62 host valid.</p></div></details>
+  <details class="q"><summary data-n="9">Apa fungsi ARP, dan apa yang dilakukan mode <code>reply-only</code>?</summary>
+    <div class="a"><p>ARP memetakan IP ke MAC dalam satu segmen. Mode reply-only membuat router hanya menjawab ARP untuk klien yang ada di tabel ARP statis atau dari DHCP (add-arp), sehingga mengikat IP dengan MAC.</p></div></details>
+  <details class="q"><summary data-n="10">Apa fungsi STP/RSTP pada bridge?</summary>
+    <div class="a"><p>Mencegah loop layer 2 dengan memblokir jalur redundan, dan mengaktifkannya kembali bila jalur utama putus.</p></div></details>
+  <details class="q"><summary data-n="11">Apa perbedaan bridge dan router?</summary>
+    <div class="a"><p>Bridge bekerja di layer 2 (MAC), menggabungkan segmen menjadi satu broadcast domain. Router bekerja di layer 3 (IP), meneruskan antarjaringan dan memisahkan broadcast domain.</p></div></details>
+  <details class="q"><summary data-n="12">Ada rute <code>10.0.0.0/8</code> distance 1 dan <code>10.1.0.0/16</code> distance 5. Paket ke 10.1.2.3 memakai rute yang mana?</summary>
+    <div class="a"><p>Rute <code>10.1.0.0/16</code>. Prefix yang lebih spesifik (terpanjang) menang. Distance hanya dibandingkan jika prefix sama.</p></div></details>
+  <details class="q"><summary data-n="13">Bagaimana membuat failover dua ISP menggunakan rute statis?</summary>
+    <div class="a"><p>Buat dua default route dengan distance berbeda (misalnya 1 dan 2) dan aktifkan <code>check-gateway=ping</code> pada keduanya. Jika gateway utama tidak menjawab, rute cadangan dipakai.</p></div></details>
+  <details class="q"><summary data-n="14">Kanal 2,4 GHz mana yang tidak saling tumpang tindih?</summary>
+    <div class="a"><p>1, 6, dan 11 (lebar kanal 20 MHz).</p></div></details>
+  <details class="q"><summary data-n="15">Apa beda Access List dan Connect List pada wireless?</summary>
+    <div class="a"><p>Access List dipasang di AP untuk menentukan klien yang boleh tersambung. Connect List dipasang di station untuk menentukan AP yang boleh disambungi.</p></div></details>
+  <details class="q"><summary data-n="16">Apa beda chain input, forward, dan output?</summary>
+    <div class="a"><p>Input untuk trafik yang ditujukan ke router, forward untuk trafik yang melewati router, output untuk trafik yang dibuat oleh router.</p></div></details>
+  <details class="q"><summary data-n="17">Mengapa rule accept <em>established,related</em> diletakkan di atas?</summary>
+    <div class="a"><p>Karena sebagian besar paket berasal dari koneksi yang sudah berjalan, sehingga cepat diterima tanpa melewati banyak rule lain, dan koneksi sah tidak terputus.</p></div></details>
+  <details class="q"><summary data-n="18">Apa beda masquerade dan src-nat?</summary>
+    <div class="a"><p>Keduanya mengubah alamat sumber. Masquerade otomatis memakai IP pada interface keluar (cocok untuk IP dinamis). Src-nat memakai IP tetap yang ditentukan di <code>to-addresses</code>.</p></div></details>
+  <details class="q"><summary data-n="19">Tulis perintah untuk meneruskan port 8080 dari WAN (ether1) ke 192.168.88.10 port 80.</summary>
+    <div class="a"><pre><code>/ip firewall nat add chain=dstnat in-interface=ether1 protocol=tcp dst-port=8080 \
+    action=dst-nat to-addresses=192.168.88.10 to-ports=80</code></pre></div></details>
+  <details class="q"><summary data-n="20">Sebuah rule <code>drop all</code> berada di atas rule <code>accept</code> untuk Winbox. Apa dampaknya?</summary>
+    <div class="a"><p>Rule accept tidak pernah tercapai karena rule drop sudah cocok lebih dulu, sehingga Winbox terblokir. Urutan rule sangat menentukan.</p></div></details>
+  <details class="q"><summary data-n="21">Pada <code>max-limit=2M/5M</code>, mana upload dan mana download?</summary>
+    <div class="a"><p>Format upload/download dari sudut pandang target: upload 2 Mbps, download 5 Mbps.</p></div></details>
+  <details class="q"><summary data-n="22">Apa tujuan PCQ?</summary>
+    <div class="a"><p>Membagi bandwidth secara adil kepada banyak klien tanpa membuat queue terpisah untuk tiap klien, dengan sub-queue dinamis berdasarkan classifier.</p></div></details>
+  <details class="q"><summary data-n="23">Apa fungsi burst pada queue?</summary>
+    <div class="a"><p>Mengizinkan kecepatan melebihi max-limit untuk waktu singkat, sehingga akses awal (seperti membuka halaman web) terasa lebih cepat, selama rata-rata kecepatan masih di bawah burst-threshold.</p></div></details>
+  <details class="q"><summary data-n="24">PPPoE bekerja di layer berapa, dan apa bedanya dengan PPTP?</summary>
+    <div class="a"><p>PPPoE bekerja di layer 2 (di atas Ethernet), jadi klien dan server harus satu segmen. PPTP bekerja di atas IP memakai TCP 1723 dan GRE, sehingga bisa melintasi internet.</p></div></details>
+  <details class="q"><summary data-n="25">Apa syarat dan fungsi EoIP?</summary>
+    <div class="a"><p>EoIP membuat tunnel layer 2 antar-router MikroTik sehingga dua LAN bisa berada di satu segmen lewat bridge. Syaratnya: kedua router saling bisa menjangkau IP masing-masing dan memakai <code>tunnel-id</code> yang sama.</p></div></details>
+  <details class="q"><summary data-n="26">Apa fungsi Torch dan Netwatch?</summary>
+    <div class="a"><p>Torch memantau trafik interface secara real time per IP, protokol, dan port. Netwatch memantau status host (up/down) dan dapat menjalankan skrip saat statusnya berubah.</p></div></details>
+  <details class="q"><summary data-n="27">PC bisa ping 8.8.8.8 tetapi tidak bisa membuka google.com. Apa dugaan utamanya?</summary>
+    <div class="a"><p>Masalah DNS: DNS belum diberikan ke klien, DNS router tidak diatur, atau <code>allow-remote-requests</code> belum aktif.</p></div></details>
+  <details class="q"><summary data-n="28">Sebutkan lima langkah pengamanan dasar router.</summary>
+    <div class="a"><p>Ganti kredensial bawaan, matikan layanan tak terpakai (telnet, ftp, api), batasi akses layanan ke alamat tepercaya, pasang firewall input yang menolak sisanya, dan perbarui RouterOS secara berkala.</p></div></details>
+</section>
+
+<!-- ===================== 17 ===================== -->
+<section class="module" id="m17" data-title="Penutup dan jalur lanjut">
+  <div class="mhead"><span class="mnum">MODUL 17</span><label class="done-ck"><input type="checkbox" data-mod="m17"> Tandai selesai</label></div>
+  <h2>Penutup dan jalur lanjut</h2>
+
+  <h3>Persiapan hari ujian</h3>
+  <ul>
+    <li>Pastikan subnetting sudah otomatis. Latih 10 soal per hari.</li>
+    <li>Ulangi lab dari nol tanpa membuka catatan: internet dasar, DHCP, bridge, routing, firewall dan NAT, queue, tunnel.</li>
+    <li>Biasakan membaca opsi jawaban dengan teliti. Banyak jawaban yang hampir sama tetapi berbeda satu parameter.</li>
+    <li>Cek ketentuan resmi ujian dan sumber yang boleh dipakai di situs MikroTik sebelum mendaftar.</li>
+  </ul>
+
+  <h3>Sertifikasi lanjutan</h3>
+  <ul class="cards">
+    <li><b>MTCRE</b>Routing lanjutan: OSPF, BGP, policy routing.</li>
+    <li><b>MTCINE</b>Network engineer: desain dan jaringan skala besar.</li>
+    <li><b>MTCWE</b>Wireless lanjutan.</li>
+    <li><b>MTCTCE</b>Traffic control dan QoS.</li>
+    <li><b>MTCUME</b>User management: RADIUS, hotspot, dan layanan pengguna.</li>
+    <li><b>MTCSE</b>Security engineer.</li>
+    <li><b>MTCIPv6E</b>IPv6 di RouterOS.</li>
+  </ul>
+
+  <h3>Sumber belajar resmi</h3>
+  <ul>
+    <li>Dokumentasi: <code>help.mikrotik.com</code></li>
+    <li>Wiki lama: <code>wiki.mikrotik.com</code></li>
+    <li>Kursus dan jadwal ujian: <code>mikrotik.com/training</code></li>
+    <li>Forum MikroTik untuk kasus nyata dan konfigurasi contoh.</li>
+  </ul>
+  <aside class="callout tip"><b class="label">Semangat</b>
+    <p>Jaringan paling cepat dipahami lewat praktik. Setiap kesalahan konfigurasi yang kamu temukan sendiri di lab akan lebih lama diingat daripada seratus halaman teori.</p>
+  </aside>
+</section>
+
+<footer>
+  <p>Materi ini adalah ringkasan belajar dan bukan pengganti dokumentasi resmi MikroTik. Selalu uji perintah di lab sebelum diterapkan pada jaringan produksi.</p>
+</footer>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  /* theme */
+  var t=get('mtcna-theme'); if(t){root.setAttribute('data-theme',t)}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next); set('mtcna-theme',next);
+  });
+
+  /* build nav */
+  var mods=[].slice.call(document.querySelectorAll('section.module'));
+  var nav=document.getElementById('nav');
+  mods.forEach(function(s,i){
+    var a=document.createElement('a'); a.href='#'+s.id;
+    var n=document.createElement('em'); n.textContent=('0'+i).slice(-2);
+    a.appendChild(n); a.appendChild(document.createTextNode(s.getAttribute('data-title')));
+    a.dataset.for=s.id; nav.appendChild(a);
+    a.addEventListener('click',function(){document.body.classList.remove('open')});
+  });
+  var links={}; [].forEach.call(nav.querySelectorAll('a'),function(a){links[a.dataset.for]=a});
+
+  /* progress (checklist) */
+  var KEY='mtcna-done';
+  var done=[]; try{done=JSON.parse(get(KEY)||'[]')}catch(e){done=[]}
+  var boxes=[].slice.call(document.querySelectorAll('.done-ck input'));
+  function refresh(){
+    var n=0;
+    boxes.forEach(function(b){
+      var id=b.getAttribute('data-mod'), on=done.indexOf(id)>-1;
+      b.checked=on; if(on)n++;
+      if(links[id]) links[id].classList.toggle('done',on);
+    });
+    var total=boxes.length;
+    document.getElementById('meterTxt').textContent=n+' / '+total;
+    document.getElementById('meterBar').style.width=(total?n/total*100:0)+'%';
+    document.getElementById('miniMeter').textContent=n+'/'+total+' selesai';
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change',function(){
+      var id=b.getAttribute('data-mod'), i=done.indexOf(id);
+      if(b.checked&&i<0)done.push(id); if(!b.checked&&i>-1)done.splice(i,1);
+      set(KEY,JSON.stringify(done)); refresh();
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(confirm('Hapus semua tanda selesai?')){done=[];set(KEY,'[]');refresh()}
+  });
+  refresh();
+
+  /* mobile menu */
+  document.getElementById('menuBtn').addEventListener('click',function(e){
+    e.stopPropagation(); document.body.classList.toggle('open');
+  });
+  document.addEventListener('click',function(e){
+    if(document.body.classList.contains('open')&&!document.getElementById('side').contains(e.target)){
+      document.body.classList.remove('open');
+    }
+  });
+
+  /* active section */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          [].forEach.call(nav.querySelectorAll('a.on'),function(a){a.classList.remove('on')});
+          var a=links[e.target.id]; if(a){a.classList.add('on');
+            var r=a.getBoundingClientRect(), s=document.getElementById('side').getBoundingClientRect();
+            if(r.top<s.top+60||r.bottom>s.bottom-20){a.scrollIntoView({block:'center'})}
+          }
+        }
+      });
+    },{rootMargin:'-15% 0px -75% 0px'});
+    mods.forEach(function(s){io.observe(s)});
+  }
+
+  /* reading progress */
+  var bar=document.querySelector('#bar i');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* copy buttons */
+  function copyText(text,btn){
+    function ok(){var o=btn.textContent;btn.textContent='Tersalin';setTimeout(function(){btn.textContent=o},1400)}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(ok,fallback);
+    }else{fallback()}
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();
+      }catch(e){btn.textContent='Gagal'}
+    }
+  }
+  [].forEach.call(document.querySelectorAll('pre'),function(pre){
+    if(pre.classList.contains('diagram'))return;
+    var b=document.createElement('button');
+    b.type='button';b.className='cp';b.textContent='Salin';b.setAttribute('aria-label','Salin kode');
+    b.addEventListener('click',function(){
+      var c=pre.querySelector('code');copyText((c?c.innerText:pre.innerText).replace(/\n$/,''),b);
+    });
+    pre.appendChild(b);
+  });
+
+  /* quiz controls */
+  var qs=[].slice.call(document.querySelectorAll('details.q'));
+  document.getElementById('openAll').addEventListener('click',function(){qs.forEach(function(d){d.open=true})});
+  document.getElementById('closeAll').addEventListener('click',function(){qs.forEach(function(d){d.open=false})});
+})();
+</script>
+</body>
+</html>

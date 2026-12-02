@@ -34,6 +34,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 | Hobby & Materi (kategori, judul, deskripsi) | `src/data/portfolio.js` | `content.<bahasa>.hobby` dan `content.<bahasa>.materi` |
 | Halaman materi bahasa (Jepang, Mandarin, Korea) | `src/data/portfolio.js` | `languagePages` — satu objek per halaman |
 | Materi lengkap bahasa (kosakata, tata bahasa, dialog, bacaan) | `src/data/languageMaterials/` | Hasil `npm run sync:lang` dari repo sumber |
+| Materi MTCNA (panduan MikroTik lengkap) | `public/images/materi-mtcna.html` | Halaman mandiri yang ditautkan dari grup MikroTik |
 | Judul tab browser & meta description | `src/data/portfolio.js` | `content.<bahasa>.meta` |
 | Warna aksen & font | `tailwind.config.js` | `colors` dan `fontFamily` |
 
@@ -47,7 +48,13 @@ title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア', 
 
 Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `content.id` menjadi kode bahasa baru dan terjemahkan isinya.
 
-Menu **Materi** punya submenu **Mikrotik / Bahasa / Lain-lain** yang mengarah ke grup di section `#materi`. Submenu **Bahasa** bercabang lagi ke halaman **Jepang / Mandarin / Korea**. Setiap item materi bisa diberi `url` agar judulnya menjadi tautan; jika `url` kosong, item tampil dengan label “Segera”.
+Menu **Materi** punya submenu **Mikrotik / Bahasa / Lain-lain** yang mengarah ke grup di section `#materi`. Submenu **Bahasa** bercabang lagi ke halaman **Jepang / Mandarin / Korea**. Setiap item materi bisa diberi `url` agar judulnya menjadi tautan; jika `url` kosong, item tampil dengan label “Segera”. Tambahkan `newTab: true` jika tautan harus dibuka di tab baru, seperti materi MTCNA.
+
+### Materi MTCNA
+
+Panduan MikroTik lengkap ada di **`public/images/materi-mtcna.html`** dan ditautkan dari kartu **Mikrotik** sebagai “Materi MTCNA Lengkap”. Halaman ini mandiri (HTML + CSS + JavaScript dalam satu file), berisi 18 modul, contoh perintah RouterOS, cheat sheet, latihan soal, serta progres belajar yang disimpan di `localStorage`.
+
+Karena berada di folder `public`, file disalin apa adanya saat build dan bisa dibuka di `/images/materi-mtcna.html`. Tautan “Kembali ke portofolio” di halaman tersebut mengarah ke `#materi-mikrotik`. Untuk memperbarui materi, cukup ganti file HTML-nya tanpa mengubah kode React.
 
 ### Halaman materi bahasa
 
