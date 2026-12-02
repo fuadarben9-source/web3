@@ -1,7 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeading from './SectionHeading.jsx'
-import { ArrowUpRight, BookIcon, GlobeIcon, RouterIcon } from './icons.jsx'
+import { ArrowRight, ArrowUpRight, BookIcon, GlobeIcon, RouterIcon } from './icons.jsx'
 
 // Ikon untuk tiap grup materi, dipilih lewat `key` di src/data/portfolio.js.
 const groupIcons = {
@@ -49,34 +49,42 @@ export default function Materi() {
                   </div>
 
                   <ul className="mt-6 flex-1 divide-y divide-ink/5 border-t border-ink/5">
-                    {group.items.map((item) => (
-                      <li key={item.title} className="py-4">
-                        <div className="flex items-start justify-between gap-3">
-                          {item.url ? (
-                            <a
-                              href={item.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
-                            >
-                              {item.title}
-                              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                            </a>
-                          ) : (
-                            <p className="text-sm font-medium text-ink">{item.title}</p>
-                          )}
+                    {group.items.map((item) => {
+                      const isExternal = item.url?.startsWith('http')
 
-                          {!item.url && (
-                            <span className="shrink-0 rounded-full bg-paper px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted ring-1 ring-ink/5">
-                              {t('materi.soon')}
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                          {item.description}
-                        </p>
-                      </li>
-                    ))}
+                      return (
+                        <li key={item.title} className="py-4">
+                          <div className="flex items-start justify-between gap-3">
+                            {item.url ? (
+                              <a
+                                href={item.url}
+                                target={isExternal ? '_blank' : undefined}
+                                rel={isExternal ? 'noreferrer' : undefined}
+                                className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
+                              >
+                                {item.title}
+                                {isExternal ? (
+                                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                                ) : (
+                                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />
+                                )}
+                              </a>
+                            ) : (
+                              <p className="text-sm font-medium text-ink">{item.title}</p>
+                            )}
+
+                            {!item.url && (
+                              <span className="shrink-0 rounded-full bg-paper px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted ring-1 ring-ink/5">
+                                {t('materi.soon')}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                            {item.description}
+                          </p>
+                        </li>
+                      )
+                    })}
                   </ul>
                 </article>
               </Reveal>

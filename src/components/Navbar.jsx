@@ -9,13 +9,18 @@ import {
   MenuIcon,
 } from './icons.jsx'
 
-export default function Navbar() {
+export default function Navbar({ activeHref }) {
   const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('#beranda')
 
   useEffect(() => {
+    if (activeHref) {
+      setActive(activeHref)
+      return
+    }
+
     const onScroll = () => {
       setScrolled(window.scrollY > 12)
 
@@ -35,7 +40,7 @@ export default function Navbar() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  }, [activeHref])
 
   return (
     <header
@@ -92,11 +97,30 @@ export default function Navbar() {
                       <li key={child.href}>
                         <a
                           href={child.href}
-                          className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-muted transition-colors duration-200 hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors duration-200 hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                            child.children
+                              ? 'font-medium text-ink'
+                              : 'text-muted'
+                          }`}
                         >
                           {t(`nav.${child.key}`)}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
+                          {!child.children && <ArrowUpRight className="h-3.5 w-3.5" />}
                         </a>
+
+                        {child.children && (
+                          <ul className="mb-1 ml-3 border-l border-ink/10 pl-2">
+                            {child.children.map((grand) => (
+                              <li key={grand.href}>
+                                <a
+                                  href={grand.href}
+                                  className="block rounded-lg px-3 py-1.5 text-sm text-muted transition-colors duration-200 hover:bg-ink/5 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                                >
+                                  {t(`nav.${grand.key}`)}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -162,6 +186,22 @@ export default function Navbar() {
                       >
                         {t(`nav.${child.key}`)}
                       </a>
+
+                      {child.children && (
+                        <ul className="mb-1 ml-3 border-l border-ink/10 pl-3">
+                          {child.children.map((grand) => (
+                            <li key={grand.href}>
+                              <a
+                                href={grand.href}
+                                onClick={() => setOpen(false)}
+                                className="block py-1.5 text-sm text-muted transition-colors hover:text-accent"
+                              >
+                                {t(`nav.${grand.key}`)}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </li>
                   ))}
                 </ul>

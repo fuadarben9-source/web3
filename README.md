@@ -32,6 +32,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 | Daftar skill | `src/data/portfolio.js` | `skillGroups` |
 | Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
 | Hobby & Materi (kategori, judul, deskripsi) | `src/data/portfolio.js` | `content.<bahasa>.hobby` dan `content.<bahasa>.materi` |
+| Halaman materi bahasa (Jepang, Mandarin, Korea) | `src/data/portfolio.js` | `languagePages` — satu objek per halaman |
 | Judul tab browser & meta description | `src/data/portfolio.js` | `content.<bahasa>.meta` |
 | Warna aksen & font | `tailwind.config.js` | `colors` dan `fontFamily` |
 
@@ -45,7 +46,19 @@ title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア', 
 
 Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `content.id` menjadi kode bahasa baru dan terjemahkan isinya.
 
-Menu **Materi** punya submenu **Mikrotik / Bahasa / Lain-lain** yang mengarah ke grup di section `#materi`. Setiap item materi bisa diberi `url` agar judulnya menjadi tautan; jika `url` kosong, item tampil dengan label “Segera”.
+Menu **Materi** punya submenu **Mikrotik / Bahasa / Lain-lain** yang mengarah ke grup di section `#materi`. Submenu **Bahasa** bercabang lagi ke halaman **Jepang / Mandarin / Korea**. Setiap item materi bisa diberi `url` agar judulnya menjadi tautan; jika `url` kosong, item tampil dengan label “Segera”.
+
+### Halaman materi bahasa
+
+Halaman bahasa memakai rute hash agar tetap aman di hosting statis (tanpa konfigurasi rewrite server):
+
+- `#/bahasa/jepang`
+- `#/bahasa/mandarin`
+- `#/bahasa/korea`
+
+Isi tiap halaman (judul, topik, frasa, tips, sumber belajar) diatur di array `languagePages` pada `src/data/portfolio.js`. Setiap teks yang perlu diterjemahkan memakai pola `{ id, en, ja, zh }`, sehingga ikut berganti saat bahasa situs diubah.
+
+Untuk menambah halaman bahasa baru (misalnya Prancis): salin satu objek di `languagePages`, ubah `slug` menjadi `prancis`, lalu tambahkan tautannya di submenu `navItems` (bagian `bahasa`) dan di `content.<bahasa>.materi.groups` (item dengan `key: 'bahasa'`). Halaman otomatis tersedia di `#/bahasa/prancis`.
 
 Foto profil saat ini ada di `public/images/fuad.jpeg`. Ilustrasi lama tetap tersimpan sebagai `profile-afu.svg`, dan gambar proyek placeholder ada di `public/images/` (`project-1.svg`, `project-2.svg`, `project-3.svg`).
 
@@ -72,6 +85,7 @@ src/
 │   ├── Footer.jsx
 │   ├── Hero.jsx
 │   ├── Hobby.jsx
+│   ├── LanguagePage.jsx
 │   ├── Materi.jsx
 │   ├── Navbar.jsx
 │   ├── ProjectCard.jsx

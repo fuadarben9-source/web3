@@ -36,7 +36,15 @@ export const navItems = [
     href: '#materi',
     children: [
       { key: 'mikrotik', href: '#materi-mikrotik' },
-      { key: 'bahasa', href: '#materi-bahasa' },
+      {
+        key: 'bahasa',
+        href: '#materi-bahasa',
+        children: [
+          { key: 'jepang', href: '#/bahasa/jepang' },
+          { key: 'mandarin', href: '#/bahasa/mandarin' },
+          { key: 'korea', href: '#/bahasa/korea' },
+        ],
+      },
       { key: 'lainnya', href: '#materi-lainnya' },
     ],
   },
@@ -199,6 +207,9 @@ export const content = {
       materi: 'Materi',
       mikrotik: 'Mikrotik',
       bahasa: 'Bahasa',
+      jepang: 'Jepang',
+      mandarin: 'Mandarin',
+      korea: 'Korea',
       lainnya: 'Lain-lain',
       kontak: 'Kontak',
       talk: 'Mari bicara',
@@ -293,22 +304,26 @@ export const content = {
         {
           key: 'bahasa',
           title: 'Bahasa',
-          description: 'Istilah teknis dan latihan menulis yang jelas.',
+          description:
+            'Catatan belajar bahasa asing, dari dasar sampai percakapan.',
           items: [
             {
-              title: 'Istilah Teknis IT',
+              title: 'Jepang',
               description:
-                'Kumpulan istilah jaringan dan pemrograman beserta artinya.',
+                'Hiragana, katakana, kosakata, dan tata bahasa dasar.',
+              url: '#/bahasa/jepang',
             },
             {
-              title: 'Tata Bahasa Praktis',
+              title: 'Mandarin',
               description:
-                'Catatan grammar yang sering dipakai saat menulis email dan dokumentasi.',
+                'Pinyin, empat nada, dan hanzi yang sering dipakai.',
+              url: '#/bahasa/mandarin',
             },
             {
-              title: 'Latihan Menulis',
+              title: 'Korea',
               description:
-                'Contoh kalimat dan latihan singkat untuk menulis teknis.',
+                'Hangul, batchim, dan frasa untuk percakapan sehari-hari.',
+              url: '#/bahasa/korea',
             },
           ],
         },
@@ -335,6 +350,24 @@ export const content = {
           ],
         },
       ],
+    },
+    materiPage: {
+      breadcrumb: 'Materi / Bahasa',
+      back: 'Kembali ke Materi',
+      topicsTitle: 'Yang dipelajari',
+      phrasesTitle: 'Frasa dasar',
+      phraseLabel: 'Frasa',
+      readingLabel: 'Cara baca',
+      meaningLabel: 'Arti',
+      tipsTitle: 'Tips belajar',
+      tips: [
+        'Latihan sedikit tapi rutin setiap hari lebih efektif daripada belajar lama sekali seminggu.',
+        'Baca contoh kalimat dengan suara keras agar pelafalan dan pola kalimat lebih cepat melekat.',
+        'Ulangi materi lama secara berkala, misalnya dengan kartu kosakata atau catatan singkat.',
+      ],
+      resourcesTitle: 'Sumber belajar',
+      otherLanguages: 'Materi bahasa lainnya',
+      notFound: 'Halaman materi tidak ditemukan.',
     },
     contact: {
       label: 'Kontak',
@@ -384,6 +417,9 @@ export const content = {
       materi: 'Materials',
       mikrotik: 'MikroTik',
       bahasa: 'Language',
+      jepang: 'Japanese',
+      mandarin: 'Mandarin',
+      korea: 'Korean',
       lainnya: 'Others',
       kontak: 'Contact',
       talk: "Let's talk",
@@ -480,22 +516,26 @@ export const content = {
         {
           key: 'bahasa',
           title: 'Language',
-          description: 'Technical terms and clear writing practice.',
+          description:
+            'Notes for learning foreign languages, from the basics to conversation.',
           items: [
             {
-              title: 'IT Technical Terms',
+              title: 'Japanese',
               description:
-                'A collection of networking and programming terms with their meanings.',
+                'Hiragana, katakana, vocabulary, and basic grammar.',
+              url: '#/bahasa/jepang',
             },
             {
-              title: 'Practical Grammar',
+              title: 'Mandarin',
               description:
-                'Grammar notes I often use when writing emails and documentation.',
+                'Pinyin, the four tones, and commonly used hanzi.',
+              url: '#/bahasa/mandarin',
             },
             {
-              title: 'Writing Practice',
+              title: 'Korean',
               description:
-                'Example sentences and short exercises for technical writing.',
+                'Hangul, batchim, and everyday conversation phrases.',
+              url: '#/bahasa/korea',
             },
           ],
         },
@@ -522,6 +562,24 @@ export const content = {
           ],
         },
       ],
+    },
+    materiPage: {
+      breadcrumb: 'Materials / Language',
+      back: 'Back to Materials',
+      topicsTitle: "What you'll learn",
+      phrasesTitle: 'Basic phrases',
+      phraseLabel: 'Phrase',
+      readingLabel: 'Reading',
+      meaningLabel: 'Meaning',
+      tipsTitle: 'Study tips',
+      tips: [
+        'A short practice session every day beats one long session each week.',
+        'Read example sentences out loud so pronunciation and sentence patterns stick faster.',
+        'Review older material regularly, for example with flashcards or short notes.',
+      ],
+      resourcesTitle: 'Learning resources',
+      otherLanguages: 'Other language materials',
+      notFound: 'Material page not found.',
     },
     contact: {
       label: 'Contact',
@@ -571,6 +629,9 @@ export const content = {
       materi: '教材',
       mikrotik: 'MikroTik',
       bahasa: '言語',
+      jepang: '日本語',
+      mandarin: '中国語',
+      korea: '韓国語',
       lainnya: 'その他',
       kontak: 'お問い合わせ',
       talk: 'お話ししましょう',
@@ -665,20 +726,22 @@ export const content = {
         {
           key: 'bahasa',
           title: '言語',
-          description: '技術用語と、わかりやすい文章の練習。',
+          description: '基礎から会話まで、外国語学習のノート。',
           items: [
             {
-              title: 'IT技術用語',
-              description: 'ネットワークとプログラミングの用語と意味をまとめます。',
+              title: '日本語',
+              description: 'ひらがな、カタカナ、語彙、基本文法。',
+              url: '#/bahasa/jepang',
             },
             {
-              title: '実践的な文法',
-              description:
-                'メールやドキュメントを書くときによく使う文法のメモ。',
+              title: '中国語',
+              description: 'ピンイン、四声、よく使う漢字。',
+              url: '#/bahasa/mandarin',
             },
             {
-              title: 'ライティング練習',
-              description: '技術文書を書くための例文と短い練習。',
+              title: '韓国語',
+              description: 'ハングル、パッチム、日常会話のフレーズ。',
+              url: '#/bahasa/korea',
             },
           ],
         },
@@ -705,6 +768,24 @@ export const content = {
           ],
         },
       ],
+    },
+    materiPage: {
+      breadcrumb: '教材 / 言語',
+      back: '教材に戻る',
+      topicsTitle: '学ぶこと',
+      phrasesTitle: '基本フレーズ',
+      phraseLabel: 'フレーズ',
+      readingLabel: '読み方',
+      meaningLabel: '意味',
+      tipsTitle: '学習のコツ',
+      tips: [
+        '毎日少しずつ練習するほうが、週に一度まとめて学ぶより効果的です。',
+        '例文を声に出して読むと、発音と文型が早く身につきます。',
+        '単語カードや短いノートで、定期的に復習しましょう。',
+      ],
+      resourcesTitle: '学習リソース',
+      otherLanguages: 'ほかの言語教材',
+      notFound: '教材ページが見つかりません。',
     },
     contact: {
       label: 'お問い合わせ',
@@ -753,6 +834,9 @@ export const content = {
       materi: '资料',
       mikrotik: 'MikroTik',
       bahasa: '语言',
+      jepang: '日语',
+      mandarin: '中文',
+      korea: '韩语',
       lainnya: '其他',
       kontak: '联系',
       talk: '聊聊吧',
@@ -845,19 +929,22 @@ export const content = {
         {
           key: 'bahasa',
           title: '语言',
-          description: '技术术语与清晰的写作练习。',
+          description: '从基础到会话的外语学习笔记。',
           items: [
             {
-              title: 'IT 技术术语',
-              description: '网络与编程术语及其含义的整理。',
+              title: '日语',
+              description: '平假名、片假名、词汇和基础语法。',
+              url: '#/bahasa/jepang',
             },
             {
-              title: '实用语法',
-              description: '写邮件和文档时常用的语法笔记。',
+              title: '中文',
+              description: '拼音、四声和常用汉字。',
+              url: '#/bahasa/mandarin',
             },
             {
-              title: '写作练习',
-              description: '用于技术写作的例句和简短练习。',
+              title: '韩语',
+              description: '韩文字母、收音和日常会话短语。',
+              url: '#/bahasa/korea',
             },
           ],
         },
@@ -881,6 +968,24 @@ export const content = {
           ],
         },
       ],
+    },
+    materiPage: {
+      breadcrumb: '资料 / 语言',
+      back: '返回资料',
+      topicsTitle: '学习内容',
+      phrasesTitle: '基础短语',
+      phraseLabel: '短语',
+      readingLabel: '读音',
+      meaningLabel: '含义',
+      tipsTitle: '学习建议',
+      tips: [
+        '每天少量练习，比每周一次长时间学习更有效。',
+        '大声朗读例句，发音和句型会记得更快。',
+        '定期复习旧内容，例如使用单词卡或简短笔记。',
+      ],
+      resourcesTitle: '学习资源',
+      otherLanguages: '其他语言资料',
+      notFound: '未找到资料页面。',
     },
     contact: {
       label: '联系',
@@ -914,3 +1019,286 @@ export const content = {
     },
   },
 }
+
+// Halaman materi per bahasa (rute: #/bahasa/<slug>) -----------------
+export const languagePages = [
+  {
+    slug: 'jepang',
+    code: 'JA',
+    badge: 'JLPT N5 – N4',
+    glyph: 'あ',
+    title: { id: 'Bahasa Jepang', en: 'Japanese', ja: '日本語', zh: '日语' },
+    intro: {
+      id: 'Mulai dari hiragana dan katakana, lalu membangun kosakata serta tata bahasa dasar. Halaman ini merangkum catatan belajar saya.',
+      en: 'Start with hiragana and katakana, then build vocabulary and basic grammar. This page gathers the notes from my own study.',
+      ja: 'ひらがなとカタカナから始めて、語彙と基本文法を身につけます。このページは私の学習ノートをまとめたものです。',
+      zh: '从平假名和片假名开始，逐步积累词汇和基础语法。本页整理了我的学习笔记。',
+    },
+    topics: {
+      id: [
+        'Hiragana & katakana',
+        'Kosakata harian',
+        'Partikel & pola kalimat',
+        'Kanji dasar N5',
+      ],
+      en: [
+        'Hiragana & katakana',
+        'Everyday vocabulary',
+        'Particles & sentence patterns',
+        'Basic N5 kanji',
+      ],
+      ja: ['ひらがな・カタカナ', '日常語彙', '助詞と文型', 'N5の基本漢字'],
+      zh: ['平假名与片假名', '日常词汇', '助词与句型', 'N5 基础汉字'],
+    },
+    phrases: [
+      {
+        text: 'こんにちは',
+        reading: 'Konnichiwa',
+        meaning: { id: 'Halo', en: 'Hello', ja: 'こんにちは', zh: '你好' },
+      },
+      {
+        text: 'ありがとうございます',
+        reading: 'Arigatō gozaimasu',
+        meaning: {
+          id: 'Terima kasih',
+          en: 'Thank you',
+          ja: 'ありがとうございます',
+          zh: '谢谢',
+        },
+      },
+      {
+        text: 'おはようございます',
+        reading: 'Ohayō gozaimasu',
+        meaning: {
+          id: 'Selamat pagi',
+          en: 'Good morning',
+          ja: 'おはようございます',
+          zh: '早上好',
+        },
+      },
+      {
+        text: 'すみません',
+        reading: 'Sumimasen',
+        meaning: {
+          id: 'Permisi / maaf',
+          en: 'Excuse me / sorry',
+          ja: 'すみません',
+          zh: '不好意思',
+        },
+      },
+      {
+        text: 'はじめまして',
+        reading: 'Hajimemashite',
+        meaning: {
+          id: 'Senang berkenalan',
+          en: 'Nice to meet you',
+          ja: 'はじめまして',
+          zh: '很高兴认识你',
+        },
+      },
+      {
+        text: 'お元気ですか',
+        reading: 'O-genki desu ka',
+        meaning: {
+          id: 'Apa kabar?',
+          en: 'How are you?',
+          ja: 'お元気ですか',
+          zh: '你好吗？',
+        },
+      },
+    ],
+    resources: [
+      { name: 'NHK Easy News', url: 'https://www3.nhk.or.jp/news/easy/' },
+      { name: "Tae Kim's Guide", url: 'https://guidetojapanese.org/learn/' },
+      { name: 'Jisho', url: 'https://jisho.org/' },
+    ],
+  },
+  {
+    slug: 'mandarin',
+    code: 'ZH',
+    badge: 'HSK 1 – 2',
+    glyph: '你',
+    title: { id: 'Bahasa Mandarin', en: 'Mandarin', ja: '中国語', zh: '中文' },
+    intro: {
+      id: 'Dimulai dari pinyin dan nada, lalu mengenal hanzi serta pola kalimat yang paling sering dipakai.',
+      en: 'Start with pinyin and tones, then get to know the most common hanzi and sentence patterns.',
+      ja: 'ピンインと声調から始め、よく使う漢字と文型を学びます。',
+      zh: '从拼音和声调开始，再认识最常用的汉字和句型。',
+    },
+    topics: {
+      id: [
+        'Pinyin & empat nada',
+        'Hanzi dasar',
+        'Kosakata harian',
+        'Pola kalimat sederhana',
+      ],
+      en: [
+        'Pinyin & four tones',
+        'Basic hanzi',
+        'Everyday vocabulary',
+        'Simple sentence patterns',
+      ],
+      ja: ['ピンインと四声', '基本の漢字', '日常語彙', '簡単な文型'],
+      zh: ['拼音与四声', '基础汉字', '日常词汇', '简单句型'],
+    },
+    phrases: [
+      {
+        text: '你好',
+        reading: 'nǐ hǎo',
+        meaning: { id: 'Halo', en: 'Hello', ja: 'こんにちは', zh: '你好' },
+      },
+      {
+        text: '谢谢',
+        reading: 'xièxie',
+        meaning: {
+          id: 'Terima kasih',
+          en: 'Thank you',
+          ja: 'ありがとう',
+          zh: '谢谢',
+        },
+      },
+      {
+        text: '早上好',
+        reading: 'zǎoshang hǎo',
+        meaning: {
+          id: 'Selamat pagi',
+          en: 'Good morning',
+          ja: 'おはようございます',
+          zh: '早上好',
+        },
+      },
+      {
+        text: '对不起',
+        reading: 'duìbuqǐ',
+        meaning: {
+          id: 'Maaf',
+          en: 'Sorry',
+          ja: 'ごめんなさい',
+          zh: '对不起',
+        },
+      },
+      {
+        text: '很高兴认识你',
+        reading: 'hěn gāoxìng rènshi nǐ',
+        meaning: {
+          id: 'Senang berkenalan',
+          en: 'Nice to meet you',
+          ja: 'はじめまして',
+          zh: '很高兴认识你',
+        },
+      },
+      {
+        text: '你好吗？',
+        reading: 'nǐ hǎo ma?',
+        meaning: {
+          id: 'Apa kabar?',
+          en: 'How are you?',
+          ja: '元気ですか？',
+          zh: '你好吗？',
+        },
+      },
+    ],
+    resources: [
+      { name: 'Hacking Chinese', url: 'https://www.hackingchinese.com/' },
+      { name: 'Pleco', url: 'https://www.pleco.com/' },
+      { name: 'MDBG Dictionary', url: 'https://www.mdbg.net/chinese/dictionary' },
+    ],
+  },
+  {
+    slug: 'korea',
+    code: 'KO',
+    badge: 'TOPIK I',
+    glyph: '한',
+    title: { id: 'Bahasa Korea', en: 'Korean', ja: '韓国語', zh: '韩语' },
+    intro: {
+      id: 'Belajar Hangul dari nol, memahami batchim, lalu berlatih kosakata dan kalimat sehari-hari.',
+      en: 'Learn Hangul from scratch, understand batchim, then practise everyday vocabulary and sentences.',
+      ja: 'ハングルをゼロから学び、パッチムを理解して、日常の語彙と文を練習します。',
+      zh: '从零开始学习韩文字母，理解收音，再练习日常词汇和句子。',
+    },
+    topics: {
+      id: [
+        'Hangul & pelafalan',
+        'Batchim',
+        'Kosakata harian',
+        'Pola kalimat dasar',
+      ],
+      en: [
+        'Hangul & pronunciation',
+        'Batchim',
+        'Everyday vocabulary',
+        'Basic sentence patterns',
+      ],
+      ja: ['ハングルと発音', 'パッチム', '日常語彙', '基本文型'],
+      zh: ['韩文字母与发音', '收音（Batchim）', '日常词汇', '基础句型'],
+    },
+    phrases: [
+      {
+        text: '안녕하세요',
+        reading: 'annyeonghaseyo',
+        meaning: { id: 'Halo', en: 'Hello', ja: 'こんにちは', zh: '你好' },
+      },
+      {
+        text: '감사합니다',
+        reading: 'gamsahamnida',
+        meaning: {
+          id: 'Terima kasih',
+          en: 'Thank you',
+          ja: 'ありがとうございます',
+          zh: '谢谢',
+        },
+      },
+      {
+        text: '좋은 아침입니다',
+        reading: 'joeun achimimnida',
+        meaning: {
+          id: 'Selamat pagi',
+          en: 'Good morning',
+          ja: 'おはようございます',
+          zh: '早上好',
+        },
+      },
+      {
+        text: '죄송합니다',
+        reading: 'joesonghamnida',
+        meaning: {
+          id: 'Maaf',
+          en: 'Sorry',
+          ja: 'すみません',
+          zh: '对不起',
+        },
+      },
+      {
+        text: '만나서 반갑습니다',
+        reading: 'mannaseo bangapseumnida',
+        meaning: {
+          id: 'Senang berkenalan',
+          en: 'Nice to meet you',
+          ja: 'はじめまして',
+          zh: '很高兴认识你',
+        },
+      },
+      {
+        text: '어떻게 지내세요?',
+        reading: 'eotteoke jinaeseyo?',
+        meaning: {
+          id: 'Apa kabar?',
+          en: 'How are you?',
+          ja: '元気ですか？',
+          zh: '你好吗？',
+        },
+      },
+    ],
+    resources: [
+      {
+        name: 'Talk To Me In Korean',
+        url: 'https://talktomeinkorean.com/',
+      },
+      {
+        name: 'How to Study Korean',
+        url: 'https://www.howtostudykorean.com/',
+      },
+      { name: 'Naver Dictionary', url: 'https://en.dict.naver.com/' },
+    ],
+  },
+]

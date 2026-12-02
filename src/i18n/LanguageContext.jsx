@@ -22,8 +22,8 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = locale
     window.localStorage.setItem(STORAGE_KEY, locale)
 
-    // Judul tab dan meta description ikut berganti bahasa.
-    document.title = content[locale].meta.title
+    // Meta description ikut berganti bahasa. Judul tab diatur di App.jsx
+    // karena halaman materi punya judul sendiri.
     const description = document.querySelector('meta[name="description"]')
     if (description) {
       description.setAttribute('content', content[locale].meta.description)
