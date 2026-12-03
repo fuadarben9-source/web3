@@ -24,7 +24,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 
 | Yang ingin diganti | File | Bagian |
 | --- | --- | --- |
-| Nama, inisial, email, LinkedIn, GitHub, Instagram | `src/data/portfolio.js` | `personal` |
+| Nama, inisial, email, LinkedIn, GitHub, Instagram, TikTok | `src/data/portfolio.js` | `personal` |
 | Foto profil | `src/data/portfolio.js` → `personal.photo` | Letakkan gambar di `public/images/`, lalu isi path mis. `/images/foto-saya.jpg` |
 | Profesi, deskripsi hero, tombol, teks menu, dll. | `src/data/portfolio.js` | `content.id`, `content.en`, `content.ja`, `content.zh` |
 | Lokasi, paragraf "Tentang", angka statistik | `src/data/portfolio.js` | `content.<bahasa>.about` dan `about` |

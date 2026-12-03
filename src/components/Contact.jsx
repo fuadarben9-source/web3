@@ -11,6 +11,7 @@ import {
   MailIcon,
   MapPinIcon,
   SendIcon,
+  TiktokIcon,
 } from './icons.jsx'
 
 const inputClass =
@@ -92,6 +93,12 @@ export default function Contact() {
       value: t('contact.githubValue'),
       href: personal.github,
       icon: GithubIcon,
+    },
+    {
+      key: 'tiktok',
+      value: t('contact.tiktokValue'),
+      href: personal.tiktok,
+      icon: TiktokIcon,
     },
   ]
 
