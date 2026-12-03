@@ -32,6 +32,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 | Daftar skill | `src/data/portfolio.js` | `skillGroups` |
 | Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
 | Hobby & Materi (kategori, judul, deskripsi) | `src/data/portfolio.js` | `content.<bahasa>.hobby` dan `content.<bahasa>.materi` |
+| Foto galeri Hobby | `src/data/portfolio.js` → `hobbyPhotos` | Letakkan gambar di `public/images/` (saat ini `foto1.jpeg`–`foto5.jpeg`), lalu daftarkan path-nya di array `hobbyPhotos` |
 | Halaman materi bahasa (Jepang, Mandarin, Korea) | `src/data/portfolio.js` | `languagePages` — satu objek per halaman |
 | Materi lengkap bahasa (kosakata, tata bahasa, dialog, bacaan) | `src/data/languageMaterials/` | Hasil `npm run sync:lang` dari repo sumber |
 | Materi MTCNA (panduan MikroTik lengkap) | `public/images/materi-mtcna.html` | Halaman mandiri yang ditautkan dari grup MikroTik |
@@ -55,6 +56,12 @@ Menu **Materi** punya submenu **Mikrotik / Bahasa / Lain-lain** yang mengarah ke
 Panduan MikroTik lengkap ada di **`public/images/materi-mtcna.html`** dan ditautkan dari kartu **Mikrotik** sebagai “Materi MTCNA Lengkap”. Halaman ini mandiri (HTML + CSS + JavaScript dalam satu file), berisi 18 modul, contoh perintah RouterOS, cheat sheet, latihan soal, serta progres belajar yang disimpan di `localStorage`.
 
 Karena berada di folder `public`, file disalin apa adanya saat build dan bisa dibuka di `/images/materi-mtcna.html`. Tautan “Kembali ke portofolio” di halaman tersebut mengarah ke `#materi-mikrotik`. Untuk memperbarui materi, cukup ganti file HTML-nya tanpa mengubah kode React.
+
+### Galeri foto Hobby
+
+Section **Hobby** menampilkan galeri foto yang berganti otomatis setiap 4,8 detik, berdampingan dengan tiga kotak aktivitas. Foto yang dipakai saat ini adalah `public/images/foto1.jpeg` sampai `foto5.jpeg`; daftarnya diatur di array `hobbyPhotos` pada `src/data/portfolio.js`. Jumlah slide dan thumbnail mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos` (tanpa perlu mengubah komponen).
+
+Galeri berhenti bergerak saat kursor berada di atasnya, saat tab browser tidak aktif, atau jika pengunjung mengaktifkan pengaturan **prefers-reduced-motion**. Pengunjung tetap bisa memakai tombol jeda/lanjutkan, panah sebelumnya/berikutnya, thumbnail, atau menggeser foto di layar sentuh. Label dan teks bantuan galeri ada di `content.<bahasa>.hobby` (`galleryLabel`, `galleryHint`, `photoAlt`, `prevPhoto`, `nextPhoto`, `pauseSlideshow`, `playSlideshow`).
 
 ### Halaman materi bahasa
 
@@ -103,6 +110,7 @@ src/
 │   ├── Footer.jsx
 │   ├── Hero.jsx
 │   ├── Hobby.jsx
+│   ├── HobbyGallery.jsx
 │   ├── LanguageMaterial.jsx
 │   ├── LanguagePage.jsx
 │   ├── Materi.jsx

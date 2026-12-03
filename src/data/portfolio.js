@@ -24,6 +24,16 @@ export const languages = [
 
 export const defaultLanguage = 'id'
 
+// Foto galeri otomatis di section Hobby.
+// Tambah/hapus path di sini; jumlah slide dan thumbnail menyesuaikan otomatis.
+export const hobbyPhotos = [
+  '/images/foto1.jpeg',
+  '/images/foto2.jpeg',
+  '/images/foto3.jpeg',
+  '/images/foto4.jpeg',
+  '/images/foto5.jpeg',
+]
+
 // Menu navbar: `key` dipakai untuk mengambil terjemahan nav.<key>
 // Item dengan `children` tampil sebagai dropdown (mis. Materi).
 export const navItems = [
@@ -256,6 +266,13 @@ export const content = {
       heading: 'Hal yang saya nikmati',
       description:
         'Aktivitas di luar pekerjaan yang membuat saya tetap penasaran dan terus belajar.',
+      galleryLabel: 'Galeri aktivitas',
+      galleryHint: 'Foto berganti otomatis',
+      photoAlt: 'Foto aktivitas',
+      prevPhoto: 'Foto sebelumnya',
+      nextPhoto: 'Foto berikutnya',
+      pauseSlideshow: 'Jeda slideshow',
+      playSlideshow: 'Lanjutkan slideshow',
       items: [
         {
           title: 'Jaringan & Homelab',
@@ -517,6 +534,13 @@ export const content = {
       heading: 'Things I enjoy',
       description:
         'Activities outside work that keep me curious and always learning.',
+      galleryLabel: 'Activity gallery',
+      galleryHint: 'Photos advance automatically',
+      photoAlt: 'Activity photo',
+      prevPhoto: 'Previous photo',
+      nextPhoto: 'Next photo',
+      pauseSlideshow: 'Pause slideshow',
+      playSlideshow: 'Resume slideshow',
       items: [
         {
           title: 'Networking & Homelab',
@@ -779,6 +803,13 @@ export const content = {
       label: '趣味',
       heading: '好きなこと',
       description: '仕事以外で好奇心を持ち続け、学びにつながる活動です。',
+      galleryLabel: '活動ギャラリー',
+      galleryHint: '写真は自動で切り替わります',
+      photoAlt: '活動写真',
+      prevPhoto: '前の写真',
+      nextPhoto: '次の写真',
+      pauseSlideshow: 'スライドショーを一時停止',
+      playSlideshow: 'スライドショーを再開',
       items: [
         {
           title: 'ネットワークとホームラボ',
@@ -1035,6 +1066,13 @@ export const content = {
       label: '爱好',
       heading: '我喜欢的事',
       description: '工作之外让我保持好奇、不断学习的活动。',
+      galleryLabel: '活动相册',
+      galleryHint: '照片自动切换',
+      photoAlt: '活动照片',
+      prevPhoto: '上一张照片',
+      nextPhoto: '下一张照片',
+      pauseSlideshow: '暂停幻灯片',
+      playSlideshow: '继续幻灯片',
       items: [
         {
           title: '网络与家庭实验室',

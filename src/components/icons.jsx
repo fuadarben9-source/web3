@@ -142,6 +142,22 @@ export function SpeakerIcon({ className = 'h-4 w-4' }) {
   )
 }
 
+export function PlayIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <path d="m8 5 11 7-11 7V5Z" />
+    </svg>
+  )
+}
+
+export function PauseIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <path d="M9 5v14M15 5v14" />
+    </svg>
+  )
+}
+
 export function GithubIcon({ className = 'h-5 w-5' }) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>
