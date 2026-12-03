@@ -59,9 +59,11 @@ Karena berada di folder `public`, file disalin apa adanya saat build dan bisa di
 
 ### Galeri foto Hobby
 
-Section **Hobby** menampilkan foto dan media sosial dalam bentuk **grid kartu**, mengikuti gaya kartu di section **Proyek**: gambar di atas, judul dan tautan di bawah. Sumbernya tiga array di `src/data/portfolio.js` — `hobbyPhotos` untuk foto pribadi, `hobbyHighlights` untuk sorotan Instagram, dan `tiktokPosts` untuk cover video TikTok. Semua item digabung dan ditampilkan berurutan oleh `src/components/HobbyCard.jsx`.
+Section **Hobby** menampilkan foto dan media sosial dalam bentuk **kartu bergaya Proyek** yang disusun **dua baris** dan bisa digeser ke samping. Setiap kartu berisi gambar di atas, judul dan tautan di bawah. Sumbernya tiga array di `src/data/portfolio.js` — `hobbyPhotos` untuk foto pribadi, `hobbyHighlights` untuk sorotan Instagram, dan `tiktokPosts` untuk cover video TikTok. Semua item digabung dan ditampilkan berurutan oleh `src/components/HobbyCard.jsx`.
 
-Foto pribadi memakai `public/images/foto1.jpeg` sampai `foto5.jpeg`; jumlah kartu mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos`. Teks kartu foto memakai `photoTitle`, `photoMeta`, `photoOpen`, dan `galleryLabel` di `content.<bahasa>.hobby`.
+Foto pribadi memakai `public/images/foto1.jpeg` sampai `foto5.jpeg`; jumlah kartu mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos`. Teks kartu foto memakai `photoTitle`, `photoMeta`, `photoOpen`, `galleryLabel`, dan `scrollHint` di `content.<bahasa>.hobby`.
+
+Deretan kartu memakai `grid-flow-col` dengan dua baris dan `overflow-x-auto`, sehingga pengunjung bisa menggeser dengan swipe di layar sentuh, scrollbar, atau tombol panah di atas deretan. Di layar besar terlihat sekitar empat kolom sekaligus; di ponsel sekitar satu kolom.
 
 #### Sorotan Instagram
 
