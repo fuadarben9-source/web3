@@ -364,6 +364,7 @@ export const content = {
       talk: 'Mari bicara',
       openMenu: 'Buka menu',
       closeMenu: 'Tutup menu',
+      clock: 'Waktu saat ini',
     },
     language: {
       label: 'Bahasa',
@@ -633,6 +634,7 @@ export const content = {
       talk: "Let's talk",
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
+      clock: 'Current time',
     },
     language: {
       label: 'Language',
@@ -904,6 +906,7 @@ export const content = {
       talk: 'お話ししましょう',
       openMenu: 'メニューを開く',
       closeMenu: 'メニューを閉じる',
+      clock: '現在時刻',
     },
     language: {
       label: '言語',
@@ -1168,6 +1171,7 @@ export const content = {
       talk: '聊聊吧',
       openMenu: '打开菜单',
       closeMenu: '关闭菜单',
+      clock: '当前时间',
     },
     language: {
       label: '语言',

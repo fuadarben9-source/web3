@@ -75,6 +75,10 @@ Instagram membatasi akses ke cerita sorotan tanpa login, sehingga beberapa cover
 
 Cover video diambil dari akun [@fuad6175](https://www.tiktok.com/@fuad6175) dan diatur di array `tiktokPosts` (`src/data/portfolio.js`). Setiap item berisi `title` (judul ringkas), `caption` (deskripsi asli), `views`, `cover` (di `public/images/tiktok/`), dan `url` video. Klik kartu akan membuka video aslinya di TikTok. Untuk menambah video, unduh cover-nya ke `public/images/tiktok/` lalu tambahkan item baru ke `tiktokPosts`.
 
+### Jam dan tanggal di navbar
+
+Di kanan navbar (samping pemilih bahasa) ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`) dan diperbarui setiap detik. Komponennya ada di `src/components/Clock.jsx`. Di layar lebar jam tampil dua baris, sedangkan di menu mobile tampil satu baris di samping pemilih bahasa. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
+
 ### Halaman materi bahasa
 
 Halaman bahasa memakai rute hash agar tetap aman di hosting statis (tanpa konfigurasi rewrite server):
@@ -118,6 +122,7 @@ src/
 ├── main.jsx
 ├── components/
 │   ├── About.jsx
+│   ├── Clock.jsx
 │   ├── Contact.jsx
 │   ├── Footer.jsx
 │   ├── Hero.jsx

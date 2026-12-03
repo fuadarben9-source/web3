@@ -115,6 +115,15 @@ export function GlobeIcon({ className = 'h-5 w-5' }) {
   )
 }
 
+export function ClockIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  )
+}
+
 export function ChevronDownIcon({ className = 'h-4 w-4' }) {
   return (
     <svg {...strokeProps} className={className}>

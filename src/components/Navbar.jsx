@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { navItems, personal } from '../data/portfolio.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
+import Clock from './Clock.jsx'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
 import {
   ArrowUpRight,
@@ -132,9 +133,10 @@ export default function Navbar({ activeHref }) {
 
         <div className="hidden items-center gap-3 md:flex">
           <LanguageSwitcher />
+          <Clock />
           <a
             href="#kontak"
-            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent lg:inline-block"
+            className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent xl:inline-block"
           >
             {t('nav.talk')}
           </a>
@@ -210,7 +212,10 @@ export default function Navbar({ activeHref }) {
           ))}
         </ul>
         <div className="container-page border-t border-ink/5 py-4">
-          <LanguageSwitcher variant="inline" />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <LanguageSwitcher variant="inline" />
+            <Clock variant="inline" />
+          </div>
         </div>
       </div>
     </header>
