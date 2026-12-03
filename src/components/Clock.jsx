@@ -41,10 +41,9 @@ function formatClock(now, locale) {
 
 /**
  * Jam, tanggal, dan tahun berjalan (WIB).
- * variant="navbar" tampil ringkas dua baris di kanan navbar,
- * variant="inline" tampil satu baris di menu mobile.
+ * Tampil ringkas dua baris; posisinya diatur lewat className.
  */
-export default function Clock({ className = '', variant = 'navbar' }) {
+export default function Clock({ className = '' }) {
   const { locale, t } = useLanguage()
   const [now, setNow] = useState(() => new Date())
 
@@ -58,38 +57,19 @@ export default function Clock({ className = '', variant = 'navbar' }) {
     [now, locale],
   )
 
-  if (variant === 'inline') {
-    return (
-      <time
-        dateTime={now.toISOString()}
-        title={label}
-        aria-label={`${t('nav.clock')}: ${label}`}
-        className={`flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-3 py-1.5 text-xs text-ink ${className}`}
-      >
-        <ClockIcon className="h-4 w-4 shrink-0 text-accent" />
-        <span className="font-mono font-semibold tabular-nums">{time}</span>
-        <span className="text-[10px] font-medium text-muted">WIB</span>
-        <span aria-hidden="true" className="text-muted">
-          ·
-        </span>
-        <span className="font-medium text-muted">{date}</span>
-      </time>
-    )
-  }
-
   return (
     <time
       dateTime={now.toISOString()}
       title={label}
       aria-label={`${t('nav.clock')}: ${label}`}
-      className={`hidden items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-3 py-1.5 lg:flex ${className}`}
+      className={`flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-2.5 py-1.5 sm:px-3 ${className}`}
     >
       <ClockIcon className="h-4 w-4 shrink-0 text-accent" />
       <span className="flex flex-col leading-none">
         <span className="font-mono text-[11px] font-semibold tabular-nums text-ink">
           {time} <span className="font-sans text-[9px] font-medium text-muted">WIB</span>
         </span>
-        <span className="mt-1 text-[10px] font-medium leading-none text-muted">
+        <span className="mt-1 whitespace-nowrap text-[10px] font-medium leading-none text-muted">
           {date}
         </span>
       </span>

@@ -77,7 +77,7 @@ Cover video diambil dari akun [@fuad6175](https://www.tiktok.com/@fuad6175) dan 
 
 ### Jam dan tanggal di navbar
 
-Di kanan navbar (samping pemilih bahasa) ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`) dan diperbarui setiap detik. Komponennya ada di `src/components/Clock.jsx`. Di layar lebar jam tampil dua baris, sedangkan di menu mobile tampil satu baris di samping pemilih bahasa. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
+Di pojok kiri navbar, tepat di samping logo AFU, ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`) dan diperbarui setiap detik. Komponennya ada di `src/components/Clock.jsx`. Jam tampil di ponsel dan layar lebar (≥1024px); pada lebar tablet disembunyikan agar menu tetap lega. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
 
 ### Halaman materi bahasa
 

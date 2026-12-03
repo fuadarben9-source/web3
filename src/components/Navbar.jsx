@@ -55,18 +55,21 @@ export default function Navbar({ activeHref }) {
         className="container-page flex h-20 items-center justify-between"
         aria-label={t('nav.main')}
       >
-        <a
-          href="#beranda"
-          onClick={() => setOpen(false)}
-          className="group flex items-center gap-3 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-xs font-semibold text-white transition-transform duration-300 group-hover:-rotate-6">
-            {personal.initials}
-          </span>
-          <span className="font-display text-sm font-semibold tracking-tight text-ink sm:text-base">
-            {personal.name}
-          </span>
-        </a>
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <Clock className="md:hidden lg:flex" />
+          <a
+            href="#beranda"
+            onClick={() => setOpen(false)}
+            className="group flex items-center gap-3 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-ink font-display text-xs font-semibold text-white transition-transform duration-300 group-hover:-rotate-6">
+              {personal.initials}
+            </span>
+            <span className="font-display text-sm font-semibold tracking-tight text-ink sm:text-base">
+              {personal.name}
+            </span>
+          </a>
+        </div>
 
         {/* Menu desktop */}
         <ul className="hidden items-center gap-6 md:flex lg:gap-8">
@@ -133,7 +136,6 @@ export default function Navbar({ activeHref }) {
 
         <div className="hidden items-center gap-3 md:flex">
           <LanguageSwitcher />
-          <Clock />
           <a
             href="#kontak"
             className="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-accent xl:inline-block"
@@ -212,10 +214,7 @@ export default function Navbar({ activeHref }) {
           ))}
         </ul>
         <div className="container-page border-t border-ink/5 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <LanguageSwitcher variant="inline" />
-            <Clock variant="inline" />
-          </div>
+          <LanguageSwitcher variant="inline" />
         </div>
       </div>
     </header>
