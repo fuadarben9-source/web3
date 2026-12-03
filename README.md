@@ -79,6 +79,15 @@ Cover video diambil dari akun [@fuad6175](https://www.tiktok.com/@fuad6175) dan 
 
 Di pojok kiri navbar, tepat di samping logo AFU, ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`) dan diperbarui setiap detik. Komponennya ada di `src/components/Clock.jsx`. Jam tampil di ponsel dan layar lebar (≥1024px); pada lebar tablet disembunyikan agar menu tetap lega. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
 
+### Statistik kunjungan di footer
+
+Di bagian atas footer ada dua chip ringkas: **jumlah kunjungan situs** dan **perkiraan lokasi pengunjung** (mis. “Dari 🇮🇩 Blitar, Indonesia”). Komponennya `src/components/VisitorStats.jsx`.
+
+- Jumlah kunjungan diambil dari penghitung gratis [Abacus](https://abacus.jasoncameron.dev) (`fuadarben-portfolio/visits`) dan bertambah **sekali per sesi browser** (refresh tidak menambah). Untuk mereset atau memakai penghitung lain, ubah `COUNTER_BASE`, `COUNTER_NAMESPACE`, dan `COUNTER_KEY` di komponen tersebut.
+- Lokasi diambil dari [ipinfo.io](https://ipinfo.io) berdasarkan alamat IP pengunjung, lalu nama negara diterjemahkan sesuai bahasa situs memakai `Intl.DisplayNames`.
+- Kedua permintaan berjalan di browser. Jika layanan diblokir atau gagal, chip terkait otomatis disembunyikan tanpa error.
+- Teksnya memakai `footer.visits` dan `footer.location` (dengan placeholder `{place}`) di `src/data/portfolio.js`.
+
 ### Halaman materi bahasa
 
 Halaman bahasa memakai rute hash agar tetap aman di hosting statis (tanpa konfigurasi rewrite server):
@@ -136,6 +145,7 @@ src/
 │   ├── Projects.jsx
 │   ├── Reveal.jsx
 │   ├── SectionHeading.jsx
+│   ├── VisitorStats.jsx
 │   ├── LanguageSwitcher.jsx
 │   └── icons.jsx
 ├── data/

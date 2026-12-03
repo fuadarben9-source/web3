@@ -608,6 +608,8 @@ export const content = {
     footer: {
       madeWith: 'Dibuat dengan React & Tailwind CSS.',
       backToTop: 'Kembali ke atas',
+      visits: 'kunjungan',
+      location: 'Dari {place}',
     },
   },
 
@@ -880,6 +882,8 @@ export const content = {
     footer: {
       madeWith: 'Built with React & Tailwind CSS.',
       backToTop: 'Back to top',
+      visits: 'visits',
+      location: 'From {place}',
     },
   },
 
@@ -1146,6 +1150,8 @@ export const content = {
     footer: {
       madeWith: 'ReactとTailwind CSSで作成。',
       backToTop: 'トップへ戻る',
+      visits: '回の訪問',
+      location: '{place} から',
     },
   },
 
@@ -1398,6 +1404,8 @@ export const content = {
     footer: {
       madeWith: '使用 React 和 Tailwind CSS 构建。',
       backToTop: '返回顶部',
+      visits: '次访问',
+      location: '来自 {place}',
     },
   },
 }
