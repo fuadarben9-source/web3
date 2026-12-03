@@ -421,6 +421,9 @@ export const content = {
       tiktokOpen: 'Tonton video di TikTok',
       tiktokAll: 'Buka TikTok',
       tiktokViews: 'tayangan',
+      socialLabel: 'Instagram & TikTok',
+      socialHint: 'Sorotan dan video perjalanan.',
+      socialOpen: 'Buka di media sosial',
     },
     materi: {
       label: 'Materi',
@@ -683,6 +686,9 @@ export const content = {
       tiktokOpen: 'Watch video on TikTok',
       tiktokAll: 'Open TikTok',
       tiktokViews: 'views',
+      socialLabel: 'Instagram & TikTok',
+      socialHint: 'Highlights and travel videos.',
+      socialOpen: 'Open on social media',
     },
     materi: {
       label: 'Materials',
@@ -946,6 +952,9 @@ export const content = {
       tiktokOpen: 'TikTok で動画を見る',
       tiktokAll: 'TikTok を開く',
       tiktokViews: '回再生',
+      socialLabel: 'Instagram & TikTok',
+      socialHint: 'ハイライトと旅の動画。',
+      socialOpen: 'SNS で開く',
     },
     materi: {
       label: '教材',
@@ -1203,6 +1212,9 @@ export const content = {
       tiktokOpen: '在 TikTok 观看视频',
       tiktokAll: '打开 TikTok',
       tiktokViews: '次观看',
+      socialLabel: 'Instagram & TikTok',
+      socialHint: '精选与旅行视频。',
+      socialOpen: '在社交媒体打开',
     },
     materi: {
       label: '资料',
