@@ -104,7 +104,7 @@ export default function Hobby() {
 
         <div
           ref={scrollerRef}
-          className="scrollbar-thin grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col grid-rows-2 gap-4 overflow-x-auto pb-4 sm:auto-cols-[45%] sm:gap-5 lg:auto-cols-[30%] xl:auto-cols-[23%]"
+          className="scrollbar-thin grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto pb-4 sm:auto-cols-[45%] sm:gap-5 lg:auto-cols-[30%] xl:auto-cols-[23%]"
         >
           {items.map((item, index) => (
             <Reveal
