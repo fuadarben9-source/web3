@@ -32,8 +32,7 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 | Daftar skill | `src/data/portfolio.js` | `skillGroups` |
 | Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
 | Teks Hobby & Materi (kategori, judul, deskripsi) | `src/data/portfolio.js` | `content.<bahasa>.hobby` dan `content.<bahasa>.materi` |
-| Foto galeri Hobby | `src/data/portfolio.js` → `hobbyPhotos` | Letakkan gambar di `public/images/` (saat ini `foto1.jpeg`–`foto5.jpeg`), lalu daftarkan path-nya di array `hobbyPhotos` |
-| Slideshow Instagram & TikTok di Hobby | `src/data/portfolio.js` → `hobbyHighlights`, `tiktokPosts` | Cover di `public/images/highlights/` dan `public/images/tiktok/`; keduanya tampil bergabung di slideshow `SocialSlider` |
+| Foto & media Hobby | `src/data/portfolio.js` → `hobbyPhotos`, `hobbyHighlights`, `tiktokPosts` | Gambar di `public/images/` (`foto1.jpeg`–`foto5.jpeg`), `public/images/highlights/`, dan `public/images/tiktok/`; semuanya tampil sebagai kartu seperti proyek |
 | Halaman materi bahasa (Jepang, Mandarin, Korea) | `src/data/portfolio.js` | `languagePages` — satu objek per halaman |
 | Materi lengkap bahasa (kosakata, tata bahasa, dialog, bacaan) | `src/data/languageMaterials/` | Hasil `npm run sync:lang` dari repo sumber |
 | Materi MTCNA (panduan MikroTik lengkap) | `public/images/materi-mtcna.html` | Halaman mandiri yang ditautkan dari grup MikroTik |
@@ -60,11 +59,9 @@ Karena berada di folder `public`, file disalin apa adanya saat build dan bisa di
 
 ### Galeri foto Hobby
 
-Section **Hobby** menampilkan galeri foto yang berganti otomatis setiap 4,8 detik, berdampingan dengan slideshow **Instagram & TikTok** yang menggabungkan cover sorotan Instagram dan cover video TikTok dalam satu panel ringkas. Foto galeri yang dipakai saat ini adalah `public/images/foto1.jpeg` sampai `foto5.jpeg`; daftarnya diatur di array `hobbyPhotos` pada `src/data/portfolio.js`. Jumlah slide dan thumbnail mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos` (tanpa perlu mengubah komponen).
+Section **Hobby** menampilkan foto dan media sosial dalam bentuk **grid kartu**, mengikuti gaya kartu di section **Proyek**: gambar di atas, judul dan tautan di bawah. Sumbernya tiga array di `src/data/portfolio.js` — `hobbyPhotos` untuk foto pribadi, `hobbyHighlights` untuk sorotan Instagram, dan `tiktokPosts` untuk cover video TikTok. Semua item digabung dan ditampilkan berurutan oleh `src/components/HobbyCard.jsx`.
 
-Galeri berhenti bergerak saat kursor berada di atasnya, saat tab browser tidak aktif, atau jika pengunjung mengaktifkan pengaturan **prefers-reduced-motion**. Pengunjung tetap bisa memakai tombol jeda/lanjutkan, panah sebelumnya/berikutnya, thumbnail, atau menggeser foto di layar sentuh. Label dan teks bantuan galeri ada di `content.<bahasa>.hobby` (`galleryLabel`, `galleryHint`, `photoAlt`, `prevPhoto`, `nextPhoto`, `pauseSlideshow`, `playSlideshow`).
-
-Slideshow **Instagram & TikTok** (`src/components/SocialSlider.jsx`) menggabungkan `hobbyHighlights` dan `tiktokPosts` secara berselang-seling, lalu menampilkannya satu per satu dengan autoplay, tombol panah, dan dukungan geser di layar sentuh. Setiap slide menampilkan asal platform, judul, jumlah tayangan atau kunjungan, serta tautan ke sorotan/video aslinya. Teks antarmuka memakai `socialLabel`, `socialHint`, dan `socialOpen` di `content.<bahasa>.hobby`.
+Foto pribadi memakai `public/images/foto1.jpeg` sampai `foto5.jpeg`; jumlah kartu mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos`. Teks kartu foto memakai `photoTitle`, `photoMeta`, `photoOpen`, dan `galleryLabel` di `content.<bahasa>.hobby`.
 
 #### Sorotan Instagram
 
@@ -123,7 +120,7 @@ src/
 │   ├── Footer.jsx
 │   ├── Hero.jsx
 │   ├── Hobby.jsx
-│   ├── HobbyGallery.jsx
+│   ├── HobbyCard.jsx
 │   ├── LanguageMaterial.jsx
 │   ├── LanguagePage.jsx
 │   ├── Materi.jsx
@@ -132,7 +129,6 @@ src/
 │   ├── Projects.jsx
 │   ├── Reveal.jsx
 │   ├── SectionHeading.jsx
-│   ├── SocialSlider.jsx
 │   ├── LanguageSwitcher.jsx
 │   └── icons.jsx
 ├── data/
