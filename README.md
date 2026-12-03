@@ -88,6 +88,18 @@ Di bagian atas footer ada dua chip ringkas: **jumlah kunjungan situs** dan **per
 - Kedua permintaan berjalan di browser. Jika layanan diblokir atau gagal, chip terkait otomatis disembunyikan tanpa error.
 - Teksnya memakai `footer.visits` dan `footer.location` (dengan placeholder `{place}`) di `src/data/portfolio.js`.
 
+### Animasi
+
+Animasi dibuat halus dan seperlunya agar tetap cocok dengan gaya editorial situs:
+
+- **Reveal saat digulir**: `src/components/Reveal.jsx` memunculkan konten dengan fade + naik perlahan. Kartu proyek, Hobby, materi, dan paragraf memakai jeda bertingkat. Garis aksen pada judul section ikut “tumbuh” saat terlihat.
+- **Latar Hero**: gradasi aksen bergerak sangat pelan (`animate-drift`, `animate-float-delayed`) dan garis peran memanjang saat halaman dibuka.
+- **Transisi halaman**: halaman materi dan halaman utama memakai fade-up singkat saat rute berubah.
+- **Interaksi**: kartu terangkat saat hover, gambar membesar perlahan, ikon materi beranimasi, tombol memberi respons tekan, dan angka kunjungan di footer menghitung naik saat dimuat.
+- **Reduced motion**: seluruh animasi dan transisi otomatis dimatikan bila pengunjung mengaktifkan `prefers-reduced-motion` di sistemnya.
+
+Semua keyframes dan utilitas animasi ada di `src/index.css`. Untuk menambah animasi baru, tambahkan keyframes di sana lalu pakai kelasnya dengan `motion-safe:` atau pastikan masuk ke blok reduced-motion.
+
 ### Optimasi performa & SEO
 
 - **Code splitting**: React dipisahkan ke chunk `react-vendor` lewat `manualChunks` di `vite.config.js`, sehingga cache vendor tetap awet saat konten berubah.

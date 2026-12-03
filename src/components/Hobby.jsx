@@ -112,7 +112,7 @@ export default function Hobby() {
               type="button"
               aria-pressed={activeFilter === filter.key}
               onClick={() => changeFilter(filter.key)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                 activeFilter === filter.key
                   ? 'border-ink bg-ink text-white'
                   : 'border-ink/10 bg-white text-muted hover:border-accent/40 hover:text-ink'
@@ -139,7 +139,7 @@ export default function Hobby() {
               type="button"
               onClick={() => scrollByCard(-1)}
               aria-label={t('hobby.prevPhoto')}
-              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 bg-white text-ink transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 bg-white text-ink transition-all duration-200 hover:-translate-x-0.5 hover:border-accent/40 hover:text-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <ArrowRight className="rotate-180" />
             </button>
@@ -147,7 +147,7 @@ export default function Hobby() {
               type="button"
               onClick={() => scrollByCard(1)}
               aria-label={t('hobby.nextPhoto')}
-              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 bg-white text-ink transition-colors hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="grid h-9 w-9 place-items-center rounded-full border border-ink/10 bg-white text-ink transition-all duration-200 hover:translate-x-0.5 hover:border-accent/40 hover:text-accent active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <ArrowRight />
             </button>

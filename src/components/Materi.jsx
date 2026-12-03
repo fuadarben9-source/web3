@@ -32,11 +32,11 @@ export default function Materi() {
               <Reveal key={group.key} delay={groupIndex * 100} className="h-full">
                 <article
                   id={`materi-${group.key}`}
-                  className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-ink/5 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-soft sm:p-7"
+                  className="group flex h-full scroll-mt-24 flex-col rounded-2xl border border-ink/5 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-soft sm:p-7"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-paper text-accent ring-1 ring-ink/5">
-                      <Icon />
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-paper text-accent ring-1 ring-ink/5 transition-colors duration-300 group-hover:bg-accent/10">
+                      <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
                     </span>
                     <div>
                       <h3 className="font-display text-lg font-semibold text-ink">

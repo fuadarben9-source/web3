@@ -118,7 +118,7 @@ export default function App() {
     <>
       <Navbar activeHref={isPage ? '#materi' : undefined} />
       <ScrollUI />
-      <main>
+      <main key={isPage ? `page-${hash}` : 'home'} className="animate-fade-up">
         {isPage ? (
           page ? (
             <LanguagePage page={page} />

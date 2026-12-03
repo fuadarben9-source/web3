@@ -44,8 +44,9 @@ export default function Reveal({
   return (
     <Tag
       ref={ref}
+      data-visible={visible ? 'true' : 'false'}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
+      className={`group/reveal transition-all duration-700 ease-out ${
         visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
       } ${className}`}
     >

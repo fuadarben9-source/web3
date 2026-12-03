@@ -95,6 +95,7 @@ async function requestCounter(action, signal) {
 export default function VisitorStats() {
   const { t, locale } = useLanguage()
   const [visits, setVisits] = useState(null)
+  const [displayVisits, setDisplayVisits] = useState(0)
   const [geo, setGeo] = useState(null)
 
   useEffect(() => {
@@ -151,6 +152,31 @@ export default function VisitorStats() {
     }
   }, [])
 
+  // Hitung naik perlahan saat angka kunjungan pertama kali dimuat.
+  useEffect(() => {
+    if (visits == null) return undefined
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced || visits <= 0) {
+      setDisplayVisits(visits)
+      return undefined
+    }
+
+    let frame = 0
+    const duration = 900
+    const start = performance.now()
+
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1)
+      const eased = 1 - (1 - progress) ** 3
+      setDisplayVisits(Math.round(visits * eased))
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    }
+
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [visits])
+
   const place = geo ? placeLabel(geo, locale) : ''
   const flag = geo?.country ? flagFromCountry(geo.country) : ''
 
@@ -159,11 +185,11 @@ export default function VisitorStats() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2.5">
       {visits != null && (
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/70">
+        <span className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/70">
           <EyeIcon className="h-3.5 w-3.5 text-accent" />
           <span>
             <span className="font-semibold tabular-nums text-white">
-              {formatCount(visits, locale)}
+              {formatCount(displayVisits, locale)}
             </span>{' '}
             {t('footer.visits')}
           </span>
@@ -173,7 +199,7 @@ export default function VisitorStats() {
       {place && (
         <span
           title={`${t('footer.location')} ${place}`}
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/70"
+          className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/70"
         >
           <MapPinIcon className="h-3.5 w-3.5 text-accent" />
           <span>
