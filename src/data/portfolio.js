@@ -95,6 +95,82 @@ export const hobbyHighlights = [
   },
 ]
 
+// Video TikTok @fuad6175 yang tampil di section Hobby.
+// `cover` disimpan lokal di public/images/tiktok/ agar tidak bergantung CDN.
+// `caption` adalah deskripsi asli dari TikTok, `title` versi ringkas untuk kartu.
+export const tiktokPosts = [
+  {
+    title: 'Gunung Lawu & Kelud',
+    caption: '#CapCut #lawumountain #keludmountain #gunungkawi',
+    views: 286,
+    cover: '/images/tiktok/01.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7710095814789516565',
+  },
+  {
+    title: 'Gunung Kawi',
+    caption: '15 November 2026 #gunungkawi #pendakifomo',
+    views: 238,
+    cover: '/images/tiktok/02.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7709503271483821332',
+  },
+  {
+    title: 'Lawu 3265 mdpl',
+    caption: '#lawu3265mdpl',
+    views: 367,
+    cover: '/images/tiktok/03.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7706168003091647750',
+  },
+  {
+    title: 'Cerita pendakian',
+    caption: '#cerita',
+    views: 200,
+    cover: '/images/tiktok/04.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7705186765396692245',
+  },
+  {
+    title: 'Jogja',
+    caption: 'Jogja #jogja #ceritajogja #infojogja',
+    views: 287,
+    cover: '/images/tiktok/05.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7690960873329806613',
+  },
+  {
+    title: 'Kediri',
+    caption: 'Telat Bgt Up nya #forrevenge #kediri',
+    views: 308,
+    cover: '/images/tiktok/06.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7681839198977969428',
+  },
+  {
+    title: 'Tumpak Sewu',
+    caption: '2x kesini #tumpaksewu',
+    views: 383,
+    cover: '/images/tiktok/07.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7675700439488253205',
+  },
+  {
+    title: 'Lawu — 8 orang',
+    caption: 'Berangkat 8 orang #lawu3265mdpl #cemorosewu',
+    views: 269,
+    cover: '/images/tiktok/08.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7666829215727226132',
+  },
+  {
+    title: 'Gunung & pantai',
+    caption: '#explore #gunung #pantai',
+    views: 268,
+    cover: '/images/tiktok/09.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7660517196627578133',
+  },
+  {
+    title: 'Tumpak Sewu sendiri',
+    caption: 'Gak buruk juga pergi sendiri #tumpaksewu',
+    views: 322,
+    cover: '/images/tiktok/10.jpg',
+    url: 'https://www.tiktok.com/@fuad6175/video/7659261339260488980',
+  },
+]
+
 // Menu navbar: `key` dipakai untuk mengambil terjemahan nav.<key>
 // Item dengan `children` tampil sebagai dropdown (mis. Materi).
 export const navItems = [
@@ -340,6 +416,11 @@ export const content = {
       highlightsHint: 'Cerita perjalanan dan keseharian saya.',
       highlightsOpen: 'Buka sorotan di Instagram',
       highlightsAll: 'Lihat semua di Instagram',
+      tiktokLabel: 'TikTok',
+      tiktokHint: 'Video perjalanan dan momen di balik pendakian.',
+      tiktokOpen: 'Tonton video di TikTok',
+      tiktokAll: 'Buka TikTok',
+      tiktokViews: 'tayangan',
     },
     materi: {
       label: 'Materi',
@@ -597,6 +678,11 @@ export const content = {
       highlightsHint: 'Travel stories and everyday moments.',
       highlightsOpen: 'Open highlight on Instagram',
       highlightsAll: 'View all on Instagram',
+      tiktokLabel: 'TikTok',
+      tiktokHint: 'Travel videos and moments from the trail.',
+      tiktokOpen: 'Watch video on TikTok',
+      tiktokAll: 'Open TikTok',
+      tiktokViews: 'views',
     },
     materi: {
       label: 'Materials',
@@ -855,6 +941,11 @@ export const content = {
       highlightsHint: '旅と日常のストーリー。',
       highlightsOpen: 'Instagram でハイライトを開く',
       highlightsAll: 'Instagram ですべて見る',
+      tiktokLabel: 'TikTok',
+      tiktokHint: '旅の動画と登山の裏側。',
+      tiktokOpen: 'TikTok で動画を見る',
+      tiktokAll: 'TikTok を開く',
+      tiktokViews: '回再生',
     },
     materi: {
       label: '教材',
@@ -1107,6 +1198,11 @@ export const content = {
       highlightsHint: '我的旅行与日常故事。',
       highlightsOpen: '在 Instagram 打开精选',
       highlightsAll: '在 Instagram 查看全部',
+      tiktokLabel: 'TikTok',
+      tiktokHint: '旅途视频与登山幕后。',
+      tiktokOpen: '在 TikTok 观看视频',
+      tiktokAll: '打开 TikTok',
+      tiktokViews: '次观看',
     },
     materi: {
       label: '资料',

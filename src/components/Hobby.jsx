@@ -2,6 +2,7 @@ import { hobbyPhotos } from '../data/portfolio.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import HobbyGallery from './HobbyGallery.jsx'
 import HobbyHighlights from './HobbyHighlights.jsx'
+import TikTokPosts from './TikTokPosts.jsx'
 import Reveal from './Reveal.jsx'
 import SectionHeading from './SectionHeading.jsx'
 
@@ -27,6 +28,10 @@ export default function Hobby() {
             <HobbyHighlights />
           </Reveal>
         </div>
+
+        <Reveal delay={180} className="mt-6">
+          <TikTokPosts />
+        </Reveal>
       </div>
     </section>
   )
