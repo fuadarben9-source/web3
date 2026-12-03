@@ -48,8 +48,20 @@ export default function Clock({ className = '' }) {
   const [now, setNow] = useState(() => new Date())
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 1000)
-    return () => clearInterval(timer)
+    let timer
+
+    // Cukup perbarui di awal setiap menit (tampilan hanya jam:menit),
+    // bukan setiap detik, agar navbar tidak terus-menerus render ulang.
+    const schedule = () => {
+      const delay = 60000 - (Date.now() % 60000)
+      timer = setTimeout(() => {
+        setNow(new Date())
+        schedule()
+      }, delay + 50)
+    }
+
+    schedule()
+    return () => clearTimeout(timer)
   }, [])
 
   const { time, date, label } = useMemo(

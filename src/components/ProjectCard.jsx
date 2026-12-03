@@ -11,6 +11,7 @@ export default function ProjectCard({ project, index }) {
           src={project.image}
           alt={`${t('projects.imageAltPrefix')} ${pick(project.title)}`}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold tracking-wide text-ink backdrop-blur">

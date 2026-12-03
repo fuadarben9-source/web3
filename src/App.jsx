@@ -8,8 +8,19 @@ import LanguagePage, { MaterialNotFound } from './components/LanguagePage.jsx'
 import Materi from './components/Materi.jsx'
 import Navbar from './components/Navbar.jsx'
 import Projects from './components/Projects.jsx'
+import ScrollUI from './components/ScrollUI.jsx'
 import { content, languagePages, personal, pick } from './data/portfolio.js'
 import { useLanguage } from './i18n/LanguageContext.jsx'
+
+function setMeta(attribute, key, value) {
+  let element = document.querySelector(`meta[${attribute}="${key}"]`)
+  if (!element) {
+    element = document.createElement('meta')
+    element.setAttribute(attribute, key)
+    document.head.appendChild(element)
+  }
+  element.setAttribute('content', value)
+}
 
 /**
  * Router hash sederhana tanpa dependency:
@@ -40,20 +51,61 @@ export default function App() {
   const page = slug ? languagePages.find((item) => item.slug === slug) : null
   const isPage = Boolean(path)
 
-  // Atur judul tab, posisi scroll, dan lompatan ke section.
+  // Atur metadata SEO, judul tab, posisi scroll, dan lompatan ke section.
   useEffect(() => {
+    const siteMeta = content[locale].meta
+    const title =
+      isPage && page
+        ? `${pick(page.title, locale)} — ${personal.name}`
+        : siteMeta.title
+    const image = `${window.location.origin}${personal.photo}`
+
+    document.title = title
+    setMeta('name', 'description', siteMeta.description)
+    setMeta('name', 'twitter:card', 'summary_large_image')
+    setMeta('name', 'twitter:title', title)
+    setMeta('name', 'twitter:description', siteMeta.description)
+    setMeta('property', 'og:type', 'website')
+    setMeta('property', 'og:title', title)
+    setMeta('property', 'og:description', siteMeta.description)
+    setMeta('property', 'og:image', image)
+
+    let canonical = document.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = `${window.location.origin}${window.location.pathname}`
+
+    let schema = document.getElementById('portfolio-schema')
+    if (!schema) {
+      schema = document.createElement('script')
+      schema.id = 'portfolio-schema'
+      schema.type = 'application/ld+json'
+      document.head.appendChild(schema)
+    }
+    schema.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: personal.name,
+      jobTitle: content[locale].hero.role,
+      email: `mailto:${personal.email}`,
+      sameAs: [
+        personal.linkedin,
+        personal.github,
+        personal.instagram,
+        personal.tiktok,
+      ],
+    })
+
     if (isPage) {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-      document.title = page
-        ? `${pick(page.title, locale)} — ${personal.name}`
-        : content[locale].meta.title
-      return
+      return undefined
     }
 
-    document.title = content[locale].meta.title
-
     const id = hash.replace(/^#/, '')
-    if (!id) return
+    if (!id) return undefined
 
     // Tunggu halaman utama selesai dirender sebelum menggulir ke section.
     const frame = requestAnimationFrame(() => {
@@ -65,6 +117,7 @@ export default function App() {
   return (
     <>
       <Navbar activeHref={isPage ? '#materi' : undefined} />
+      <ScrollUI />
       <main>
         {isPage ? (
           page ? (

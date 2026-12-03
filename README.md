@@ -63,7 +63,7 @@ Section **Hobby** menampilkan foto dan media sosial dalam bentuk **kartu bergaya
 
 Foto pribadi memakai `public/images/foto1.jpeg` sampai `foto5.jpeg`; jumlah kartu mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos`. Teks kartu foto memakai `photoTitle`, `photoMeta`, `photoOpen`, `galleryLabel`, dan `scrollHint` di `content.<bahasa>.hobby`.
 
-Deretan kartu memakai `grid-flow-col` dengan satu baris dan `overflow-x-auto`, sehingga pengunjung bisa menggeser dengan swipe di layar sentuh, scrollbar, atau tombol panah di atas deretan. Di layar besar terlihat sekitar empat kolom sekaligus; di ponsel sekitar satu kolom.
+Deretan kartu memakai `grid-flow-col` dengan satu baris dan `overflow-x-auto`, sehingga pengunjung bisa menggeser dengan swipe di layar sentuh, scrollbar, atau tombol panah di atas deretan. Di layar besar terlihat sekitar empat kolom sekaligus; di ponsel sekitar satu kolom. Di atas deretan ada **filter media** (Semua / Foto / Instagram / TikTok) lengkap dengan jumlah item, sehingga pengunjung bisa langsung melihat sumber yang diinginkan. Teks filternya memakai `filterLabel`, `filterAll`, dan `filterPhoto` di `content.<bahasa>.hobby`.
 
 #### Sorotan Instagram
 
@@ -77,7 +77,7 @@ Cover video diambil dari akun [@fuad6175](https://www.tiktok.com/@fuad6175) dan 
 
 ### Jam dan tanggal di navbar
 
-Di pojok kiri navbar, tepat di samping logo AFU, ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`) dan diperbarui setiap detik. Komponennya ada di `src/components/Clock.jsx`. Jam tampil di ponsel dan layar lebar (≥1024px); pada lebar tablet disembunyikan agar menu tetap lega. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
+Di pojok kiri navbar, tepat di samping logo AFU, ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`) dan diperbarui di awal setiap menit. Komponennya ada di `src/components/Clock.jsx`. Jam tampil di ponsel dan layar lebar (≥1024px); pada lebar tablet disembunyikan agar menu tetap lega. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
 
 ### Statistik kunjungan di footer
 
@@ -87,6 +87,14 @@ Di bagian atas footer ada dua chip ringkas: **jumlah kunjungan situs** dan **per
 - Lokasi diambil dari [ipinfo.io](https://ipinfo.io) berdasarkan alamat IP pengunjung, lalu nama negara diterjemahkan sesuai bahasa situs memakai `Intl.DisplayNames`.
 - Kedua permintaan berjalan di browser. Jika layanan diblokir atau gagal, chip terkait otomatis disembunyikan tanpa error.
 - Teksnya memakai `footer.visits` dan `footer.location` (dengan placeholder `{place}`) di `src/data/portfolio.js`.
+
+### Optimasi performa & SEO
+
+- **Code splitting**: React dipisahkan ke chunk `react-vendor` lewat `manualChunks` di `vite.config.js`, sehingga cache vendor tetap awet saat konten berubah.
+- **Gambar**: gambar di bawah lipatan memakai `loading="lazy"` dan `decoding="async"`, dan rasio bingkainya sudah ditentukan agar tidak ada layout shift. Peta OpenStreetMap juga dimuat lazy.
+- **Jam**: hanya render ulang di awal setiap menit, bukan tiap detik.
+- **SEO**: `src/App.jsx` memperbarui `document.title`, meta description, Open Graph/Twitter, canonical, dan JSON-LD `Person` sesuai bahasa aktif. `index.html` menyediakan tag default untuk crawler, dan `public/robots.txt` mengizinkan semua mesin pencari.
+- **Scroll**: indikator progres tipis di paling atas plus tombol kembali ke atas (`src/components/ScrollUI.jsx`), memakai listener scroll pasif yang dibatasi satu pembaruan per frame.
 
 ### Halaman materi bahasa
 
@@ -144,6 +152,7 @@ src/
 │   ├── ProjectCard.jsx
 │   ├── Projects.jsx
 │   ├── Reveal.jsx
+│   ├── ScrollUI.jsx
 │   ├── SectionHeading.jsx
 │   ├── VisitorStats.jsx
 │   ├── LanguageSwitcher.jsx

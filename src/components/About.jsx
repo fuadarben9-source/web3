@@ -25,6 +25,8 @@ export default function About() {
               <img
                 src={personal.photo}
                 alt={t('about.photoAlt')}
+                loading="lazy"
+                decoding="async"
                 className="relative aspect-[4/5] w-full rounded-3xl object-cover shadow-soft ring-1 ring-ink/5"
               />
               <div className="absolute -left-3 bottom-8 rounded-full bg-white px-4 py-2 text-xs font-medium text-muted shadow-soft ring-1 ring-ink/5 sm:-left-6">

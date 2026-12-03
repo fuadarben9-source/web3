@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { hobbyHighlights, hobbyPhotos, tiktokPosts } from '../data/portfolio.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import HobbyCard from './HobbyCard.jsx'
@@ -15,6 +15,7 @@ function formatViews(value) {
 export default function Hobby() {
   const { t } = useLanguage()
   const scrollerRef = useRef(null)
+  const [activeFilter, setActiveFilter] = useState('all')
 
   const items = hobbyPhotos.map((src, index) => ({
     key: src,
@@ -63,6 +64,26 @@ export default function Hobby() {
     }
   }
 
+  const filters = [
+    { key: 'all', label: t('hobby.filterAll') },
+    { key: 'photo', label: t('hobby.filterPhoto') },
+    { key: 'instagram', label: 'Instagram' },
+    { key: 'tiktok', label: 'TikTok' },
+  ]
+
+  const countFor = (key) =>
+    key === 'all' ? items.length : items.filter((item) => item.source === key).length
+
+  const visibleItems =
+    activeFilter === 'all'
+      ? items
+      : items.filter((item) => item.source === activeFilter)
+
+  const changeFilter = (key) => {
+    setActiveFilter(key)
+    scrollerRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
+  }
+
   const scrollByCard = (direction) => {
     const scroller = scrollerRef.current
     if (!scroller) return
@@ -79,6 +100,37 @@ export default function Hobby() {
           title={t('hobby.heading')}
           description={t('hobby.description')}
         />
+
+        <div
+          role="group"
+          aria-label={t('hobby.filterLabel')}
+          className="mb-5 flex flex-wrap items-center gap-2"
+        >
+          {filters.map((filter) => (
+            <button
+              key={filter.key}
+              type="button"
+              aria-pressed={activeFilter === filter.key}
+              onClick={() => changeFilter(filter.key)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                activeFilter === filter.key
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-ink/10 bg-white text-muted hover:border-accent/40 hover:text-ink'
+              }`}
+            >
+              {filter.label}
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
+                  activeFilter === filter.key
+                    ? 'bg-white/15 text-white'
+                    : 'bg-ink/5 text-muted'
+                }`}
+              >
+                {countFor(filter.key)}
+              </span>
+            </button>
+          ))}
+        </div>
 
         <div className="mb-4 flex items-center justify-between gap-4">
           <p className="text-sm text-muted">{t('hobby.scrollHint')}</p>
@@ -106,7 +158,7 @@ export default function Hobby() {
           ref={scrollerRef}
           className="scrollbar-thin grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto pb-4 sm:auto-cols-[45%] sm:gap-5 lg:auto-cols-[30%] xl:auto-cols-[23%]"
         >
-          {items.map((item, index) => (
+          {visibleItems.map((item, index) => (
             <Reveal
               key={item.key}
               delay={Math.min(index * 70, 420)}
