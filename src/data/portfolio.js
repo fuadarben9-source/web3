@@ -34,6 +34,67 @@ export const hobbyPhotos = [
   '/images/foto5.jpeg',
 ]
 
+// Sorotan (highlights) Instagram @fuadarben yang tampil di section Hobby.
+// - image: cover asli dari Instagram (public/images/highlights/) bila tersedia.
+// - icon : dipakai sebagai cover pengganti jika cover tidak bisa diambil.
+//          Nilainya: 'city' | 'mountain' | 'music' | 'waterfall'
+// - count: jumlah kunjungan, diambil dari judul sorotan (mis. "#5x").
+export const hobbyHighlights = [
+  {
+    title: 'Workout',
+    image: '/images/highlights/01.jpg',
+    url: 'https://www.instagram.com/stories/highlights/18569983630068781/',
+  },
+  {
+    title: 'MT.Kawi',
+    image: '/images/highlights/02.jpg',
+    url: 'https://www.instagram.com/stories/highlights/18112763927238575/',
+  },
+  {
+    title: 'JOGJA',
+    icon: 'city',
+    url: 'https://www.instagram.com/stories/highlights/17868686085626058/',
+  },
+  {
+    title: 'Musik',
+    image: '/images/highlights/04.jpg',
+    url: 'https://www.instagram.com/stories/highlights/18122775619875053/',
+  },
+  {
+    title: 'BLITAR',
+    icon: 'city',
+    url: 'https://www.instagram.com/stories/highlights/18342728287301497/',
+  },
+  {
+    title: 'MALANG',
+    icon: 'city',
+    url: 'https://www.instagram.com/stories/highlights/18109400335942014/',
+  },
+  {
+    title: 'Tumpak Sewu',
+    image: '/images/highlights/07.jpg',
+    count: '2x',
+    url: 'https://www.instagram.com/stories/highlights/17941715655257401/',
+  },
+  {
+    title: 'MT.LAWU',
+    icon: 'mountain',
+    count: '2x',
+    url: 'https://www.instagram.com/stories/highlights/17977034444882956/',
+  },
+  {
+    title: 'MT.BROMO',
+    icon: 'mountain',
+    count: '5x',
+    url: 'https://www.instagram.com/stories/highlights/17999443775787953/',
+  },
+  {
+    title: 'JAKARTA',
+    icon: 'city',
+    url: 'https://www.instagram.com/stories/highlights/17960744950737160/',
+  },
+]
+
 // Menu navbar: `key` dipakai untuk mengambil terjemahan nav.<key>
 // Item dengan `children` tampil sebagai dropdown (mis. Materi).
 export const navItems = [
@@ -76,6 +137,7 @@ export const personal = {
   email: 'fuadarben@gmail.com',
   linkedin: 'https://www.linkedin.com/in/fuadarben',
   github: 'https://github.com/fuadarben9-source',
+  instagram: 'https://www.instagram.com/fuadarben/',
   photo: '/images/fuad.jpeg', // Foto profil di public/images/
 }
 
@@ -273,23 +335,10 @@ export const content = {
       nextPhoto: 'Foto berikutnya',
       pauseSlideshow: 'Jeda slideshow',
       playSlideshow: 'Lanjutkan slideshow',
-      items: [
-        {
-          title: 'Jaringan & Homelab',
-          description:
-            'Merakit lab kecil di rumah, mencoba konfigurasi router, VLAN, dan memantau lalu lintas jaringan.',
-        },
-        {
-          title: 'Desain Antarmuka',
-          description:
-            'Mengumpulkan referensi layout, tipografi, dan warna, lalu mengubahnya menjadi tampilan yang rapi.',
-        },
-        {
-          title: 'Menulis Catatan',
-          description:
-            'Mencatat pelajaran seputar jaringan dan frontend agar lebih mudah dipahami dan dibagikan.',
-        },
-      ],
+      highlightsLabel: 'Sorotan Instagram',
+      highlightsHint: 'Cerita perjalanan dan keseharian saya.',
+      highlightsOpen: 'Buka sorotan di Instagram',
+      highlightsAll: 'Lihat semua di Instagram',
     },
     materi: {
       label: 'Materi',
@@ -541,23 +590,10 @@ export const content = {
       nextPhoto: 'Next photo',
       pauseSlideshow: 'Pause slideshow',
       playSlideshow: 'Resume slideshow',
-      items: [
-        {
-          title: 'Networking & Homelab',
-          description:
-            'Building a small home lab, experimenting with router configuration, VLANs, and monitoring network traffic.',
-        },
-        {
-          title: 'Interface Design',
-          description:
-            'Collecting references for layout, typography, and color, then turning them into clean interfaces.',
-        },
-        {
-          title: 'Writing Notes',
-          description:
-            'Writing down lessons about networking and frontend so they are easier to understand and share.',
-        },
-      ],
+      highlightsLabel: 'Instagram highlights',
+      highlightsHint: 'Travel stories and everyday moments.',
+      highlightsOpen: 'Open highlight on Instagram',
+      highlightsAll: 'View all on Instagram',
     },
     materi: {
       label: 'Materials',
@@ -810,23 +846,10 @@ export const content = {
       nextPhoto: '次の写真',
       pauseSlideshow: 'スライドショーを一時停止',
       playSlideshow: 'スライドショーを再開',
-      items: [
-        {
-          title: 'ネットワークとホームラボ',
-          description:
-            '自宅に小さなラボを作り、ルーター設定やVLAN、通信の監視を試しています。',
-        },
-        {
-          title: 'UIデザイン',
-          description:
-            'レイアウト、タイポグラフィ、配色の参考を集め、整った画面に落とし込むのが好きです。',
-        },
-        {
-          title: 'ノートを書く',
-          description:
-            'ネットワークやフロントエンドで学んだことを、わかりやすく共有できるよう記録しています。',
-        },
-      ],
+      highlightsLabel: 'Instagram ハイライト',
+      highlightsHint: '旅と日常のストーリー。',
+      highlightsOpen: 'Instagram でハイライトを開く',
+      highlightsAll: 'Instagram ですべて見る',
     },
     materi: {
       label: '教材',
@@ -1073,23 +1096,10 @@ export const content = {
       nextPhoto: '下一张照片',
       pauseSlideshow: '暂停幻灯片',
       playSlideshow: '继续幻灯片',
-      items: [
-        {
-          title: '网络与家庭实验室',
-          description:
-            '在家里搭建小型实验室，尝试路由器配置、VLAN，并监控网络流量。',
-        },
-        {
-          title: '界面设计',
-          description:
-            '收集布局、排版和配色的参考，再把它们变成整洁的界面。',
-        },
-        {
-          title: '写笔记',
-          description:
-            '记录网络和前端方面的学习心得，让知识更容易理解和分享。',
-        },
-      ],
+      highlightsLabel: 'Instagram 精选',
+      highlightsHint: '我的旅行与日常故事。',
+      highlightsOpen: '在 Instagram 打开精选',
+      highlightsAll: '在 Instagram 查看全部',
     },
     materi: {
       label: '资料',

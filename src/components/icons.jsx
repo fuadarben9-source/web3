@@ -158,6 +158,35 @@ export function PauseIcon({ className = 'h-4 w-4' }) {
   )
 }
 
+export function InstagramIcon({ className = 'h-5 w-5' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17 7h.01" />
+    </svg>
+  )
+}
+
+export function MountainIcon({ className = 'h-5 w-5' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <path d="m3 19 6.5-11 3.8 6.4L16 10l5 9H3Z" />
+      <path d="m8 10.5 1.5 2 1.5-2" />
+    </svg>
+  )
+}
+
+export function MusicIcon({ className = 'h-5 w-5' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <path d="M9 18V5l10-2v13" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="16.5" cy="16" r="2.5" />
+    </svg>
+  )
+}
+
 export function GithubIcon({ className = 'h-5 w-5' }) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>

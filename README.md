@@ -24,15 +24,16 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 
 | Yang ingin diganti | File | Bagian |
 | --- | --- | --- |
-| Nama, inisial, email, LinkedIn, GitHub | `src/data/portfolio.js` | `personal` |
+| Nama, inisial, email, LinkedIn, GitHub, Instagram | `src/data/portfolio.js` | `personal` |
 | Foto profil | `src/data/portfolio.js` → `personal.photo` | Letakkan gambar di `public/images/`, lalu isi path mis. `/images/foto-saya.jpg` |
 | Profesi, deskripsi hero, tombol, teks menu, dll. | `src/data/portfolio.js` | `content.id`, `content.en`, `content.ja`, `content.zh` |
 | Lokasi, paragraf "Tentang", angka statistik | `src/data/portfolio.js` | `content.<bahasa>.about` dan `about` |
 | Titik peta lokasi | `src/data/portfolio.js` | `location` (koordinat `lat` / `lng`) |
 | Daftar skill | `src/data/portfolio.js` | `skillGroups` |
 | Proyek (judul, deskripsi, gambar, teknologi, tautan) | `src/data/portfolio.js` | `projects` — judul/deskripsi diisi per bahasa |
-| Hobby & Materi (kategori, judul, deskripsi) | `src/data/portfolio.js` | `content.<bahasa>.hobby` dan `content.<bahasa>.materi` |
+| Teks Hobby & Materi (kategori, judul, deskripsi) | `src/data/portfolio.js` | `content.<bahasa>.hobby` dan `content.<bahasa>.materi` |
 | Foto galeri Hobby | `src/data/portfolio.js` → `hobbyPhotos` | Letakkan gambar di `public/images/` (saat ini `foto1.jpeg`–`foto5.jpeg`), lalu daftarkan path-nya di array `hobbyPhotos` |
+| Sorotan Instagram di Hobby | `src/data/portfolio.js` → `hobbyHighlights` | Cover ada di `public/images/highlights/`; judul, cover, dan tautan sorotan diatur per item |
 | Halaman materi bahasa (Jepang, Mandarin, Korea) | `src/data/portfolio.js` | `languagePages` — satu objek per halaman |
 | Materi lengkap bahasa (kosakata, tata bahasa, dialog, bacaan) | `src/data/languageMaterials/` | Hasil `npm run sync:lang` dari repo sumber |
 | Materi MTCNA (panduan MikroTik lengkap) | `public/images/materi-mtcna.html` | Halaman mandiri yang ditautkan dari grup MikroTik |
@@ -59,9 +60,15 @@ Karena berada di folder `public`, file disalin apa adanya saat build dan bisa di
 
 ### Galeri foto Hobby
 
-Section **Hobby** menampilkan galeri foto yang berganti otomatis setiap 4,8 detik, berdampingan dengan tiga kotak aktivitas. Foto yang dipakai saat ini adalah `public/images/foto1.jpeg` sampai `foto5.jpeg`; daftarnya diatur di array `hobbyPhotos` pada `src/data/portfolio.js`. Jumlah slide dan thumbnail mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos` (tanpa perlu mengubah komponen).
+Section **Hobby** menampilkan galeri foto yang berganti otomatis setiap 4,8 detik, berdampingan dengan panel **Sorotan Instagram** seperti tampilan highlights di profil Instagram. Foto galeri yang dipakai saat ini adalah `public/images/foto1.jpeg` sampai `foto5.jpeg`; daftarnya diatur di array `hobbyPhotos` pada `src/data/portfolio.js`. Jumlah slide dan thumbnail mengikuti panjang array, jadi untuk menambah foto cukup salin file ke `public/images/` dan tambahkan path-nya ke `hobbyPhotos` (tanpa perlu mengubah komponen).
 
 Galeri berhenti bergerak saat kursor berada di atasnya, saat tab browser tidak aktif, atau jika pengunjung mengaktifkan pengaturan **prefers-reduced-motion**. Pengunjung tetap bisa memakai tombol jeda/lanjutkan, panah sebelumnya/berikutnya, thumbnail, atau menggeser foto di layar sentuh. Label dan teks bantuan galeri ada di `content.<bahasa>.hobby` (`galleryLabel`, `galleryHint`, `photoAlt`, `prevPhoto`, `nextPhoto`, `pauseSlideshow`, `playSlideshow`).
+
+#### Sorotan Instagram
+
+Daftar sorotan diambil dari profil [@fuadarben](https://www.instagram.com/fuadarben/) dan diatur di array `hobbyHighlights` (`src/data/portfolio.js`). Setiap item berisi `title`, `image` (cover di `public/images/highlights/`), `url` (tautan sorotan asli), serta `count` opsional seperti `2x` atau `5x`. Klik kartu akan membuka sorotan tersebut di Instagram.
+
+Instagram membatasi akses ke cerita sorotan tanpa login, sehingga beberapa cover tidak bisa diunduh. Untuk item seperti itu, `image` diganti dengan `icon` (`city`, `mountain`, `music`, atau `waterfall`) agar tampil sebagai cover gradien. Jika Anda punya screenshot cover aslinya, simpan ke `public/images/highlights/` lalu ganti `icon` menjadi `image: '/images/highlights/namafile.jpg'`.
 
 ### Halaman materi bahasa
 
@@ -111,6 +118,7 @@ src/
 │   ├── Hero.jsx
 │   ├── Hobby.jsx
 │   ├── HobbyGallery.jsx
+│   ├── HobbyHighlights.jsx
 │   ├── LanguageMaterial.jsx
 │   ├── LanguagePage.jsx
 │   ├── Materi.jsx
