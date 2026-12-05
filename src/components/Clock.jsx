@@ -8,6 +8,7 @@ const dateLocales = {
   en: 'en-US',
   ja: 'ja-JP',
   zh: 'zh-CN',
+  jv: 'jv-ID',
 }
 
 // Jam ditampilkan dalam Waktu Indonesia Barat (WIB).

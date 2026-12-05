@@ -60,7 +60,7 @@ export default function Materi() {
                               <a
                                 href={item.url}
                                 target={opensNewTab ? '_blank' : undefined}
-                                rel={opensNewTab ? 'noreferrer' : undefined}
+                                rel={opensNewTab ? 'noreferrer noopener' : undefined}
                                 className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent"
                               >
                                 {item.title}

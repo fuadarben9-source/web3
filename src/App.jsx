@@ -59,13 +59,19 @@ export default function App() {
         ? `${pick(page.title, locale)} — ${personal.name}`
         : siteMeta.title
     const image = `${window.location.origin}${personal.photo}`
+    const url = `${window.location.origin}${window.location.pathname}`
 
     document.title = title
+    document.documentElement.lang = locale
     setMeta('name', 'description', siteMeta.description)
     setMeta('name', 'twitter:card', 'summary_large_image')
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', siteMeta.description)
+    setMeta('name', 'twitter:image', image)
     setMeta('property', 'og:type', 'website')
+    setMeta('property', 'og:url', url)
+    setMeta('property', 'og:locale', siteMeta.ogLocale ?? locale)
+    setMeta('property', 'og:site_name', `${personal.name} — Portofolio`)
     setMeta('property', 'og:title', title)
     setMeta('property', 'og:description', siteMeta.description)
     setMeta('property', 'og:image', image)
@@ -76,7 +82,7 @@ export default function App() {
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    canonical.href = `${window.location.origin}${window.location.pathname}`
+    canonical.href = url
 
     let schema = document.getElementById('portfolio-schema')
     if (!schema) {

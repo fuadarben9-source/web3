@@ -1,13 +1,13 @@
 /**
  * ============================================================
- * FILE KONTEN PUSAT (4 BAHASA: ID / EN / JP / ZH)
+ * FILE KONTEN PUSAT (5 BAHASA: ID / EN / JP / ZH / JV)
  * ============================================================
  * Semua teks website ada di file ini.
  *
  * Cara mengubah teks:
  * - Teks biasa: tulis langsung, mis. name: 'AFU'
- * - Teks yang berbeda per bahasa: isi keempat kunci `id`, `en`, `ja`, `zh`
- *   (contoh: title: { id: '...', en: '...', ja: '...', zh: '...' })
+ * - Teks yang berbeda per bahasa: isi kelima kunci `id`, `en`, `ja`, `zh`, `jv`
+ *   (contoh: title: { id: '...', en: '...', ja: '...', zh: '...', jv: '...' })
  * - Proyek, skill, dan statistik juga memakai pola yang sama.
  *
  * Tip: teks bertanda "placeholder" sengaja dibiarkan agar mudah dikenali.
@@ -20,6 +20,7 @@ export const languages = [
   { code: 'en', label: 'English', short: 'EN' },
   { code: 'ja', label: '日本語', short: 'JP' },
   { code: 'zh', label: '中文', short: 'ZH' },
+  { code: 'jv', label: 'Basa Jawa', short: 'JV' },
 ]
 
 export const defaultLanguage = 'id'
@@ -593,7 +594,7 @@ export const content = {
       tiktokValue: '@fuad6175',
       mapLabel: 'Lokasi',
       mapOpen: 'Buka di Google Maps',
-      note: 'Biasanya saya membalas dalam 1–2 hari kerja. Teks di sini juga placeholder, silakan sesuaikan.',
+      note: 'Biasanya saya membalas dalam 1–2 hari kerja. Jangan ragu untuk menyapa.',
       form: {
         name: 'Nama',
         namePlaceholder: 'Nama Anda',
@@ -608,11 +609,281 @@ export const content = {
         error: 'Maaf, pesan gagal dikirim. Silakan coba lagi atau email saya langsung.',
       },
     },
+  },
+
+  jv: {
+    meta: {
+      title: 'AFU — Portofolio',
+      description:
+        'Portofolio pribadi AFU, frontend developer. Karya, skill, lan cara ngubungi aku.',
+      ogLocale: 'jv_ID',
+    },
+    nav: {
+      main: 'Navigasi utama',
+      beranda: 'Ngarep',
+      tentang: 'Babagan',
+      proyek: 'Proyek',
+      hobby: 'Hobi',
+      materi: 'Materi',
+      mikrotik: 'Mikrotik',
+      bahasa: 'Basa',
+      jepang: 'Jepang',
+      mandarin: 'Mandarin',
+      korea: 'Korea',
+      lainnya: 'Liyane',
+      kontak: 'Kontak',
+      talk: 'Ayo ngobrol',
+      openMenu: 'Bukak menu',
+      closeMenu: 'Tutup menu',
+      clock: 'Wektu saiki',
+    },
+    language: {
+      label: 'Basa',
+      open: 'Pilih basa',
+    },
+    hero: {
+      greeting: 'Halo, aku',
+      role: 'Frontend Developer',
+      availability: 'Sedia kanggo proyek anyar',
+      description:
+        'Aku nggawe antarmuka web sing resik, cepet, lan kepenak digunakake. Seneng nyederhanakake bab sing rumit dadi pengalaman sing prasaja.',
+      ctaProjects: 'Deleng Proyek',
+      ctaContact: 'Hubungi Aku',
+      scroll: 'Gulung',
+    },
+    about: {
+      label: 'Babagan Aku',
+      heading: 'Sithik babagan aku',
+      description: 'Perkenalan singkat, keahlian, lan bab sing aku seneng garap.',
+      location: 'Blitar, Jawa Timur, Indonesia',
+      photoAlt: 'Foto profil AFU',
+      paragraphs: [
+        'Halo! Aku developer sekaligus Network Engineer sing seneng marang detail cilik: jaringan, tipografi sing kepenak diwaca, lan interaksi sing krasa alami.',
+        'Saben dina aku kerja minangka karyawan swasta ing bagean NOC (Network Operations Center) ing sawijining perusahaan, ngawasi lan njaga jaringan tetep stabil. Ing njaba pegawean, aku seneng sinau desain antarmuka lan nulis cathetan babagan frontend, utamane bab nggawe tampilan sing rapi, kepenak diwaca, lan gampang digunakake.',
+        'Aku seneng nggabungake rong donya iki: ketelitian sawijining network engineer lan kepekaan marang desain. Yen kasengsem ngrembug utawa kolaborasi, monggo hubungi aku.',
+      ],
+    },
+    projects: {
+      label: 'Proyek',
+      heading: 'Sawetara karya sing aku gawe',
+      description:
+        'Conto proyek placeholder. Ganti judul, gambar, teknologi, lan tautan ing src/data/portfolio.js.',
+      demo: 'Demo',
+      source: 'Kode sumber',
+      imageAltPrefix: 'Ilustrasi proyek',
+    },
+    hobby: {
+      label: 'Hobi',
+      heading: 'Bab sing aku seneng',
+      description:
+        'Aktivitas ing njaba pegawean sing nggawe aku tetep penasaran lan terus sinau.',
+      galleryLabel: 'Galeri aktivitas',
+      galleryHint: 'Foto ganti otomatis',
+      photoAlt: 'Foto aktivitas',
+      photoTitle: 'Momen hiking',
+      photoMeta: 'Dokumentasi perjalanan lan pendakian.',
+      photoOpen: 'Deleng foto',
+      scrollHint: 'Geser kanggo ndeleng kabeh foto.',
+      filterLabel: 'Filter media',
+      filterAll: 'Kabeh',
+      filterPhoto: 'Foto',
+      prevPhoto: 'Foto sadurunge',
+      nextPhoto: 'Foto sabanjure',
+      pauseSlideshow: 'Jeda slideshow',
+      playSlideshow: 'Lanjutake slideshow',
+      highlightsLabel: 'Sorotan Instagram',
+      highlightsHint: 'Crita perjalanan lan keseharianku.',
+      highlightsOpen: 'Bukak sorotan ing Instagram',
+      highlightsAll: 'Deleng kabeh ing Instagram',
+      tiktokLabel: 'TikTok',
+      tiktokHint: 'Video perjalanan lan momen ing mburi pendakian.',
+      tiktokOpen: 'Nonton video ing TikTok',
+      tiktokAll: 'Bukak TikTok',
+      tiktokViews: 'tayangan',
+      socialLabel: 'Instagram & TikTok',
+      socialHint: 'Sorotan lan video perjalanan.',
+      socialOpen: 'Bukak ing media sosial',
+    },
+    materi: {
+      label: 'Materi',
+      heading: 'Cathetan & materi sinau',
+      description:
+        'Kumpulan cathetan sing aku susun nalika sinau. Pilih kategori ing ngisor utawa liwat menu Materi.',
+      soon: 'Enggal',
+      groups: [
+        {
+          key: 'mikrotik',
+          title: 'Mikrotik',
+          description: 'Dasar RouterOS nganti konfigurasi jaringan saben dina.',
+          items: [
+            {
+              title: 'Materi MTCNA Lengkap',
+              description:
+                'Panduan lengkap MTCNA: dasar jaringan, RouterOS, DHCP, routing, wireless, firewall, QoS, tunnel, lan latihan soal.',
+              url: '/images/materi-mtcna.html',
+              newTab: true,
+            },
+            {
+              title: 'Dasar RouterOS',
+              description: 'Ngenal WinBox, IP address, DHCP, lan routing dasar.',
+            },
+            {
+              title: 'VLAN & Bridge',
+              description:
+                'Misahake jaringan nganggo VLAN lan nyambungake liwat bridge.',
+            },
+            {
+              title: 'Firewall & NAT',
+              description: 'Ngatur filter, NAT, lan keamanan dasar ing RouterOS.',
+            },
+          ],
+        },
+        {
+          key: 'bahasa',
+          title: 'Basa',
+          description:
+            'Cathetan sinau basa manca, saka dasar nganti percakapan.',
+          items: [
+            {
+              title: 'Jepang',
+              description:
+                'Hiragana, katakana, kosakata, lan tata basa dasar.',
+              url: '#/bahasa/jepang',
+            },
+            {
+              title: 'Mandarin',
+              description:
+                'Pinyin, papat nada, lan hanzi sing kerep digunakake.',
+              url: '#/bahasa/mandarin',
+            },
+            {
+              title: 'Korea',
+              description:
+                'Hangul, batchim, lan frasa kanggo percakapan saben dina.',
+              url: '#/bahasa/korea',
+            },
+          ],
+        },
+        {
+          key: 'lainnya',
+          title: 'Liyane',
+          description: 'Cathetan kerja, sumber sinau, lan topik bebas.',
+          items: [
+            {
+              title: 'Tips Karier NOC',
+              description:
+                'Pengalaman lan piwulang nalika kerja ing Network Operations Center.',
+            },
+            {
+              title: 'Sumber Sinau',
+              description:
+                'Daftar situs, video, lan buku kanggo sinau jaringan lan frontend.',
+            },
+            {
+              title: 'Cathetan Desain UI',
+              description:
+                'Prinsip layout, warna, lan tipografi sing aku gunakake ing proyek pribadi.',
+            },
+          ],
+        },
+      ],
+    },
+    materiPage: {
+      breadcrumb: 'Materi / Basa',
+      back: 'Bali menyang Materi',
+      topicsTitle: 'Sing disinaoni',
+      phrasesTitle: 'Frasa dhasar',
+      phraseLabel: 'Frasa',
+      readingLabel: 'Cara maca',
+      meaningLabel: 'Arti',
+      tipsTitle: 'Tips sinau',
+      tips: [
+        'Latihan sithik nanging rutin saben dina luwih efektif tinimbang sinau suwe sepisan seminggu.',
+        'Waca conto ukara kanthi swara banter supaya pelafalan lan pola ukara luwih cepet nempel.',
+        'Baleni materi lawas kanthi berkala, contone nganggo kartu kosakata utawa cathetan cekak.',
+      ],
+      resourcesTitle: 'Sumber sinau',
+      otherLanguages: 'Materi basa liyane',
+      materialLabel: 'Materi lengkap',
+      materialTitle: 'Sinau luwih jero',
+      materialIntro:
+        'Kosakata, tata basa, percakapan, lan wacan sing dirangkum saka cathetan sinauku ing repositori sumber.',
+      sourceLabel: 'Deleng sumber data',
+      tabs: {
+        vocab: 'Kosakata',
+        grammar: 'Tata basa',
+        conversation: 'Percakapan',
+        reading: 'Wacan',
+      },
+      vocabTitle: 'Kosakata',
+      vocabDescription:
+        'Pilih kategori utawa golek tembung tartamtu. Saben kartu ngemot tulisan asli, cara maca, lan artine.',
+      searchPlaceholder: 'Golek tembung, cara maca, utawa arti...',
+      allCategories: 'Kabeh',
+      searchResults: 'Asil panggolekan',
+      listen: 'Rungokake',
+      speechHint: 'Klik kartu utawa ikon speaker kanggo ngrungokake pelafalan.',
+      wordUnit: 'tembung',
+      showMore: 'Tampilake luwih akeh',
+      noResults: 'Ora ana kosakata sing cocog.',
+      sourceNote:
+        'Arti kosakata ditulis ing basa Indonesia miturut sumber materi. Data dijupuk saka repositori Fuadarben.',
+      grammarTitle: 'Tata basa',
+      grammarDescription:
+        'Partikel, kata bantu bilangan, pola ukara, lan idiom sing digunakake ing percakapan saben dina.',
+      particlesTitle: 'Partikel',
+      measureTitle: 'Kata bantu bilangan',
+      patternsTitle: 'Pola ukara',
+      idiomsTitle: 'Idiom & ungkapan',
+      levelBasic: 'Dasar',
+      levelAdvanced: 'Lanjutan',
+      dialogsTitle: 'Dialog conto',
+      dialogsDescription:
+        'Percakapan cekak kanggo latihan maca, ngrungokake, lan niru intonasi.',
+      situationalTitle: 'Frasa situasional',
+      situationalDescription:
+        'Ungkapan praktis sing kerep digunakake ing bandara, hotel, restoran, toko, lan kahanan darurat.',
+      readingsTitle: 'Wacan',
+      readingsDescription:
+        'Teks cekak bertingkat kanggo nglatih pemahaman karo nambah kosakata anyar.',
+      loading: 'Ngamot materi...',
+      loadError: 'Materi gagal dimuat. Coba muat ulang halaman.',
+      notFound: 'Halaman materi ora ditemokake.',
+    },
+    contact: {
+      label: 'Kontak',
+      heading: 'Ayo ngobrol',
+      description:
+        'Duwe pitakonan utawa ide proyek? Kirim pesen utawa hubungi aku liwat tautan ing ngisor.',
+      emailLabel: 'Email',
+      linkedinLabel: 'LinkedIn',
+      githubLabel: 'GitHub',
+      tiktokLabel: 'TikTok',
+      linkedinValue: 'Fuadarben',
+      githubValue: 'Fuadarben',
+      tiktokValue: '@fuad6175',
+      mapLabel: 'Lokasi',
+      mapOpen: 'Bukak ing Google Maps',
+      note: 'Biasane aku mangsuli ing 1–2 dina kerja. Aja ragu kanggo nyapa.',
+      form: {
+        name: 'Jeneng',
+        namePlaceholder: 'Jeneng sampeyan',
+        email: 'Email',
+        emailPlaceholder: 'jeneng@email.com',
+        message: 'Pesen',
+        messagePlaceholder: 'Critakna sithik babagan proyek utawa pitakonan sampeyan...',
+        submit: 'Kirim Pesen',
+        sending: 'Ngirim...',
+        deliveryNote: 'Pesen bakal langsung dikirim menyang emailku.',
+        success: 'Matur nuwun! Pesen sampeyan wis dikirim.',
+        error: 'Nyuwun sewu, pesen gagal dikirim. Coba maneh utawa email aku langsung.',
+      },
+    },
     footer: {
-      madeWith: 'Dibuat dengan React & Tailwind CSS.',
-      backToTop: 'Kembali ke atas',
+      madeWith: 'Digawe nganggo React & Tailwind CSS.',
+      backToTop: 'Bali menyang ndhuwur',
       visits: 'kunjungan',
-      location: 'Dari {place}',
+      location: 'Saka {place}',
     },
   },
 
@@ -870,7 +1141,7 @@ export const content = {
       tiktokValue: '@fuad6175',
       mapLabel: 'Location',
       mapOpen: 'Open in Google Maps',
-      note: 'I usually reply within 1–2 business days. This text is a placeholder too — feel free to adjust it.',
+      note: 'I usually reply within 1–2 business days. Feel free to say hello.',
       form: {
         name: 'Name',
         namePlaceholder: 'Your name',
@@ -1429,12 +1700,13 @@ export const languagePages = [
     code: 'JA',
     badge: 'JLPT N5 – N4',
     glyph: 'あ',
-    title: { id: 'Bahasa Jepang', en: 'Japanese', ja: '日本語', zh: '日语' },
+    title: { id: 'Bahasa Jepang', en: 'Japanese', ja: '日本語', zh: '日语', jv: 'Basa Jepang' },
     intro: {
       id: 'Mulai dari hiragana dan katakana, lalu membangun kosakata serta tata bahasa dasar. Halaman ini merangkum catatan belajar saya.',
       en: 'Start with hiragana and katakana, then build vocabulary and basic grammar. This page gathers the notes from my own study.',
       ja: 'ひらがなとカタカナから始めて、語彙と基本文法を身につけます。このページは私の学習ノートをまとめたものです。',
       zh: '从平假名和片假名开始，逐步积累词汇和基础语法。本页整理了我的学习笔记。',
+      jv: 'Diwiwiti saka hiragana lan katakana, banjur mbangun kosakata sarta tata basa dhasar. Kaca iki ngringkes cathetan sinauku.',
     },
     topics: {
       id: [
@@ -1451,6 +1723,7 @@ export const languagePages = [
       ],
       ja: ['ひらがな・カタカナ', '日常語彙', '助詞と文型', 'N5の基本漢字'],
       zh: ['平假名与片假名', '日常词汇', '助词与句型', 'N5 基础汉字'],
+      jv: ['Hiragana & katakana', 'Kosakata saben dina', 'Partikel & pola ukara', 'Kanji dhasar N5'],
     },
     phrases: [
       {
@@ -1520,12 +1793,13 @@ export const languagePages = [
     code: 'ZH',
     badge: 'HSK 1 – 2',
     glyph: '你',
-    title: { id: 'Bahasa Mandarin', en: 'Mandarin', ja: '中国語', zh: '中文' },
+    title: { id: 'Bahasa Mandarin', en: 'Mandarin', ja: '中国語', zh: '中文', jv: 'Basa Mandarin' },
     intro: {
       id: 'Dimulai dari pinyin dan nada, lalu mengenal hanzi serta pola kalimat yang paling sering dipakai.',
       en: 'Start with pinyin and tones, then get to know the most common hanzi and sentence patterns.',
       ja: 'ピンインと声調から始め、よく使う漢字と文型を学びます。',
       zh: '从拼音和声调开始，再认识最常用的汉字和句型。',
+      jv: 'Diwiwiti saka pinyin lan nada, banjur ngenal hanzi lan pola ukara sing paling kerep digunakake.',
     },
     topics: {
       id: [
@@ -1542,6 +1816,7 @@ export const languagePages = [
       ],
       ja: ['ピンインと四声', '基本の漢字', '日常語彙', '簡単な文型'],
       zh: ['拼音与四声', '基础汉字', '日常词汇', '简单句型'],
+      jv: ['Pinyin & papat nada', 'Hanzi dhasar', 'Kosakata saben dina', 'Pola ukara prasaja'],
     },
     phrases: [
       {
@@ -1611,12 +1886,13 @@ export const languagePages = [
     code: 'KO',
     badge: 'TOPIK I',
     glyph: '한',
-    title: { id: 'Bahasa Korea', en: 'Korean', ja: '韓国語', zh: '韩语' },
+    title: { id: 'Bahasa Korea', en: 'Korean', ja: '韓国語', zh: '韩语', jv: 'Basa Korea' },
     intro: {
       id: 'Belajar Hangul dari nol, memahami batchim, lalu berlatih kosakata dan kalimat sehari-hari.',
       en: 'Learn Hangul from scratch, understand batchim, then practise everyday vocabulary and sentences.',
       ja: 'ハングルをゼロから学び、パッチムを理解して、日常の語彙と文を練習します。',
       zh: '从零开始学习韩文字母，理解收音，再练习日常词汇和句子。',
+      jv: 'Sinau Hangul saka nol, mangerteni batchim, banjur latihan kosakata lan ukara saben dina.',
     },
     topics: {
       id: [
@@ -1633,6 +1909,7 @@ export const languagePages = [
       ],
       ja: ['ハングルと発音', 'パッチム', '日常語彙', '基本文型'],
       zh: ['韩文字母与发音', '收音（Batchim）', '日常词汇', '基础句型'],
+      jv: ['Hangul & pelafalan', 'Batchim', 'Kosakata saben dina', 'Pola ukara dhasar'],
     },
     phrases: [
       {

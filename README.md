@@ -41,10 +41,10 @@ Hampir semua konten ada di **`src/data/portfolio.js`**:
 
 ## Ganti bahasa
 
-Tombol di navbar (sebelah kanan) membuka menu **ID / EN / JP / ZH**. Pilihan tersimpan di `localStorage`, jadi tetap terpakai setelah halaman dimuat ulang. Teks yang berbeda tiap bahasa ditulis dengan pola:
+Tombol di navbar (sebelah kanan) membuka menu **ID / EN / JP / ZH / JV**. Pilihan tersimpan di `localStorage`, jadi tetap terpakai setelah halaman dimuat ulang. Teks yang berbeda tiap bahasa ditulis dengan pola:
 
 ```js
-title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア', zh: '在线商店' }
+title: { id: 'Toko Online', en: 'Online Store', ja: 'オンラインストア', zh: '在线商店', jv: 'Toko Online' }
 ```
 
 Untuk menambah bahasa baru: tambahkan item di `languages`, lalu salin blok `content.id` menjadi kode bahasa baru dan terjemahkan isinya.
@@ -77,7 +77,7 @@ Cover video diambil dari akun [@fuad6175](https://www.tiktok.com/@fuad6175) dan 
 
 ### Jam dan tanggal di navbar
 
-Di pojok kiri navbar, tepat di samping logo AFU, ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`) dan diperbarui di awal setiap menit. Komponennya ada di `src/components/Clock.jsx`. Jam tampil di ponsel dan layar lebar (≥1024px); pada lebar tablet disembunyikan agar menu tetap lega. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
+Di pojok kiri navbar, tepat di samping logo AFU, ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`, `jv-ID`) dan diperbarui di awal setiap menit. Komponennya ada di `src/components/Clock.jsx`. Jam tampil di ponsel dan layar lebar (≥1024px); pada lebar tablet disembunyikan agar menu tetap lega. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
 
 ### Statistik kunjungan di footer
 

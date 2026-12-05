@@ -121,7 +121,7 @@ export default function Contact() {
                     key={key}
                     href={href}
                     target={href.startsWith('http') ? '_blank' : undefined}
-                    rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                    rel={href.startsWith('http') ? 'noreferrer noopener' : undefined}
                     className="group flex items-center gap-4 rounded-2xl border border-ink/5 bg-paper p-4 transition-all duration-200 hover:border-accent/30 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-accent ring-1 ring-ink/5 transition-colors duration-200 group-hover:bg-accent group-hover:text-white">
@@ -266,7 +266,7 @@ export default function Contact() {
               <a
                 href={mapsLink}
                 target="_blank"
-                rel="noreferrer"
+                rel="noreferrer noopener"
                 className="inline-flex items-center gap-1.5 self-start rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:self-auto"
               >
                 {t('contact.mapOpen')}

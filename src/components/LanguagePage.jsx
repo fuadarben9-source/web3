@@ -154,7 +154,7 @@ export default function LanguagePage({ page }) {
                     <a
                       href={resource.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noreferrer noopener"
                       className="group flex items-center justify-between gap-4 px-5 py-4 text-sm font-medium text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                     >
                       {resource.name}

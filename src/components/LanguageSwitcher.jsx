@@ -34,7 +34,7 @@ export default function LanguageSwitcher({ variant = 'dropdown' }) {
 
   if (variant === 'inline') {
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-medium uppercase tracking-[0.15em] text-muted">
           {t('language.label')}
         </span>
