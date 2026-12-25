@@ -28,11 +28,11 @@ export const defaultLanguage = 'id'
 // Foto galeri otomatis di section Hobby.
 // Tambah/hapus path di sini; jumlah slide dan thumbnail menyesuaikan otomatis.
 export const hobbyPhotos = [
-  '/images/foto1.jpeg',
-  '/images/foto2.jpeg',
-  '/images/foto3.jpeg',
-  '/images/foto4.jpeg',
-  '/images/foto5.jpeg',
+  `${import.meta.env.BASE_URL}images/foto1.jpeg`,
+  `${import.meta.env.BASE_URL}images/foto2.jpeg`,
+  `${import.meta.env.BASE_URL}images/foto3.jpeg`,
+  `${import.meta.env.BASE_URL}images/foto4.jpeg`,
+  `${import.meta.env.BASE_URL}images/foto5.jpeg`,
 ]
 
 // Sorotan (highlights) Instagram @fuadarben yang tampil di section Hobby.
@@ -40,15 +40,27 @@ export const hobbyPhotos = [
 // - icon : dipakai sebagai cover pengganti jika cover tidak bisa diambil.
 //          Nilainya: 'city' | 'mountain' | 'music' | 'waterfall'
 // - count: jumlah kunjungan, diambil dari judul sorotan (mis. "#5x").
+// CATATAN: daftar ini tidak sinkron otomatis dari Instagram. Saat menambah/mengubah
+// sorotan di Instagram, update juga array ini (dan simpan cover di public/images/highlights/).
 export const hobbyHighlights = [
   {
+    title: 'MT.Panderman',
+    image: `${import.meta.env.BASE_URL}images/highlights/mt-panderman.jpg`,
+    url: 'https://www.instagram.com/stories/highlights/17998743885019881/',
+  },
+  {
+    title: 'Mt.Bokong',
+    image: `${import.meta.env.BASE_URL}images/highlights/mt-bokong.jpg`,
+    url: 'https://www.instagram.com/stories/highlights/18150037090590526/',
+  },
+  {
     title: 'Workout',
-    image: '/images/highlights/01.jpg',
+    image: `${import.meta.env.BASE_URL}images/highlights/01.jpg`,
     url: 'https://www.instagram.com/stories/highlights/18569983630068781/',
   },
   {
     title: 'MT.Kawi',
-    image: '/images/highlights/02.jpg',
+    image: `${import.meta.env.BASE_URL}images/highlights/02.jpg`,
     url: 'https://www.instagram.com/stories/highlights/18112763927238575/',
   },
   {
@@ -58,7 +70,7 @@ export const hobbyHighlights = [
   },
   {
     title: 'Musik',
-    image: '/images/highlights/04.jpg',
+    image: `${import.meta.env.BASE_URL}images/highlights/04.jpg`,
     url: 'https://www.instagram.com/stories/highlights/18122775619875053/',
   },
   {
@@ -73,7 +85,7 @@ export const hobbyHighlights = [
   },
   {
     title: 'Tumpak Sewu',
-    image: '/images/highlights/07.jpg',
+    image: `${import.meta.env.BASE_URL}images/highlights/07.jpg`,
     count: '2x',
     url: 'https://www.instagram.com/stories/highlights/17941715655257401/',
   },
@@ -82,17 +94,6 @@ export const hobbyHighlights = [
     icon: 'mountain',
     count: '2x',
     url: 'https://www.instagram.com/stories/highlights/17977034444882956/',
-  },
-  {
-    title: 'MT.BROMO',
-    icon: 'mountain',
-    count: '5x',
-    url: 'https://www.instagram.com/stories/highlights/17999443775787953/',
-  },
-  {
-    title: 'JAKARTA',
-    icon: 'city',
-    url: 'https://www.instagram.com/stories/highlights/17960744950737160/',
   },
 ]
 
@@ -104,70 +105,70 @@ export const tiktokPosts = [
     title: 'Gunung Lawu & Kelud',
     caption: '#CapCut #lawumountain #keludmountain #gunungkawi',
     views: 286,
-    cover: '/images/tiktok/01.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/01.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7710095814789516565',
   },
   {
     title: 'Gunung Kawi',
     caption: '15 November 2026 #gunungkawi #pendakifomo',
     views: 238,
-    cover: '/images/tiktok/02.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/02.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7709503271483821332',
   },
   {
     title: 'Lawu 3265 mdpl',
     caption: '#lawu3265mdpl',
     views: 367,
-    cover: '/images/tiktok/03.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/03.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7706168003091647750',
   },
   {
     title: 'Cerita pendakian',
     caption: '#cerita',
     views: 200,
-    cover: '/images/tiktok/04.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/04.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7705186765396692245',
   },
   {
     title: 'Jogja',
     caption: 'Jogja #jogja #ceritajogja #infojogja',
     views: 287,
-    cover: '/images/tiktok/05.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/05.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7690960873329806613',
   },
   {
     title: 'Kediri',
     caption: 'Telat Bgt Up nya #forrevenge #kediri',
     views: 308,
-    cover: '/images/tiktok/06.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/06.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7681839198977969428',
   },
   {
     title: 'Tumpak Sewu',
     caption: '2x kesini #tumpaksewu',
     views: 383,
-    cover: '/images/tiktok/07.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/07.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7675700439488253205',
   },
   {
     title: 'Lawu — 8 orang',
     caption: 'Berangkat 8 orang #lawu3265mdpl #cemorosewu',
     views: 269,
-    cover: '/images/tiktok/08.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/08.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7666829215727226132',
   },
   {
     title: 'Gunung & pantai',
     caption: '#explore #gunung #pantai',
     views: 268,
-    cover: '/images/tiktok/09.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/09.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7660517196627578133',
   },
   {
     title: 'Tumpak Sewu sendiri',
     caption: 'Gak buruk juga pergi sendiri #tumpaksewu',
     views: 322,
-    cover: '/images/tiktok/10.jpg',
+    cover: `${import.meta.env.BASE_URL}images/tiktok/10.jpg`,
     url: 'https://www.tiktok.com/@fuad6175/video/7659261339260488980',
   },
 ]
@@ -216,7 +217,7 @@ export const personal = {
   github: 'https://github.com/fuadarben9-source',
   instagram: 'https://www.instagram.com/fuadarben/',
   tiktok: 'https://www.tiktok.com/@fuad6175',
-  photo: '/images/fuad.jpeg', // Foto profil di public/images/
+  photo: `${import.meta.env.BASE_URL}images/fuad.jpeg`, // Foto profil di public/images/
 }
 
 // Koordinat lokasi untuk peta di bagian kontak -------------------
@@ -283,7 +284,7 @@ export const skillGroups = [
 export const projects = [
   {
     id: 1,
-    image: '/images/project-1.svg', // 👉 GANTI: gambar di folder public/images/
+    image: `${import.meta.env.BASE_URL}images/project-1.svg`, // 👉 GANTI: gambar di folder public/images/
     technologies: ['React', 'Tailwind CSS', 'Vite'],
     demo: 'https://example.com', // 👉 GANTI: tautan demo
     source: 'https://github.com/username-placeholder', // 👉 GANTI: tautan kode
@@ -302,7 +303,7 @@ export const projects = [
   },
   {
     id: 2,
-    image: '/images/project-2.svg',
+    image: `${import.meta.env.BASE_URL}images/project-2.svg`,
     technologies: ['React', 'Recharts', 'CSS'],
     demo: 'https://example.com',
     source: 'https://github.com/username-placeholder',
@@ -321,7 +322,7 @@ export const projects = [
   },
   {
     id: 3,
-    image: '/images/project-3.svg',
+    image: `${import.meta.env.BASE_URL}images/project-3.svg`,
     technologies: ['React', 'Tailwind CSS', 'Figma'],
     demo: 'https://example.com',
     source: 'https://github.com/username-placeholder',
@@ -450,7 +451,7 @@ export const content = {
               title: 'Materi MTCNA Lengkap',
               description:
                 'Panduan lengkap MTCNA: dasar jaringan, RouterOS, DHCP, routing, wireless, firewall, QoS, tunnel, dan latihan soal.',
-              url: '/images/materi-mtcna.html',
+              url: `${import.meta.env.BASE_URL}images/materi-mtcna.html`,
               newTab: true,
             },
             {
@@ -720,7 +721,7 @@ export const content = {
               title: 'Materi MTCNA Lengkap',
               description:
                 'Panduan lengkap MTCNA: dasar jaringan, RouterOS, DHCP, routing, wireless, firewall, QoS, tunnel, lan latihan soal.',
-              url: '/images/materi-mtcna.html',
+              url: `${import.meta.env.BASE_URL}images/materi-mtcna.html`,
               newTab: true,
             },
             {
@@ -995,7 +996,7 @@ export const content = {
               title: 'Complete MTCNA Guide',
               description:
                 'A complete MTCNA guide: networking basics, RouterOS, DHCP, routing, wireless, firewall, QoS, tunnels, and practice questions.',
-              url: '/images/materi-mtcna.html',
+              url: `${import.meta.env.BASE_URL}images/materi-mtcna.html`,
               newTab: true,
             },
             {
@@ -1271,7 +1272,7 @@ export const content = {
               title: 'MTCNA 完全ガイド',
               description:
                 'ネットワーク基礎、RouterOS、DHCP、ルーティング、無線、ファイアウォール、QoS、トンネル、練習問題を収録した完全ガイド。',
-              url: '/images/materi-mtcna.html',
+              url: `${import.meta.env.BASE_URL}images/materi-mtcna.html`,
               newTab: true,
             },
             {
@@ -1541,7 +1542,7 @@ export const content = {
               title: 'MTCNA 完整指南',
               description:
                 '收录网络基础、RouterOS、DHCP、路由、无线、防火墙、QoS、隧道和练习题的完整学习指南。',
-              url: '/images/materi-mtcna.html',
+              url: `${import.meta.env.BASE_URL}images/materi-mtcna.html`,
               newTab: true,
             },
             {
