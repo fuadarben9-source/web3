@@ -79,6 +79,10 @@ Cover video diambil dari akun [@fuad6175](https://www.tiktok.com/@fuad6175) dan 
 
 Di pojok kiri navbar, tepat di samping logo AFU, ada jam langsung yang menampilkan **jam, tanggal, dan tahun** dalam **Waktu Indonesia Barat (WIB)**. Tampilannya mengikuti bahasa situs lewat `Intl.DateTimeFormat` (`id-ID`, `en-US`, `ja-JP`, `zh-CN`, `jv-ID`) dan diperbarui di awal setiap menit. Komponennya ada di `src/components/Clock.jsx`. Jam tampil di ponsel dan layar lebar (≥1024px); pada lebar tablet disembunyikan agar menu tetap lega. Label aksesibilitasnya memakai `nav.clock` di `src/data/portfolio.js`.
 
+### Mode mouse / kursor kustom
+
+Tombol **Kursor** di navbar (desktop dan menu mobile) mengaktifkan/menonaktifkan kursor kustom berupa titik presisi + lingkaran yang mengikuti mouse dengan easing halus. Pilihan tersimpan di `localStorage` (`afu-mouse-mode`), sehingga tetap berlaku setelah reload. Fitur ini otomatis tidak muncul dan kursor asli tetap dipakai pada layar sentuh (`pointer: coarse`), browser tanpa hover, atau saat `prefers-reduced-motion` aktif. Logikanya ada di `src/mouse/MouseModeContext.jsx`, tombolnya di `src/components/MouseModeToggle.jsx`, dan CSS-nya di `src/index.css`.
+
 ### Statistik kunjungan di footer
 
 Di bagian atas footer ada dua chip ringkas: **jumlah kunjungan situs** dan **perkiraan lokasi pengunjung** (mis. “Dari 🇮🇩 Blitar, Indonesia”). Komponennya `src/components/VisitorStats.jsx`.
@@ -172,6 +176,7 @@ src/
 │   ├── SectionHeading.jsx
 │   ├── VisitorStats.jsx
 │   ├── LanguageSwitcher.jsx
+│   ├── MouseModeToggle.jsx
 │   └── icons.jsx
 ├── data/
 │   ├── languageMaterials/
@@ -180,8 +185,10 @@ src/
 │   │   └── korea.js
 │   ├── languageMaterials.js
 │   └── portfolio.js
-└── i18n/
-    └── LanguageContext.jsx
+├── i18n/
+│   └── LanguageContext.jsx
+└── mouse/
+    └── MouseModeContext.jsx
 scripts/
 └── sync-language-data.mjs
 ```

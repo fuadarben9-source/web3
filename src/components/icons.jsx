@@ -160,6 +160,15 @@ export function SpeakerIcon({ className = 'h-4 w-4' }) {
   )
 }
 
+export function CursorIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg {...strokeProps} className={className}>
+      <path d="m5 4 10 5.5-5.2 1.3L8.5 16 5 4Z" />
+      <path d="m10 11 3 5" />
+    </svg>
+  )
+}
+
 export function PlayIcon({ className = 'h-4 w-4' }) {
   return (
     <svg {...strokeProps} className={className}>

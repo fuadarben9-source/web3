@@ -11,6 +11,7 @@ import Projects from './components/Projects.jsx'
 import ScrollUI from './components/ScrollUI.jsx'
 import { content, languagePages, personal, pick } from './data/portfolio.js'
 import { useLanguage } from './i18n/LanguageContext.jsx'
+import { MouseCursor } from './mouse/MouseModeContext.jsx'
 
 function setMeta(attribute, key, value) {
   let element = document.querySelector(`meta[${attribute}="${key}"]`)
@@ -123,6 +124,7 @@ export default function App() {
   return (
     <>
       <Navbar activeHref={isPage ? '#materi' : undefined} />
+      <MouseCursor />
       <ScrollUI />
       <main key={isPage ? `page-${hash}` : 'home'} className="animate-fade-up">
         {isPage ? (

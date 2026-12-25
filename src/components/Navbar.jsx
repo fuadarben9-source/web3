@@ -3,6 +3,7 @@ import { navItems, personal } from '../data/portfolio.js'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import Clock from './Clock.jsx'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
+import MouseModeToggle from './MouseModeToggle.jsx'
 import {
   ArrowUpRight,
   ChevronDownIcon,
@@ -135,6 +136,7 @@ export default function Navbar({ activeHref }) {
         </ul>
 
         <div className="hidden items-center gap-3 md:flex">
+          <MouseModeToggle />
           <LanguageSwitcher />
           <a
             href="#kontak"
@@ -213,8 +215,9 @@ export default function Navbar({ activeHref }) {
             </li>
           ))}
         </ul>
-        <div className="container-page border-t border-ink/5 py-4">
+        <div className="container-page flex flex-wrap items-center gap-3 border-t border-ink/5 py-4">
           <LanguageSwitcher variant="inline" />
+          <MouseModeToggle showLabel />
         </div>
       </div>
     </header>

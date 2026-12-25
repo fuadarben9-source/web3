@@ -361,6 +361,9 @@ export const content = {
       openMenu: 'Buka menu',
       closeMenu: 'Tutup menu',
       clock: 'Waktu saat ini',
+      cursor: 'Kursor',
+      cursorOn: 'Kursor kustom aktif',
+      cursorOff: 'Kursor kustom nonaktif',
     },
     language: {
       label: 'Bahasa',
@@ -631,6 +634,9 @@ export const content = {
       openMenu: 'Bukak menu',
       closeMenu: 'Tutup menu',
       clock: 'Wektu saiki',
+      cursor: 'Kursor',
+      cursorOn: 'Kursor kustom aktif',
+      cursorOff: 'Kursor kustom mati',
     },
     language: {
       label: 'Basa',
@@ -906,6 +912,9 @@ export const content = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       clock: 'Current time',
+      cursor: 'Cursor',
+      cursorOn: 'Custom cursor on',
+      cursorOff: 'Custom cursor off',
     },
     language: {
       label: 'Language',
@@ -1183,6 +1192,9 @@ export const content = {
       openMenu: 'ÒâíÒâïÒâÑÒâ╝ÒéÆÚûïÒüÅ',
       closeMenu: 'ÒâíÒâïÒâÑÒâ╝ÒéÆÚûëÒüÿÒéï',
       clock: 'þÅ¥Õ£¿µÖéÕê╗',
+      cursor: 'カーソル',
+      cursorOn: 'カスタムカーソル ON',
+      cursorOff: 'カスタムカーソル OFF',
     },
     language: {
       label: 'Þ¿ÇÞ¬×',
@@ -1453,6 +1465,9 @@ export const content = {
       openMenu: 'µëôÕ╝ÇÞÅ£Õìò',
       closeMenu: 'Õà│Úù¡ÞÅ£Õìò',
       clock: 'Õ¢ôÕëìµùÂÚù┤',
+      cursor: '鼠标',
+      cursorOn: '自定义光标：开',
+      cursorOff: '自定义光标：关',
     },
     language: {
       label: 'Þ»¡Þ¿Ç',

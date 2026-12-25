@@ -19,6 +19,15 @@
   section[id] {
     scroll-margin-top: 5rem;
   }
+
+  /* Mode kursor kustom: sembunyikan kursor asli hanya saat diaktifkan,
+     dan otomatis kembali normal pada layar sentuh / reduced motion. */
+  @media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html.cursor-custom,
+    html.cursor-custom * {
+      cursor: none !important;
+    }
+  }
 }
 
 @layer utilities {
