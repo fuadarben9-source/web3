@@ -118,6 +118,10 @@ Halaman bahasa memakai rute hash agar tetap aman di hosting statis (tanpa konfig
 
 Isi tiap halaman (judul, topik, frasa, tips, sumber belajar) diatur di array `languagePages` pada `src/data/portfolio.js`. Setiap teks yang perlu diterjemahkan memakai pola `{ id, en, ja, zh }`, sehingga ikut berganti saat bahasa situs diubah.
 
+Catatan penting:
+- **Sorotan Instagram di section Hobby tidak sinkron otomatis.** Data diambil dari `hobbyHighlights` di `src/data/portfolio.js` dan cover lokal di `public/images/highlights/`. Saat ada sorotan baru di Instagram, tambah/update itemnya secara manual.
+- Repo ini punya workflow **Auto deploy** (`.github/workflows/deploy.yml`) yang build + deploy ke GitHub Pages setiap 2 jam (UTC) dan saat push ke `main`. Aktifkan sekali di GitHub: **Settings ? Pages ? Source: GitHub Actions**, lalu jalankan workflow ?Auto deploy? dari tab Actions.
+
 Di bawah ringkasan tersebut ada penjelajah materi lengkap dengan tab **Kosakata / Tata bahasa / Percakapan / Bacaan**. Datanya berasal dari repo [fuadarben9-source/fuadarben](https://github.com/fuadarben9-source/fuadarben) dan disimpan per bahasa di `src/data/languageMaterials/`:
 
 - **Jepang**: 372 kosakata, 22 kategori, 49 pola kalimat, 11 dialog, 2 bacaan.
